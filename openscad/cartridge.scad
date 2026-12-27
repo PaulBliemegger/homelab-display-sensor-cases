@@ -21,16 +21,20 @@ module oct(g) { polygon([[dx-g, dy-g-c], [dx-g-c, dy-g], [-dx+g+c, dy-g], [-dx+g
 // Hook of the floor, and the ledge in the console that it reaches over. The faces that meet slope at 45 degrees, so both print without support.
 module hook() { a = -dx+w; translate([0, HOOK[1], 0]) rotate([90, 0, 0]) linear_extrude(HOOK[1]-HOOK[0]) polygon([[a+1.9, -0.1], [a+3.9, -0.1], [a+3.9, 4.6], [a+3.1, 5.4], [a+1.2, 5.4], [a+0.4, 4.6], [a+0.4, 3.55], [a+1.9, 2.05]]); }
 module ledge() { a = -dx+w; translate([0, HOOK[1], 0]) rotate([90, 0, 0]) linear_extrude(HOOK[1]-HOOK[0]) polygon([[a-0.5, 0.4], [a+1.1, 0.4], [a+1.5, 0.8], [a+1.5, 2.2], [a-0.5, 4.2]]); }
-module cartridge_floor() difference() {
-  union() { floor_body(); hook(); intersection() { translate([SCREW[0], SCREW[1], -2]) seat_pad(); translate([0, 0, -2]) linear_extrude(9) oct(w+fit_gap); } }
+module cartridge_floor() closable() floor_body();
+module closable() difference() {                                            // adds the hook, the thicker spot and the screw hole to a floor
+  union() { children(); hook(); intersection() { translate([SCREW[0], SCREW[1], -2]) seat_pad(); translate([0, 0, -2]) linear_extrude(9) oct(w+fit_gap); } }
   translate([SCREW[0], SCREW[1], -2]) screw_cut();
 }
-module floor_body() {
+module floor_shell() {                                                      // plate and rim
   translate([0, 0, -2]) linear_extrude(2) oct(0);
   difference() {
     translate([0, 0, -0.2]) linear_extrude(3.2) difference() { oct(w+fit_gap); oct(w+fit_gap+1.5); }
     bx(KEYS[0]-6.4, dx, -dy-17, SCREW[1]+BOSS+0.5, -1, 9); bx(-dx, -dx+w+fit_gap+1.6, HOOK[0]-0.5, HOOK[1]+0.5, -1, 9); bx(bxc-PW-1.6, bxc+PW+1.6, 10, dy+17, -1, 9);
   }
+}
+module floor_body() {
+  floor_shell();
   bx(bxc-usb_width/2, bxc+usb_width/2, yb+0.25, dy, -0.1, zb+PT-0.25);     // closes the wall below the port
   for (q=[-1, 1]) {                                                       // board
     for (a=[[yb-PL+0.2, yb-PL+1.7], [yb-1.6, yb-0.15]]) bx(bxc+q*(PW-2.7), bxc+q*(PW-0.1), a[0], a[1], -0.1, zb);
@@ -96,6 +100,14 @@ module keys() {
   slab(KEYS[0]-5.9, KEYS[1]+5.4, 3.2, 10.6, 1, -dy+w+0.2, -dy+w+1.6);
   for (x=KEYS) hull() { slab(x-4.6, x+4.6, 4.5, 9.3, 1.3, -dy-0.8, -dy+w+0.4); slab(x-4.1, x+4.1, 5, 8.8, 1, -dy-1.3, -dy+w+0.4); }
 }
+// Test pieces, cut out of the parts above. test_parts.scad uses them.
+function console_height() = hz;
+module closure_lid() closable() floor_shell();                              // the floor without the holders for the electronics
+module closure_box() difference() {                                         // the console without the middle of its top and everything that hangs from it
+  console();
+  difference() { bx(-dx+7, dx-7, -dy+7, dy-5.6, -1, hz+1); bx(SCREW[0]-BOSS-2, dx, -dy, SCREW[1]+BOSS+2, -2, hz+2); }
+}
+module xiao_wall_test() intersection() { console(); bx(bxc-PW-7.6, dx+1, yb-PL-1, dy+1, -1, hz+1); }    // the corner of the console over the XIAO: port, reset tube, both posts that hold the board down
 module out(p) {
   if (p == "floor") translate([0, 0, 2]) cartridge_floor();
   if (p == "console") top_down(hz) console();

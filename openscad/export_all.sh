@@ -5,7 +5,7 @@ OPENSCAD=${OPENSCAD:-openscad}
 [ -x /Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD ] && OPENSCAD=/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD
 mkdir -p export
 make() { file=$1; shift; for p in "$@"; do echo "$file $p"; "$OPENSCAD" -q -o "export/${file}_$p.stl" -D "part=\"$p\"" "$file.scad" || echo "  FAILED"; done; }
-make test_parts fit_card display_gauge screen_frame rail cartridge_floor click_box click_lid
+make test_parts fit_card closure_box closure_lid plunger_coupon plunger screen_frame rail display_gauge cartridge_floor xiao_wall_test
 make tv front back rail handle keys plunger knob foot
 make cartridge floor console cartridge label keys
 make controller front back stand dpad button pills

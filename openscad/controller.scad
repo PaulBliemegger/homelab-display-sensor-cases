@@ -100,6 +100,8 @@ module stand() {
     lean() slab(-W-9, W+9, -fit_gap, H+9, 9, -fit_gap, D+fit_gap);
   }
 }
+// Test piece for the fit card: the wall around one button hole, face down, the hole at the origin
+module button_socket() { p = BQ[0]; translate([-p[0], p[1], 0]) face_down() intersection() { front(); bx(p[0]-6, p[0]+6, 0, t, p[1]-6, p[1]+6); } }
 module out(p) {
   if (p == "front") face_down() front();
   if (p == "back") back_down(D) back();

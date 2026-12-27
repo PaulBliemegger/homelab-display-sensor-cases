@@ -8,6 +8,7 @@ YF = FRONT+stack+19.2;  YB = YF+14;                // seam and back of the case
 ZK = 8;
 SCREWS = [[X0+7.5, 1, FRONT-0.1], [X0+7.5, TOP-8, FRONT-0.1], [X1-8, 0, FRONT+1.5]];
 KNOBS = [X1-27, X1-11];  KEYS = [X1-58, X1-50, X1-42];  HX = [XM-37.8, XM+37.8];  FX = [X0+23.5, X1-24];
+FS = 4.3;                                          // half width of the slots for the feet
 
 module front() difference() {
   union() {
@@ -29,7 +30,7 @@ module front() difference() {
   for (x=KNOBS) { ycyl(2.7, -1, 6, x, ZK); entry() translate([x, ZK]) circle(2.7, $fn=48); }
   for (x=KEYS) { bx(x-3.2, x+3.2, -1, 6, ZK-3.2, ZK+3.2); entry() translate([x, ZK]) square(6.4, true); }
   for (x=HX) bx(x-2.3, x+2.3, 16.7, 23.3, T0-0.5, TOP+1);
-  for (x=FX) bx(x-4.3, x+4.3, 11.7, 20.3, ZB-1, ZB+3.5);
+  for (x=FX) bx(x-FS, x+FS, 16-FS, 16+FS, ZB-1, ZB+3.5);
   for (s=SCREWS) ycyl(insert_hole/2, YF-BORE, YF+1, s[0], s[1], n=64);
 }
 module back() {
@@ -66,6 +67,18 @@ module keys() { bx(X1-62, X1-38, 3.5, 5.1, ZK-5, ZK+5); for (x=KEYS) hull() { bx
 module knob(x) { difference() { hull() { ycyl(6.6, -5.2, 0, x, ZK, n=10); ycyl(5.8, -6, 0, x, ZK, n=10); } bx(x-0.7, x+0.7, -9, -5.2, ZK, ZK+9); } ycyl(2.45, -0.1, 3, x, ZK); }
 module foot(x) { hull() { bx(x-9, x+9, 3, 37, ZB-3, ZB); bx(x-8, x+8, 4, 36, ZB-5, ZB); } bx(x-3.95, x+3.95, 12.05, 19.95, ZB-0.1, ZB+2.6); }
 
+// Test pieces, cut out of the front. test_parts.scad uses them.
+module plunger_coupon() intersection() { front(); bx(KU-10, KU+12, -1, PY1+fit_gap+3, T0-5, TOP+1); }    // top wall around the plunger
+module screen_frame() intersection() {             // walls around the display, high enough for the plunger, full thickness on top and at the plug
+  front();
+  union() { y = PY1+fit_gap+2; bx(-CW/2-2.7, CW/2+1.6, -1, y, CHIN-1.8, TOP+1); bx(CW/2, X1+1, -1, y, ZC+USBZ-plug_opening_long/2-3, ZC+USBZ+plug_opening_long/2+3); }
+}
+// for the fit card, outer face on the plate, the hole at the origin
+module knob_socket() { x = KNOBS[0]; translate([-x, ZK, 0]) face_down() intersection() { front(); bx(x-6, x+6, 0, FRONT+1.6, ZK-6, ZK+6); } }
+module foot_socket() difference() {
+  translate([-FX[1], -16, -ZB]) intersection() { front(); bx(FX[1]-7.5, FX[1]+7.5, 8.5, 23.5, ZB, ZB+3); }
+  face_down() entry() square(2*FS, true);          // only here: the slot's mouth lies on the plate, in the TV it doesn't
+}
 module out(p) {
   if (p == "front") face_down() front();
   if (p == "back") back_down(YB) back();
