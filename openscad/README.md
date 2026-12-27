@@ -14,7 +14,7 @@ Alle Teile auf einmal: `export_all.bat` (Windows) oder `sh export_all.sh` (Mac, 
 **Zuerst `test_parts.scad` drucken.** Einfach echte Messwerte eintragen, das Spiel kommt automatisch dazu. Passt etwas zu stramm: `fit_gap` in kleinen Schritten von 0.05 erhöhen. Mit mehr Spiel klicken die Deckel schwächer.
 
 **Grenzen**
-- Die Zahlen in [ ] sind der geprüfte Bereich. Größere Werte machen das Gehäuse größer. Kleinere Werte machen die Sensor-Gehäuse nicht kleiner als jetzt.
+- Die Zahlen in [ ] sind der geprüfte Bereich. Größere Werte machen das Gehäuse größer. Kleinere Werte machen die Sensor-Gehäuse nicht kleiner als jetzt. Glas und Platine müssen zueinander passen: Steht die Platine links über das Glas hinaus, bricht OpenSCAD mit einer Meldung ab.
 - `battery_top_gap` ist die Luft über dem Akku in Cartridge und Controller. Nicht unter 1.5 gehen, ein Akku kann sich aufblähen.
 - `stack` nicht kleiner als gemessen eintragen, sonst drückt das Gehäuse auf das Glas.
 - Beim Display wandern USB, Taster, Kartenslot und die drei Löcher mit. Die Abstandshalter hinter den Schienen haben feste Plätze, nur der oben links weicht dem Kartenslot aus.
@@ -35,7 +35,7 @@ Everything at once: `export_all.bat` (Windows) or `sh export_all.sh` (Mac, Linux
 **Print `test_parts.scad` first.** Type in what the calipers show, the room around each part is added for you. If something is too tight, raise `fit_gap` in small steps of 0.05. The lids click less firmly with a larger gap.
 
 **Limits**
-- The numbers in [ ] are the range that was checked. Larger values make the case grow. Smaller values do not make the sensor cases smaller than they are now.
+- The numbers in [ ] are the range that was checked. Larger values make the case grow. Smaller values do not make the sensor cases smaller than they are now. Glass and board have to fit each other: OpenSCAD stops with a message if the board sticks out past the glass on the left.
 - `battery_top_gap` is the free room above the battery in the cartridge and the controller. Don't go below 1.5, because a battery can swell.
 - Never type in a `stack` smaller than measured, or the case will press on the glass.
 - On the display, the USB port, the buttons, the card slot and the three holes follow your values. The spacers behind the rails have fixed places, only the one at the top left makes room for the card slot.

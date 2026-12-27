@@ -32,6 +32,7 @@ SX = -CW/2+16.7;                                   // middle of the SHT45
 assert(stack >= FRONT+1 && stack <= 9.5, "stack: 5.5 to 9");
 assert(stack-display_board_thickness-0.2-1.2 >= glass_thickness+0.1, "stack is too small for this glass and board");
 assert(glass_height > display_board_height+2, "the rails need the glass to be at least 2 mm taller than the board");
+assert(L >= -CW/2+0.3, "the board sticks out past the glass on the left: check glass_width, display_board_width and board_right_gap");
 assert(TIP <= T0-0.3, "button_height is too large for the room above the board");
 assert(G0 >= -CW/2+14 && G1 <= -4, "the opening for the SHT45 wire must stay between the spacers and the middle wall");
 
@@ -74,7 +75,7 @@ module plunger_hole() {                            // bore through the top wall,
 }
 module pin_holes() { for (k=[KB, KR]) translate([k, KY, T0-1]) cylinder(h=30, r=1.2, $fn=32); }
 module plunger(lift=0) {                           // goes in from the inside before the display, and can't fall out
-  z1 = T0+POCKET-LIFT;  z2 = T0+WALL+1;  c = 0.5;  // top of the collar, top of the button when it rests on the board's button
+  z1 = T0+POCKET-LIFT;  z2 = T0+WALL+1.65;  c = 0.5;    // top of the collar, top of the button when it rests on the board's button. In an upright case the board sinks by 0.65 (rails 0.25, board in the rails 0.4), so about 1 sticks out
   module outline() union() {
     translate([KU-1.5, TIP]) square([3, z1-TIP]);
     translate([KU-PC, z1-COLLAR]) square([2*PC, COLLAR]);

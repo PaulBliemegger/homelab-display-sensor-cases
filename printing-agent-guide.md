@@ -40,7 +40,7 @@ Files with `_print_2` in the name are needed twice, all others once. The retro s
 | `retro/tv/rail_print_2.stl` | 113 × 7.3 × 3.7 | black | flat |
 | `retro/tv/handle.stl` | 81 × 25.6 × 10 | black | flat |
 | `retro/tv/keys.stl` | 24 × 10 × 6.9 | white | keys up |
-| `retro/tv/plunger.stl` | 7.2 × 5.1 × 2.8 | white | on its flat side. The loose button on top |
+| `retro/tv/plunger.stl` | 7.2 × 5.7 × 2.8 | white | on its flat side. The loose button on top |
 | `retro/tv/knob_print_2.stl` | 13.2 × 12.6 × 9 | black | face down, peg up |
 | `retro/tv/foot_print_2.stl` | 18 × 34 × 7.6 | black | peg up |
 | `retro/cartridge/floor.stl` | 70 × 46 × 14.3 | black | flat |
@@ -187,12 +187,12 @@ The models are OpenSCAD files in `openscad/`. With the default values, they give
 
 **Limits**
 
-- The number in `[ ]` behind a value is the range that was checked, at both ends and on the computer only. Outside it, look closely at the assembled view.
+- The number in `[ ]` behind a value is the range that was checked, at both ends and on the computer only. Outside it, look closely at the assembled view. The glass and board values also have to fit each other: OpenSCAD stops with a message if the board would stick out past the glass on the left. Then check `glass_width`, `display_board_width` and `board_right_gap`.
 - Larger values make a case grow. Smaller values don't make the sensor cases smaller than they are now.
 - `stack` must never be smaller than measured, or the case presses on the glass. OpenSCAD stops with a message if `stack`, glass and board can't fit together.
 - `fit_gap` covers lids, click rims, the TV's plunger and the posts that keep the display's rails in place. Small plug-in parts (knobs, handle, feet, label, the cartridge in its console) have their own fixed gap.
 - `tallest_part` only affects the plain display frame.
-- `button_height`: a value that is a little too small or too large does no harm, because the plunger rests loosely on the button and can move up by at least 0.5. More than 0.5 too small would keep the button pressed. OpenSCAD stops with a message if the button is too tall for the room above the board.
+- `button_height`: a value that is up to 0.5 too small does no harm, because the plunger rests loosely on the button and can move up by at least 0.5. More than that would keep the button pressed. A value that is too large makes the plunger too short. In an upright TV it sticks out by about 1, so at 1 too large it is flush and a finger can't press the button any more, and even less already leaves little to press. OpenSCAD stops with a message if the button is too tall for the room above the board.
 - Fixed: the position of the spacers behind the rails (only the one at the top left makes room for the card slot), decoration, wall thickness and cable paths. Changing those means editing the case's own file.
 - After a change, look at "assembled" and check that every part still fits the 256 × 256 plate.
 
@@ -227,7 +227,7 @@ Keep these properties when you change a shape.
 
 ## 8. After printing
 
-- **TV, plunger on top:** no knife and no glue. Lay the front face down and push `plunger.stl` through the hole in the top wall from the inside, the wide end with the sloped edges outwards, until its collar sits in the pocket. It must slide freely. If not, remove stringing first. **Then** put in glass, board and rails, and hold the plunger pushed outwards meanwhile, so that the rail passes under it. At the end it rests on the board's user button and sticks out by about 1 mm. Press it: the button should click, and the plunger should come back up.
+- **TV, plunger on top:** no knife and no glue. Lay the front face down and push `plunger.stl` through the hole in the top wall from the inside, the wide end with the sloped edges outwards, until its collar sits in the pocket. It must slide freely. If not, remove stringing first. **Then** put in glass, board and rails, and hold the plunger pushed outwards meanwhile, so that the rail passes under it. At the end it rests on the board's user button. When the TV stands upright, it sticks out by about 1 mm. Press it: the button should click, and the plunger should come back up.
 - **The plain display frame** has the same plunger, `minimal/display_minimal/plunger.stl`.
 - **Inserts, optional and only for the TV:** melt three M3 inserts into the 4.0 holes in the front, straight and flush. One that sticks out keeps the back from closing. Screws: countersunk M3 × 10, DIN 7991, 2 mm hex key. The back also clicks on without screws.
 - **The plain display frame** takes two inserts and two of the same screws.
