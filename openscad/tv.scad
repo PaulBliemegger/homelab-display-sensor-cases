@@ -8,7 +8,7 @@ YF = FRONT+stack+19.2;  YB = YF+14;                // seam and back of the case
 ZK = 8;
 SCREWS = [[X0+7.5, 1, FRONT-0.1], [X0+7.5, TOP-8, FRONT-0.1], [X1-8, 0, FRONT+1.5]];
 BUMPS = [[-CW/2, ZC-20], [-CW/2, ZC+15], [CW/2, ZC-22]];
-KNOBS = [X1-27, X1-11];  KEYS = [X1-58, X1-50, X1-42];  HX = [XM-37, XM+37];  FX = [X0+23.5, X1-24];
+KNOBS = [X1-27, X1-11];  KEYS = [X1-58, X1-50, X1-42];  HX = [XM-37.8, XM+37.8];  FX = [X0+23.5, X1-24];
 
 module front() difference() {
   union() {
@@ -27,9 +27,9 @@ module front() difference() {
   pin_holes();
   for (k=[1:11]) slab(X0+10.5+k*4.6, X0+12.9+k*4.6, ZK-6.5, ZK+6.5, 1.15, -1, FRONT+0.5);
   for (k=[0:5]) bx(X0+23.5+k*4.6, X0+25.9+k*4.6, 9, 22, ZB-1, ZB+3.5);
-  for (x=KNOBS) ycyl(2.7, -1, 6, x, ZK);
-  for (x=KEYS) bx(x-3.2, x+3.2, -1, 6, ZK-3.2, ZK+3.2);
-  for (x=HX) bx(x-3.3, x+3.3, 16.7, 23.3, T0-0.5, TOP+1);
+  for (x=KNOBS) { ycyl(2.7, -1, 6, x, ZK); entry() translate([x, ZK]) circle(2.7, $fn=48); }
+  for (x=KEYS) { bx(x-3.2, x+3.2, -1, 6, ZK-3.2, ZK+3.2); entry() translate([x, ZK]) square(6.4, true); }
+  for (x=HX) bx(x-2.3, x+2.3, 16.7, 23.3, T0-0.5, TOP+1);
   for (x=FX) bx(x-4.3, x+4.3, 11.7, 20.3, ZB-1, ZB+3.5);
   for (b=BUMPS) ball(1.1, [b[0], YF-2, b[1]]);
   for (s=SCREWS) ycyl(insert_hole/2, YF-insert_depth, YF+1, s[0], s[1], n=64);
@@ -62,7 +62,8 @@ module handle() {
     translate([XM, 0, TOP+11.5]) prism(15, 25) difference() { offset(r=2.5, $fn=32) square([76, 18], true); translate([0, -4.9]) offset(r=1.5, $fn=32) square([67, 13], true); }
     bx(-300, 300, -300, 300, TOP, TOP+60);
   }
-  for (x=HX) bx(x-2.95, x+2.95, 17.05, 22.95, TOP-2.6, TOP+0.1);
+  for (q=[-1, 1]) bx(XM+q*35, XM+q*40.5, 15, 25, TOP, TOP+3);                   // square feet cover the slots in the case
+  for (x=HX) side(x-1.95, x+1.95, [[17.05, TOP+0.1], [17.05, TOP], [19.65, TOP-2.6], [22.95, TOP-2.6], [22.95, TOP+0.1]]);    // 45 degrees below, prints without support
 }
 module keys() { bx(X1-62, X1-38, 3.5, 5.1, ZK-5, ZK+5); for (x=KEYS) hull() { bx(x-2.9, x+2.9, -1.2, 4, ZK-2.9, ZK+2.9); bx(x-2.3, x+2.3, -1.8, 4, ZK-2.3, ZK+2.3); } }
 module knob(x) { difference() { hull() { ycyl(6.6, -5.2, 0, x, ZK, n=10); ycyl(5.8, -6, 0, x, ZK, n=10); } bx(x-0.7, x+0.7, -9, -5.2, ZK, ZK+9); } ycyl(2.45, -0.1, 3, x, ZK); }

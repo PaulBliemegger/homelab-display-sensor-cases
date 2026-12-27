@@ -32,8 +32,8 @@ run() {
     cartridge)
       for p in floor console cartridge label keys; do make cartridge $p retro/cartridge/$p.stl; done ;;
     controller)
-      for p in front back stand dpad; do make controller $p retro/controller/$p.stl; done
-      for p in button pill; do make controller $p retro/controller/${p}_print_2.stl; done ;;
+      for p in front back stand dpad pills; do make controller $p retro/controller/$p.stl; done
+      make controller button retro/controller/button_print_2.stl ;;
     minimal)
       for p in front back foot_left foot_right dot; do make minimal_frame $p minimal/display_minimal/$p.stl; done
       make minimal_frame rail minimal/display_minimal/rail_print_2.stl ;;

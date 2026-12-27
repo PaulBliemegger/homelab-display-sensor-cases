@@ -45,7 +45,8 @@ module rail_posts(y1) {
 }
 module pegs(y1, r2) {
   stop = YBD+SLACK;
-  for (h=HOLES) { ycyl(h[2], stop, y1, h[0], ZC+h[1], r2=h[2]+r2); ycyl(peg_diameter/2, YBD-1.6, stop+0.1, h[0], ZC+h[1], n=32); }
+  for (h=HOLES) { ycyl(h[2], stop, y1, h[0], ZC+h[1], r2=h[2]+r2); ycyl(peg_diameter/2, YBD-1.6, stop+0.1, h[0], ZC+h[1], n=32);
+    ycyl(peg_diameter/2, YBD+0.1, stop+0.01, h[0], ZC+h[1], r2=peg_diameter/2+SLACK-0.09, n=32); }    // wider root against snapping, stays behind the board
 }
 module window() {
   prism(-9, 9) rr(WX0, WX1, WZ0, WZ1, 1.5);

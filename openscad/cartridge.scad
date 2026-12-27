@@ -45,17 +45,19 @@ module console() difference() {
       for (k=[0:floor((battery_length-5.5)/6.6)]) bx(b0+0.7+k*6.6, b0+3.1+k*6.6, dy-w-0.5, dy+37, 4, 10.4);
       for (x=KEYS) slab(x-4.9, x+4.9, 4.2, 9.6, 1.5, -dy-37, -dy+w+0.5);
       bx(-cx+2.6, cx-2.6, cy0+4, cy1-2.6, 0, hz+15);
-      translate([bxc-RX, yb-reset_from_usb, 5.5]) cylinder(h=30, r=1, $fn=32);
+      hull() { bx(-cx+2.6, cx-2.6, cy0+4, cy1-2.6, hz-0.4, hz-0.39); bx(-cx+2.2, cx-2.2, cy0+3.6, cy1-2.2, hz, hz+0.01); }    // the top lies on the plate
     }
     intersection() {
       union() {                                                            // these hold board, battery and sensor down
         for (q=[-1, 1]) bx(bxc+q*(PW-2.4), bxc+q*(PW-0.3), yb-PL+0.2, yb-PL+1.6, zb+PT+0.4, hz-2);
-        bx(b0+3.4, b0+4.9, b2+2.7, b3-2.9, battery_height+0.9, hz-2); bx(b0+6.9, b1-3.7, b3-3.6, b3-2.4, battery_height+0.9, hz-2);
+        pad(b0+2, b0+8, b2+2.7, b3-0.6, battery_height+battery_top_gap, hz-2); pad(b0+2, b1-3.7, b3-3.6, b3-0.6, battery_height+battery_top_gap, hz-2);    // wide pads, beside the opening for the cartridge
+        translate([bxc-RX, yb-reset_from_usb, zb+PT+usb_height+0.35]) cylinder(h=hz-2-(zb+PT+usb_height+0.35), r=1.8, $fn=48);    // guides the paperclip to the reset button, ends just above the USB port
         bx(S[0]-6.5, S[0]+4.1, S[1]-0.6, S[1]+0.6, 3.6+sensor_thickness, hz-2);
       }
       chbox(-dx+0.5, dx-0.5, -dy+0.5, dy-0.5, -9, hz-0.5, c);
     }
   }
+  translate([bxc-RX, yb-reset_from_usb, 0]) { translate([0, 0, 5.5]) cylinder(h=30, r=1, $fn=32); translate([0, 0, hz-0.4]) cylinder(h=0.41, r1=1, r2=1.4, $fn=32); }    // reset hole
   for (s=SNAP) ball(1.25, [s[0]*(dx-w), s[1], 1.6]);
   translate([-200, -200, -20]) cube([400, 400, 20]);
 }
@@ -68,11 +70,12 @@ module cartridge() difference() {
       }
       bx(-cx+4.6, cx-4.6, cy0+6, cy1-4.6, hz-3, hz+0.8);
       hull() { bx(-cx+4.6, cx-4.6, cy0+6, cy1-4.6, hz+0.7, hz+0.71); bx(-cx+2, cx-2, cy0+2, cy1-2, hz+4.7, hz+4.8); }
-      for (k=[0:4], q=[-1, 1]) { z = hz+11+k*4.8; bx(q*(cx-1.1), q*30, -60, 60, z, z+2.4); bx(q*(cx-4), q*30, cy-5, cy+5, z+0.3, z+2.1); }
+      for (k=[0:4], q=[-1, 1]) { z = hz+11+k*4.8; prism(-60, 60) polygon([[q*(cx-1.1), z], [q*(cx+0.1), z-1.2], [q*(cx+0.1), z+2.4], [q*(cx-1.1), z+2.4]]); bx(q*(cx-4), q*30, cy-5, cy+5, z+0.3, z+2.1); }
     }
     slab(-17.2, 17.2, hz+4.2, hz+34.6, 2.2, cy0+0.3, cy0+3);
   }
   slab(-15.8, 15.8, hz+5.6, hz+33.2, 1.8, cy0-30, cy0+1.4);
+  hull() { slab(-15.8, 15.8, hz+5.6, hz+33.2, 1.8, cy0+1.39, cy0+1.4); slab(-15.8, 15.8, hz+4.2, hz+33.2, 1.8, cy0-0.01, cy0); }    // 45 degrees, this edge prints as a ceiling
 }
 module label() {
   slab(-15.5, 15.5, hz+5.9, hz+32.9, 1.6, cy0+0.2, cy0+1.4);
