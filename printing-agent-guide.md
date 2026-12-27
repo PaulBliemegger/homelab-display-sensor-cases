@@ -31,15 +31,16 @@ One display and two room sensors for temperature and humidity.
 
 ### Files and how often to print them
 
-Files with `_print_2` in the name are needed twice, all others once. The retro set makes 22 parts.
+Files with `_print_2` in the name are needed twice, all others once. The retro set makes 23 parts.
 
 | File | On the plate (x × y × z) | Colour | How it lies |
 |---|---|---|---|
-| `retro/tv/front.stl` | 141.5 × 96 × 28 | bone | face down |
+| `retro/tv/front.stl` | 141.5 × 95.2 × 28 | bone | face down |
 | `retro/tv/back.stl` | 141.5 × 95.2 × 34.8 | bone | flat, pegs up |
 | `retro/tv/rail_print_2.stl` | 113 × 7.3 × 3.7 | black | flat |
 | `retro/tv/handle.stl` | 81 × 25.6 × 10 | black | flat |
 | `retro/tv/keys.stl` | 24 × 10 × 6.9 | white | keys up |
+| `retro/tv/plunger.stl` | 7.2 × 5.1 × 2.8 | white | on its flat side. The loose button on top |
 | `retro/tv/knob_print_2.stl` | 13.2 × 12.6 × 9 | black | face down, peg up |
 | `retro/tv/foot_print_2.stl` | 18 × 34 × 7.6 | black | peg up |
 | `retro/cartridge/floor.stl` | 70 × 46 × 14.3 | black | flat |
@@ -60,7 +61,7 @@ Files with `_print_2` in the name are needed twice, all others once. The retro s
 
 ## 3. Printer, slicer and material
 
-**Printer:** Elegoo Centauri Carbon 2 with a 0.4 mm nozzle. Colours are changed by hand. OrcaSlicer 2.5.4 slices all parts. It warns about "floating regions" in `retro/tv/front.stl`. A layer check found only bridges there and nothing that starts in mid-air, so supports aren't needed. The other parts give no warnings. ElegooSlicer should work too, but hasn't been tried.
+**Printer:** Elegoo Centauri Carbon 2 with a 0.4 mm nozzle. Colours are changed by hand. OrcaSlicer 2.5.4 slices all parts. Its old warning about "floating regions" in `retro/tv/front.stl` is gone (checked with 2.5.3): the bar between two air slots in the floor started in mid-air above the slot of the left foot. Those two slots were behind the foot and are left out now. ElegooSlicer should work too, but hasn't been tried.
 
 | Setting | Value |
 |---|---|
@@ -111,6 +112,10 @@ The variable names are from `openscad/measurements.scad`.
 | Front of glass to back of board | 7.0 | `stack` | Estimate. The rails set this distance | **Unsure** |
 | Tallest socket on the back | 5.6 | `tallest_part` | Estimate | **Unsure** |
 | Display's USB port, buttons and mounting holes | see file | `display_usb_from_top`, `…_button_from_right`, `hole1_…` to `hole3_…` | Photos | **Unsure**, may be about 1 mm off |
+| Middle of the display's USB port to the back of the board | 1.7 | `display_usb_depth` | Estimate | **Unsure** |
+| Buttons of the display, board edge to button tip | 1.6 | `button_height` | Estimate | **Unsure**. Sets the length of the plunger |
+| Slot for the memory card, from the USB edge | 53, 18.5 wide | `sd_slot_from_right`, `sd_slot_width` | Photos | **Unsure** |
+| Opening in the case for the wire of the SHT45, from the board's left edge | 17.6, 12 wide | `cable_gap_from_left`, `cable_gap_width` | Design choice. Not for the display's flat cable | Change it only if the wire needs another place |
 | Edge of the visible picture | see file | `cover_left`, `_right`, `_top`, `_bottom` | Photos and published sizes | **Unsure** |
 | Heat-set inserts | M3, 5.7 long, 4.6 outer diameter, in 4.0 holes | `insert_hole`, `insert_depth` | Shop page | Test on the fit card |
 
@@ -137,8 +142,9 @@ All in `test_parts_first/`, on one plate. `test-guide.pdf` has pictures. Tests n
 | Glass rattles, or the rail pinches it | `glass_thickness` |
 | Rail is too tight between glass and board, or the flat cable is stretched or squeezed | Measure and set `stack`. Never smaller than the real distance |
 | Frame covers part of the picture, or shows the black border | `cover_left`, `cover_right`, `cover_top`, `cover_bottom` |
-| Plug hits the frame | `display_usb_from_top`, `plug_opening_long`, `plug_opening_short` |
-| Buttons hit the rail | `user_button_from_right`, `reset_button_from_right`. The third button, boot, sits between them. All three values also move the springy key and the pin holes in the case |
+| Plug hits the frame | `display_usb_from_top`, `display_usb_depth`, `plug_opening_long`, `plug_opening_short` |
+| Memory card or its slot hits the rail | `sd_slot_from_right`, `sd_slot_width` |
+| Buttons hit the rail | `user_button_from_right`, `reset_button_from_right`. The third button, boot, sits between them. `user_button_from_right` also moves the plunger, the other two the pin holes in the case |
 
 **Before changing `fit_gap`,** rule out the printer: elephant's foot, stringing, too much flow. If all parts are too tight, calibrate flow first. `fit_gap` changes every case that clicks or slides together, so all of those parts have to be exported again.
 
@@ -149,11 +155,11 @@ The models are OpenSCAD files in `openscad/`. With the default values, they give
 | File | Makes | Values for `part` |
 |---|---|---|
 | `measurements.scad` | Nothing by itself. **All measurements are here, the only file to edit** | |
-| `tv.scad` | TV | `front`, `back`, `rail`, `handle`, `keys`, `knob`, `foot` |
+| `tv.scad` | TV | `front`, `back`, `rail`, `handle`, `keys`, `plunger`, `knob`, `foot` |
 | `cartridge.scad` | Cartridge | `floor`, `console`, `cartridge`, `label`, `keys` |
 | `controller.scad` | Controller | `front`, `back`, `stand`, `dpad`, `button`, `pills` |
 | `tile.scad` | Both tiles | `front_fade` (tile A), `front_rows` (tile B), `back`, `dot` |
-| `minimal_frame.scad` | Plain display frame | `front`, `back`, `rail`, `foot_left`, `foot_right`, `dot` |
+| `minimal_frame.scad` | Plain display frame | `front`, `back`, `rail`, `foot_left`, `foot_right`, `dot`, `plunger` |
 | `test_parts.scad` | Test pieces | `fit_card`, `display_gauge`, `screen_frame`, `rail`, `cartridge_floor`, `click_box`, `click_lid` |
 | `tools.scad`, `sensor_common.scad`, `display_common.scad` | Shared code | |
 
@@ -173,18 +179,21 @@ The models are OpenSCAD files in `openscad/`. With the default values, they give
 | `battery_top_gap` | Cartridge console and Controller back |
 | Battery, XIAO or SHT41 values | Cartridge, Controller, and the tiles if used. `cartridge_floor` as the test |
 | `sensor_…` values | Also the TV's front, because it has a holder for the optional SHT45 |
-| Glass, display board, `stack`, holes, buttons, plug | TV: front, back and both rails. `screen_frame`, `rail` and `display_gauge` as tests |
+| `button_height` | TV: plunger only |
+| `cable_gap_…` | TV front and back |
+| Glass, display board, `stack`, holes, buttons, card slot, USB port, plug | TV: front, back, plunger and both rails. `screen_frame`, `rail` and `display_gauge` as tests |
 | `insert_…`, `screw_…` | TV front and back |
-| `fit_gap` | All cases. `click_box` and `click_lid` as the test |
+| `fit_gap` | All cases, and the TV's plunger. `click_box` and `click_lid` as the test |
 
 **Limits**
 
 - The number in `[ ]` behind a value is the range that was checked, at both ends and on the computer only. Outside it, look closely at the assembled view.
 - Larger values make a case grow. Smaller values don't make the sensor cases smaller than they are now.
 - `stack` must never be smaller than measured, or the case presses on the glass. OpenSCAD stops with a message if `stack`, glass and board can't fit together.
-- `fit_gap` covers lids, click rims and the posts that keep the display's rails in place. Small plug-in parts (knobs, handle, feet, label, the cartridge in its console) have their own fixed gap.
+- `fit_gap` covers lids, click rims, the TV's plunger and the posts that keep the display's rails in place. Small plug-in parts (knobs, handle, feet, label, the cartridge in its console) have their own fixed gap.
 - `tallest_part` only affects the plain display frame.
-- Fixed: the gap for the display's card slot, the position of the spacers behind the rails, decoration, wall thickness and cable paths. Changing those means editing the case's own file.
+- `button_height`: a value that is a little too small or too large does no harm, because the plunger rests loosely on the button and can move up by at least 0.5. More than 0.5 too small would keep the button pressed. OpenSCAD stops with a message if the button is too tall for the room above the board.
+- Fixed: the position of the spacers behind the rails (only the one at the top left makes room for the card slot), decoration, wall thickness and cable paths. Changing those means editing the case's own file.
 - After a change, look at "assembled" and check that every part still fits the 256 × 256 plate.
 
 ## 7. Why the cases are built this way
@@ -205,6 +214,7 @@ Keep these properties when you change a shape.
 | Cartridge: a tube guides the paperclip from the reset hole down to just above the USB port | A tilted paperclip can't reach the battery |
 | TV: rails carry glass and board separately, and the back presses on the rails | Nothing may press on the glass. The two pieces aren't fixed to each other |
 | TV: three pegs in the back go into the board's holes | They keep the board in place when a cable is plugged in. Their wider root helps against snapping and stays behind the board |
+| TV: the button on top is a loose plunger with a wide collar on the inside | Nothing has to bend or be cut. The collar keeps it from falling out, and the button on the board pushes it back up |
 
 **Design rules used**
 
@@ -217,7 +227,8 @@ Keep these properties when you change a shape.
 
 ## 8. After printing
 
-- **TV, springy key on top:** it prints with three thin ribs in the slit beside it. Cut them with a sharp knife, or the key won't move.
+- **TV, plunger on top:** no knife and no glue. Lay the front face down and push `plunger.stl` through the hole in the top wall from the inside, the wide end with the sloped edges outwards, until its collar sits in the pocket. It must slide freely. If not, remove stringing first. **Then** put in glass, board and rails, and hold the plunger pushed outwards meanwhile, so that the rail passes under it. At the end it rests on the board's user button and sticks out by about 1 mm. Press it: the button should click, and the plunger should come back up.
+- **The plain display frame** has the same plunger, `minimal/display_minimal/plunger.stl`.
 - **Inserts, optional and only for the TV:** melt three M3 inserts into the 4.0 holes in the front, straight and flush. One that sticks out keeps the back from closing. Screws: countersunk M3 × 10, DIN 7991, 2 mm hex key. The back also clicks on without screws.
 - **The plain display frame** takes two inserts and two of the same screws.
 - **Don't glue anything yet.** The owner lets the electronics run outside the cases for a day first. Then use little glue, and keep it away from ports, clicks and reset holes.
@@ -233,9 +244,10 @@ Keep these properties when you change a shape.
 | All STL files are closed, printable solids | Any real print |
 | Parts don't overlap, and electronics of the listed sizes fit inside | Real sizes of the display's holes, ports and stack |
 | Parts changed on 27 December (closed button holes, pills on a bar, reset tube, battery pads, handle pegs, root of the TV's pegs) don't overlap each other, the battery or the boards | How these new shapes print and fit |
+| The TV's plunger slides freely, can't fall out, and stays clear of glass and rail while the display goes in, with `button_height` from 0.5 to 2.2 | Real height of the buttons, and how the plunger feels |
 | Back, console and display can be put on without collisions | How firmly the clicks hold in real PLA |
 | The clicks of both display backs were corrected and checked again on 27 December, because their bumps were too short to catch | |
-| All parts sliced before the changes of 27 December, and no layer started in mid-air. The changed parts haven't been sliced yet. The only warning is "floating regions" for `retro/tv/front.stl`, see section 3 | Bridges and the springy key |
+| All parts sliced before the changes of 27 December, and no layer started in mid-air. The changed parts haven't been sliced yet. The TV's and the plain frame's fronts and the plunger were sliced again with OrcaSlicer 2.5.3, without warnings | Bridges |
 | | Inserts in the 4.0 holes |
 
 **What helps the owner most after the test print:** for each of the five tests, "fits" or what is off, on which side, by how many millimetres. Add the caliper readings from the list in section 4 and the filament used.

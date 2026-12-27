@@ -12,6 +12,8 @@ A small TV for an e-paper display, and a game cartridge and a controller for two
 
 The TV's handle is decoration. Don't carry the TV by it.
 
+The TV's button on top is a loose part, `plunger.stl`. It goes in from the inside **before** the display, and nothing has to be cut or glued.
+
 ## What's here
 
 | Path | What it is |

@@ -22,6 +22,9 @@ Nothing has been printed yet.
 | Hole bottom left, to the left and bottom edge | `hole3_from_left`, `hole3_from_bottom` | 13.2, 14.5 | |
 | Middle of the display's USB port to the top edge | `display_usb_from_top` | 24.4 | |
 | Glass edge to board edge, USB side | `board_right_gap` | 1.5 | |
+| Top edge of the board to the tip of a button | `button_height` | 1.6 | |
+| Back of the board to the middle of the USB port | `display_usb_depth` | 1.7 | |
+| Card slot: USB edge to its near side, and its width | `sd_slot_from_right`, `sd_slot_width` | 53, 18.5 | |
 | Battery at its thickest spot | `battery_height` | 9 | |
 
 Look at the display from the front, with the USB port on the right and the buttons on top.
@@ -45,6 +48,8 @@ All of these are untested until someone has printed them.
 | 2026-12-27 | TV handle and front | Handle pegs slope at 45° below. Pegs and slots are narrower, 3.9 and 4.6, and sit fully under the handle's square feet | The pegs hung in the air, and a gap beside the handle led into the case |
 | 2026-12-27 | TV back, back of the plain display frame | Wider root on the three pegs | Pegs could snap off |
 | 2026-12-27 | TV front, controller front, cartridge console | Holes in the face on the plate widen by 0.4 at the mouth | The first layer spreads |
+| 2026-12-27 | TV front, front of the plain display frame | Loose button `plunger.stl` in a hole with a pocket, instead of the springy key with three ribs to cut | The key was fragile and needed a knife |
+| 2026-12-27 | TV front | The two air slots behind the left foot are left out | The bar between them started in mid-air |
 
 ## Out of date
 
@@ -52,13 +57,13 @@ All of these are untested until someone has printed them.
 |---|---|
 | `sliced/after_the_tests/2_sensor_shells_bone.3mf` | Cartridge, controller front and back |
 | `sliced/after_the_tests/3_sensor_dark_parts_black.3mf` | Console, cross, pills |
-| `sliced/after_the_tests/4_accents_white.3mf` | Controller buttons. The old pegs are too long for the new holes |
+| `sliced/after_the_tests/4_accents_white.3mf` | Controller buttons. The old pegs are too long for the new holes. The TV's plunger is missing |
 | `sliced/after_the_tests/5_tv_shells_bone_PROVISIONAL.3mf` | TV front and back |
 | `sliced/after_the_tests/6_tv_dark_parts_black_PROVISIONAL.3mf` | TV handle. The old pegs are too wide for the new slots |
 | `retro/controller/reference-sheet.pdf` | Pills, closed holes, battery pads |
 | `retro/cartridge/reference-sheet.pdf` | Label recess, grooves, reset tube, battery pads |
-| `retro/tv/reference-sheet.pdf` | Handle, pegs in the back |
-| `minimal/display_minimal/reference-sheet.pdf` | Root of the pegs in the back, a small detail |
+| `retro/tv/reference-sheet.pdf` | Handle, pegs in the back, button on top and its assembly, air slots in the floor |
+| `minimal/display_minimal/reference-sheet.pdf` | Button on top and its assembly. Root of the pegs in the back, a small detail |
 
 `sliced/print_first/1_test_parts_black.3mf` and `test_parts_first/test-guide.pdf` are still right.
 
