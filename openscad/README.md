@@ -1,0 +1,54 @@
+# Homelab cases in OpenSCAD
+
+*English below.*
+
+## Deutsch
+
+1. [OpenSCAD](https://openscad.org) installieren und alle Dateien in **einem** Ordner lassen.
+2. Teile mit dem Messschieber messen, Werte in `measurements.scad` eintragen, speichern.
+3. Eine Datei öffnen, zum Beispiel `cartridge.scad`. Oben bei `part = "..."` das Teil wählen (oder rechts im Customizer).
+4. F6 (rendern), dann F7 (STL speichern). Die Teile liegen schon richtig für den Druck, ohne Stützen.
+
+Alle Teile auf einmal: `export_all.bat` (Windows) oder `sh export_all.sh` (Mac, Linux).
+
+**Zuerst `test_parts.scad` drucken.** Einfach echte Messwerte eintragen, das Spiel kommt automatisch dazu. Passt etwas zu stramm: `fit_gap` in kleinen Schritten von 0.05 erhöhen. Mit mehr Spiel klicken die Deckel schwächer.
+
+**Grenzen**
+- Die Zahlen in [ ] sind der geprüfte Bereich. Größere Werte machen das Gehäuse größer. Kleinere Werte machen die Sensor-Gehäuse nicht kleiner als jetzt.
+- `stack` nicht kleiner als gemessen eintragen, sonst drückt das Gehäuse auf das Glas.
+- Beim Display wandern USB, Taster und die drei Löcher mit. Die Aussparung für den Kartenslot und die Abstandshalter hinter den Schienen haben feste Plätze an der Platine.
+- `fit_gap` gilt für Deckel, Klick-Rand und die Abstandshalter, die die Schienen halten. Die kleinen Steckteile (Knöpfe, Griff, Füße, Label, Cartridge) haben ihr eigenes festes Spiel.
+- Die Gehäuse sind für Senkkopfschrauben M3 x 10. Andere Längen: `insert_depth` anpassen.
+- Verzierung, Wandstärken und Kabelwege sind fest.
+
+## English
+
+1. Install [OpenSCAD](https://openscad.org) and keep all files in **one** folder.
+2. Measure the parts with calipers, type the values into `measurements.scad`, save.
+3. Open one file, for example `cartridge.scad`. Choose the part at the top, `part = "..."` (or in the Customizer on the right).
+4. F6 (render), then F7 (save STL). The parts already lie the right way up for printing, without supports.
+
+Everything at once: `export_all.bat` (Windows) or `sh export_all.sh` (Mac, Linux).
+
+**Print `test_parts.scad` first.** Type in what the calipers show, the room around each part is added for you. If something is too tight, raise `fit_gap` in small steps of 0.05. The lids click less firmly with a larger gap.
+
+**Limits**
+- The numbers in [ ] are the range that was checked. Larger values make the case grow. Smaller values do not make the sensor cases smaller than they are now.
+- Never type in a `stack` smaller than measured, or the case will press on the glass.
+- On the display, the USB port, the buttons and the three holes follow your values. The gap for the card slot and the spacers behind the rails have fixed places on the board.
+- `fit_gap` is used for lids, click rims and the posts that keep the rails in place. The small plug-in parts (knobs, handle, feet, label, cartridge) have their own fixed gap.
+- The cases are made for countersunk M3 x 10 screws. For another length change `insert_depth`.
+- Decoration, wall thickness and cable paths are fixed.
+
+## Files
+
+| File | Parts | Print twice |
+|---|---|---|
+| `test_parts.scad` | fit_card, display_gauge, screen_frame, rail, cartridge_floor, click_box, click_lid | rail |
+| `tv.scad` | front, back, rail, handle, keys, knob, foot | rail, knob, foot |
+| `cartridge.scad` | floor, console, cartridge, label, keys | |
+| `controller.scad` | front, back, stand, dpad, button, pill | button, pill |
+| `minimal_frame.scad` | front, back, rail, foot_left, foot_right, dot | rail |
+| `tile.scad` | front_fade (Tile A), front_rows (Tile B), back, dot | back and dot, if you print both tiles |
+
+`display_common.scad`, `sensor_common.scad` and `tools.scad` are helpers. They only have to be in the same folder.

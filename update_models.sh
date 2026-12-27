@@ -1,0 +1,51 @@
+#!/bin/sh
+# Exports parts from openscad/ straight over the STL files in this repository.
+# Usage: sh update_models.sh tests|tv|cartridge|controller|minimal|tiles|all
+cd "$(dirname "$0")" || exit 1
+OPENSCAD=${OPENSCAD:-openscad}
+[ -x /Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD ] && OPENSCAD=/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD
+failed=0
+
+# make <scad file> <part> <STL file>. The old STL stays if the export fails.
+make() {
+  if "$OPENSCAD" -q -o new_part.stl -D "part=\"$2\"" "openscad/$1.scad" && [ -s new_part.stl ]; then
+    mv new_part.stl "$3" && echo "updated $3"
+  else
+    rm -f new_part.stl; echo "FAILED  $3"; failed=1
+  fi
+}
+
+run() {
+  case $1 in
+    tests)
+      t=test_parts_first
+      make test_parts fit_card        $t/test_fit_card.stl
+      make test_parts display_gauge   $t/test_display.stl
+      make test_parts screen_frame    $t/test_screen_frame.stl
+      make test_parts rail            $t/test_rail_print_2.stl
+      make test_parts cartridge_floor $t/test_cartridge_floor.stl
+      make test_parts click_box       $t/test_click_box.stl
+      make test_parts click_lid       $t/test_click_lid.stl ;;
+    tv)
+      for p in front back handle keys; do make tv $p retro/tv/$p.stl; done
+      for p in rail knob foot; do make tv $p retro/tv/${p}_print_2.stl; done ;;
+    cartridge)
+      for p in floor console cartridge label keys; do make cartridge $p retro/cartridge/$p.stl; done ;;
+    controller)
+      for p in front back stand dpad; do make controller $p retro/controller/$p.stl; done
+      for p in button pill; do make controller $p retro/controller/${p}_print_2.stl; done ;;
+    minimal)
+      for p in front back foot_left foot_right dot; do make minimal_frame $p minimal/display_minimal/$p.stl; done
+      make minimal_frame rail minimal/display_minimal/rail_print_2.stl ;;
+    tiles)
+      make tile front_fade minimal/tile_a/front.stl
+      make tile front_rows minimal/tile_b/front.stl
+      for p in back dot; do for t in a b; do make tile $p minimal/tile_$t/$p.stl; done; done ;;
+    all) for c in tests tv cartridge controller minimal tiles; do run $c; done ;;
+    *) echo "Usage: sh update_models.sh tests|tv|cartridge|controller|minimal|tiles|all"; exit 2 ;;
+  esac
+}
+
+[ $# -gt 0 ] || run help
+for c in "$@"; do run "$c"; done
+exit $failed

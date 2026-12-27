@@ -1,0 +1,233 @@
+# 3D printing guide for AI agents: retro sensor and display cases
+
+For the AI assistant of the person who prints, measures and adjusts these parts. It covers the models, the slicer settings, the test pieces and how to correct a bad fit. The electronics' firmware and home network are the owner's part and aren't needed here.
+
+- **As of:** 27 December 2026. **Nothing has been printed yet.** All fits are checked on the computer only.
+- **File paths** are relative to the folder this file is in.
+- **All sizes are in millimetres.** Answer in the language of the person you're helping. The comments in `openscad/measurements.scad` are in English and German.
+
+## 1. Rules
+
+1. **Test pieces first** (section 5). Don't recommend printing the big parts before they fit.
+2. **Never scale a part to make it fit.** The other parts would no longer match, and screw and plug holes would change too. Change the measurement that is wrong and export again.
+3. **Measure before you change a value.** Ask for the caliper reading, and for where and how the part is tight: which side, and by roughly how much.
+4. **Change one cause at a time** and reprint the small test piece before the real part.
+5. **Never press, bend or clamp a battery** to make it fit. Never cut or drill a case with a battery inside.
+6. **The display is fragile.** Glass and circuit board are two loose pieces, joined by a thin folded flat cable. Unplug it first, and stop if the cable pulls tight.
+7. **No metal, carbon-fibre or conductive filament.** Both sensors and the display use WiFi antennas inside the case.
+8. **Tell the owner what changed**, with the old and new value, so that all copies of the files stay the same.
+
+## 2. What is being printed
+
+One display and two room sensors for temperature and humidity.
+
+| Case | Contents | Finished size | Folder |
+|---|---|---|---|
+| **TV** | LilyGo T5 4.7" Plus e-paper display, V2.4 with touch glass. Runs on USB | 142 wide, 123 tall with handle and feet | `retro/tv` |
+| **Cartridge** on a small console | XIAO ESP32C6 board, 500 mAh battery, SHT41 sensor | 70 × 46 × 55 | `retro/cartridge` |
+| **Controller** on a stand | The same electronics as the Cartridge | 92 × 50 × 17, 57 tall on its stand | `retro/controller` |
+
+`minimal/` holds a plainer alternative for the same electronics: `tile_a` and `tile_b` (50 × 50 × 16 each) and `display_minimal` (127 × 85). The retro set is the chosen one, so print the plain set only if asked.
+
+### Files and how often to print them
+
+Files with `_print_2` in the name are needed twice, all others once. The retro set makes 23 parts.
+
+| File | On the plate (x × y × z) | Colour | How it lies |
+|---|---|---|---|
+| `retro/tv/front.stl` | 141.5 × 96 × 28 | bone | face down |
+| `retro/tv/back.stl` | 141.5 × 95.2 × 34.8 | bone | flat, pegs up |
+| `retro/tv/rail_print_2.stl` | 113 × 7.3 × 3.7 | black | flat |
+| `retro/tv/handle.stl` | 81 × 25.6 × 10 | black | flat |
+| `retro/tv/keys.stl` | 24 × 10 × 6.9 | white | keys up |
+| `retro/tv/knob_print_2.stl` | 13.2 × 12.6 × 9 | black | face down, peg up |
+| `retro/tv/foot_print_2.stl` | 18 × 34 × 7.6 | black | peg up |
+| `retro/cartridge/floor.stl` | 70 × 46 × 14.3 | black | flat |
+| `retro/cartridge/console.stl` | 70 × 46 × 15 | black | upside down, open side up |
+| `retro/cartridge/cartridge.stl` | 40 × 17.5 × 40.1 | bone | upside down, opening up |
+| `retro/cartridge/label.stl` | 31 × 27 × 2.2 | black | picture up |
+| `retro/cartridge/keys.stl` | 22.8 × 7.4 × 5.3 | white | keys up |
+| `retro/controller/front.stl` | 92 × 50 × 15 | bone | face down |
+| `retro/controller/back.stl` | 92 × 50 × 10.6 | bone | ribs up |
+| `retro/controller/stand.stl` | 48 × 46 × 28 | black | upright |
+| `retro/controller/dpad.stl` | 24.8 × 24.8 × 5.3 | black | face down, pegs up |
+| `retro/controller/button_print_2.stl` | 12 × 12 × 5.2 | white | face down, peg up |
+| `retro/controller/pill_print_2.stl` | 3.6 × 8.8 × 3.4 | black | face down, peg up |
+
+- The reference sheets still show the small keys and buttons in red. White is the current choice.
+- `test_cartridge_floor.stl` is the same part as `floor.stl`, and `test_rail_print_2.stl` the same as the TV's rail. If the test prints fit, keep them and don't print those parts again.
+- Each folder has a `reference-sheet.pdf` with pictures and assembly steps.
+
+## 3. Printer, slicer and material
+
+**Printer:** Elegoo Centauri Carbon 2 with a 0.4 mm nozzle. Colours are changed by hand. OrcaSlicer 2.5.4 slices all parts. It warns about "floating regions" in `retro/tv/front.stl`. A layer check found only bridges there and nothing that starts in mid-air, so supports aren't needed. The other parts give no warnings. ElegooSlicer should work too, but hasn't been tried.
+
+| Setting | Value |
+|---|---|
+| Start profile | `0.20mm Standard @Elegoo CC2 0.4 nozzle` |
+| Walls | **3** instead of 2. The only change to the profile |
+| Layer height | 0.2 |
+| Infill | 15% |
+| Supports | none. The parts are designed for that |
+| Orientation | as in the files. Turn off auto-orient |
+| Scale | 100% |
+| Filament profile | `Elegoo PLA @ECC2`, or the one that matches the filament |
+| Plate | `Textured PEI Plate` |
+
+- **Material:** ordinary PLA. The TV's and controller's fronts lie face down, so their faces take on the texture of the plate.
+- **Cat label:** plain black works, because the cat stands out by 1 mm. For a cat in another colour, pause at 1.2 mm and change the filament.
+- **Longest bridges:** about 10 mm over the USB slots.
+- **Watch the first layers**, because nothing has been printed yet.
+
+**Plates and estimates,** by OrcaSlicer. The sliced files are in `sliced/`.
+
+| Plate | Time | Filament |
+|---|---|---|
+| 1 Test parts, black | 1 h 42 min | 56 g |
+| 2 Sensor shells, bone | 1 h 16 min | 40 g |
+| 3 Dark sensor parts, black, without the floor | 59 min | 32 g |
+| 4 Accents, white | 10 min | 3 g |
+| 5 TV shells, bone | 3 h 32 min | 128 g |
+| 6 Dark TV parts, black | 33 min | 16 g |
+
+Plates 5 and 6 are provisional until tests 1 and 2 fit. **Use `back.stl` and plate 5 only in the version from 27 December, 12:37 UTC or later.** The clicks of older backs don't catch without screws. After any change to a model, the matching sliced files are out of date.
+
+## 4. Real parts and how sure each size is
+
+The variable names are from `openscad/measurements.scad`.
+
+| Part | Size in the models | Variables | Source | Certainty |
+|---|---|---|---|---|
+| Battery, type 902030, 500 mAh | 32 × 20 × 9 | `battery_length`, `_width`, `_height` | Owner's figures. The shop lists 30 × 20 × 9 | Good. Measure the thickest spot, and the length including the taped end |
+| XIAO ESP32C6, no pins | 21 × 17.8 × 1.2, USB port sticks out 1.5 | `board_length`, `_width`, `_thickness`, `usb_sticks_out` | Seeed's board files | Good |
+| USB-C port of the XIAO | 9 × 3.2 | `usb_width`, `usb_height` | Seeed's board files | Good |
+| Free height under the XIAO | 3 | `under_board` | Design choice, for solder and battery cable | Depends on the soldering |
+| Reset button of the XIAO | 2.32 from the long edge, 1.08 from the USB edge | `reset_from_side`, `reset_from_usb` | Seeed's drawing | Good |
+| SHT41 and SHT45 sensor boards | 13 × 10 × 1 | `sensor_length`, `_width`, `_thickness` | Owner's figures for the SHT41 | SHT45 assumed to be the same |
+| Display glass | 120 × 67, 1.1 thick | `glass_width`, `_height`, `_thickness` | Published size, thickness estimated | Outline good, thickness unsure |
+| Display board | 118.1 × 63.1 × 1.6 | `display_board_width`, `_height`, `_thickness` | Published size, thickness estimated | Outline good |
+| Glass edge to board edge, USB side | 1.5 | `board_right_gap` | Photos | **Unsure** |
+| Front of glass to back of board | 7.0 | `stack` | Estimate. The rails set this distance | **Unsure** |
+| Tallest socket on the back | 5.6 | `tallest_part` | Estimate | **Unsure** |
+| Display's USB port, buttons and mounting holes | see file | `display_usb_from_top`, `…_button_from_right`, `hole1_…` to `hole3_…` | Photos | **Unsure**, may be about 1 mm off |
+| Edge of the visible picture | see file | `cover_left`, `_right`, `_top`, `_bottom` | Photos and published sizes | **Unsure** |
+| Heat-set inserts | M3, 5.7 long, 4.6 outer diameter, in 4.0 holes | `insert_hole`, `insert_depth` | Shop page | Test on the fit card |
+
+**If they can measure only a few things,** take these first: `stack`, the three mounting holes, `display_usb_from_top`, `board_right_gap`, and the battery's thickest spot.
+
+## 5. Test pieces and what each result means
+
+All in `test_parts_first/`, on one plate. `test-guide.pdf` has pictures. Tests need the real electronics, so print them before or while the owner is there.
+
+| Test | How to try it | Good fit | If not, look at |
+|---|---|---|---|
+| **1. Screen frame and two rails** | One rail onto each long edge of the board, flat side towards the glass. Lay glass, board and rails into the frame, glass first. Plug in USB | Rails go on without force, glass lies flat, picture fully visible, plug goes in | See the list below |
+| **2. Hole gauge** `test_display.stl` | Hold it against the back of the board, three pegs over the three holes | All pegs drop in, the USB port sits between the two small walls | The `hole…` value of the peg that misses. Port off: `display_usb_from_top`. Left and right pegs too close together or too far apart: also check `display_board_width` |
+| **3. Cartridge floor** | Lay in battery, XIAO (port to the back edge) and SHT41 | Battery flat between its ribs, board on its four posts, sensor in its tray | Battery: `battery_length`, `battery_width`, or a bit more `battery_room`. Board: `board_width`, `board_length`. Sensor: `sensor_length`, `sensor_width`, and `sensor_thickness` for the holder above it |
+| **4. Click box and lid** | Press on, shake, open at the notches | Stays shut, opens by hand | Too tight: raise `fit_gap` in steps of 0.05, to 0.5 at most. A larger gap also weakens the click. Falls off: lower it in the same steps |
+| **5. Fit card** | Sensor into holders 1 and 2. Melt one insert into the post marked 4.0 | Sensor lies flat, insert straight and firm | Set `insert_hole` to the number that fits. Sensor: the `sensor_…` values. Ignore the openings A and B |
+
+**Test 1 in detail**
+
+| What happens | Likely value |
+|---|---|
+| Glass doesn't fit into the frame | `glass_width`, `glass_height`. The frame adds 0.7 on each side |
+| Rail doesn't go onto the board, or wobbles | `display_board_thickness`. The slot adds 0.2 |
+| Glass rattles, or the rail pinches it | `glass_thickness` |
+| Rail is too tight between glass and board, or the flat cable is stretched or squeezed | Measure and set `stack`. Never smaller than the real distance |
+| Frame covers part of the picture, or shows the black border | `cover_left`, `cover_right`, `cover_top`, `cover_bottom` |
+| Plug hits the frame | `display_usb_from_top`, `plug_opening_long`, `plug_opening_short` |
+| Buttons hit the rail | `user_button_from_right`, `reset_button_from_right`. The third button, boot, sits between them. All three values also move the springy key and the pin holes in the case |
+
+**Before changing `fit_gap`,** rule out the printer: elephant's foot, stringing, too much flow. If all parts are too tight, calibrate flow first. `fit_gap` changes every case that clicks or slides together, so all of those parts have to be exported again.
+
+## 6. Adjusting the models with OpenSCAD
+
+The models are OpenSCAD files in `openscad/`. With the default values, they give the same parts as the STL files. `openscad/README.md` explains them in German and English.
+
+| File | Makes | Values for `part` |
+|---|---|---|
+| `measurements.scad` | Nothing by itself. **All measurements are here, the only file to edit** | |
+| `tv.scad` | TV | `front`, `back`, `rail`, `handle`, `keys`, `knob`, `foot` |
+| `cartridge.scad` | Cartridge | `floor`, `console`, `cartridge`, `label`, `keys` |
+| `controller.scad` | Controller | `front`, `back`, `stand`, `dpad`, `button`, `pill` |
+| `tile.scad` | Both tiles | `front_fade` (tile A), `front_rows` (tile B), `back`, `dot` |
+| `minimal_frame.scad` | Plain display frame | `front`, `back`, `rail`, `foot_left`, `foot_right`, `dot` |
+| `test_parts.scad` | Test pieces | `fit_card`, `display_gauge`, `screen_frame`, `rail`, `cartridge_floor`, `click_box`, `click_lid` |
+| `tools.scad`, `sensor_common.scad`, `display_common.scad` | Shared code | |
+
+**Steps**
+
+1. Keep all files in one folder. Edit and save `measurements.scad`. Enter the plain caliper reading, because the files add the clearance themselves.
+2. Open the case's file. Set `part = "assembled"` to look at it, then one part name to export it.
+3. Render with F6, export with F7. Exported parts already lie the right way up for printing.
+4. Or from the command line: `openscad -o floor.stl -D 'part="floor"' cartridge.scad`
+5. To overwrite the STL files here directly: `sh update_models.sh`, see `AGENTS.md`. To export copies instead: `sh export_all.sh` (Mac, Linux) or `export_all.bat` (Windows, not tried yet). Both write all STL files to `openscad/export/`. On a Mac, the command-line program is `/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD`.
+6. Export and print the matching test piece first.
+
+**Which parts to export again**
+
+| Changed | Export again |
+|---|---|
+| Battery, XIAO or SHT41 values | Cartridge, Controller, and the tiles if used. `cartridge_floor` as the test |
+| `sensor_…` values | Also the TV's front, because it has a holder for the optional SHT45 |
+| Glass, display board, `stack`, holes, buttons, plug | TV: front, back and both rails. `screen_frame`, `rail` and `display_gauge` as tests |
+| `insert_…`, `screw_…` | TV front and back |
+| `fit_gap` | All cases. `click_box` and `click_lid` as the test |
+
+**Limits**
+
+- The number in `[ ]` behind a value is the range that was checked, at both ends and on the computer only. Outside it, look closely at the assembled view.
+- Larger values make a case grow. Smaller values don't make the sensor cases smaller than they are now.
+- `stack` must never be smaller than measured, or the case presses on the glass. OpenSCAD stops with a message if `stack`, glass and board can't fit together.
+- `fit_gap` covers lids, click rims and the posts that keep the display's rails in place. Small plug-in parts (knobs, handle, feet, label, the cartridge in its console) have their own fixed gap.
+- `tallest_part` only affects the plain display frame.
+- Fixed: the gap for the display's card slot, the position of the spacers behind the rails, decoration, wall thickness and cable paths. Changing those means editing the case's own file.
+- After a change, look at "assembled" and check that every part still fits the 256 × 256 plate.
+
+## 7. Why the cases are built this way
+
+Keep these properties when you change a shape.
+
+| Property | Reason |
+|---|---|
+| Sensor in its own space, with a wall to the board and battery and its own slots | Warmth from the electronics would falsify the temperature |
+| Openings low at the sensor and high at the warm parts. The Cartridge is hollow and works as a chimney | Warm air should leave without passing the sensor |
+| USB port reaches through the wall | Any USB-C plug fits, and the battery is charged through it, so the opening must stay clear |
+| Paperclip hole above the reset button | Needed for updates without opening the case |
+| Nothing but plastic around the board's end opposite the USB port, and no cables there | The antenna sits there |
+| 3 mm under the XIAO in the Cartridge | Battery wires are soldered to pads on the underside |
+| Room for two parts of about 8 × 3 × 3 beside battery or board | Two resistors on short wires |
+| Battery lies loosely between ribs, never pressed | Pressure or sharp points can damage it |
+| TV: rails carry glass and board separately, and the back presses on the rails | Nothing may press on the glass. The two pieces aren't fixed to each other |
+| TV: three pegs in the back go into the board's holes | They keep the board in place when a cable is plugged in |
+
+**Design rules used**
+
+- Outer walls 2 to 2.4 mm, display front 1.8 mm.
+- 0.4 mm gap on each side between parts that slide together.
+- Click closures: bumps of 1 mm radius that snap into slightly larger hollows.
+- No supports: visible faces lie on the plate, and overhangs are chamfered.
+- Loose decoration (keys, knobs, buttons, label, dot) is glued, never clicked.
+
+## 8. After printing
+
+- **TV, springy key on top:** it prints with three thin ribs in the slit beside it. Cut them with a sharp knife, or the key won't move.
+- **Inserts, optional and only for the TV:** melt three M3 inserts into the 4.0 holes in the front, straight and flush. One that sticks out keeps the back from closing. Screws: countersunk M3 × 10, DIN 7991, 2 mm hex key. The back also clicks on without screws.
+- **The plain display frame** takes two inserts and two of the same screws.
+- **Don't glue anything yet.** The owner lets the electronics run outside the cases for a day first. Then use little glue, and keep it away from ports, clicks and reset holes.
+- **Reset holes:** Cartridge, in the console's top behind the cartridge. Controller, top left of the front. The one at the top right is decoration. Check that the real ones are open.
+- **Hand over:** all parts, the test pieces, and a note of every measurement that was changed.
+
+## 9. Tested and untested
+
+| Checked on the computer | Not checked |
+|---|---|
+| All STL files are closed, printable solids | Any real print |
+| Parts don't overlap, and electronics of the listed sizes fit inside | Real sizes of the display's holes, ports and stack |
+| Back, console and display can be put on without collisions | How firmly the clicks hold in real PLA |
+| The clicks of both display backs were corrected and checked again on 27 December, because their bumps were too short to catch | |
+| All parts slice, and no layer starts in mid-air. The only warning is "floating regions" for `retro/tv/front.stl`, see section 3 | Bridges and the springy key |
+| | Inserts in the 4.0 holes |
+
+**What helps the owner most after the test print:** for each of the five tests, "fits" or what is off, on which side, by how many millimetres. Add the caliper readings from the list in section 4 and the filament used.

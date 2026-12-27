@@ -1,0 +1,5 @@
+.DS_Store
+*.zip
+openscad/export/
+preview*.png
+new_part.stl

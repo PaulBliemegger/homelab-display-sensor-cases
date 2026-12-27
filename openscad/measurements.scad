@@ -1,0 +1,70 @@
+// MEASUREMENTS / MASSE   -   all values in mm / alle Werte in mm
+// Measure the real parts, type the values in here, save, then export the parts again.
+// Echte Teile messen, Werte hier eintragen, speichern, dann die Teile neu exportieren.
+// Type in what the calipers show. The room around each part is added by the files.
+// Einfach den Messwert eintragen. Das Spiel kommt automatisch dazu.
+// The number in [ ] is the range the cases are made for / Bereich, in dem die Gehäuse mitwachsen.
+
+/* ---------- Room between parts / Spiel ---------- */
+fit_gap         = 0.4;    // gap on each side between parts that slide together / Spalt pro Seite bei Steckteilen [0.2 - 0.6]
+battery_room    = 0.6;    // extra length and width around the battery / Luft um den Akku [0.4 - 2]
+
+/* ---------- Battery / Akku ---------- */
+battery_length  = 32;     // [28 - 45]
+battery_width   = 20;     // [16 - 28]
+battery_height  = 9;      // thickness; measure the thickest spot / Dicke, dickste Stelle [7 - 13]
+
+/* ---------- XIAO ESP32C6, no pins soldered / ohne Pins ---------- */
+board_length    = 21.0;   // circuit board only, without the USB port / nur Platine, ohne USB-Buchse [20.5 - 22]
+board_width     = 17.8;   // [17 - 19]
+board_thickness = 1.2;    // [0.8 - 1.7]
+usb_sticks_out  = 1.5;    // how far the USB port sticks out past the board / Überstand der USB-Buchse [1 - 2.5]
+usb_width       = 9.0;    // metal shell of the port, long side / Buchse, breite Seite
+usb_height      = 3.2;    // metal shell of the port, above the board / Buchse, Höhe über der Platine
+under_board     = 3.0;    // free height below the board for solder and cables / Platz unter der Platine für Lötstellen [2 - 5]
+reset_from_side = 2.32;   // reset button: centre to the long edge of the board / Reset-Taster: Mitte zur Längskante
+reset_from_usb  = 1.08;   // reset button: centre to the edge with the USB port / Reset-Taster: Mitte zur USB-Kante
+
+/* ---------- SHT41 / SHT45 sensor board ---------- */
+sensor_length   = 13;     // [10 - 18]
+sensor_width    = 10;     // [8 - 13]
+sensor_thickness = 1.0;   // circuit board only / nur Platine [0.8 - 1.7]
+
+/* ---------- LilyGo display: glass / Glas ---------- */
+glass_width     = 120;    // [117 - 124]
+glass_height    = 67;     // [65 - 70]
+glass_thickness = 1.1;    // the front glass alone / nur das Deckglas [0.7 - 1.6]
+// how much of the glass the frame covers, measured from the edge of the glass / wie viel Glas der Rahmen verdeckt
+cover_left      = 1.9;
+cover_right     = 11.4;   // the side with the USB port / USB-Seite
+cover_top       = 2.8;    // the side with the buttons / Seite mit den Tastern
+cover_bottom    = 2.8;
+
+/* ---------- LilyGo display: circuit board / Platine ---------- */
+// Look at the display from the front, USB port on the right, buttons on top.
+// Display von vorne ansehen, USB rechts, Taster oben.
+display_board_width     = 118.1;  // [115 - 121]
+display_board_height    = 63.1;   // [61 - 65]
+display_board_thickness = 1.6;    // [1 - 2]
+board_right_gap = 1.5;    // right edge of the glass to the right edge of the board / Glaskante rechts bis Platinenkante rechts
+stack           = 7.0;    // front of the glass to the back of the board. The rails hold this distance.
+                          // Vorderseite Glas bis Rückseite Platine. Must not be smaller than the real stack / nicht kleiner als gemessen [5.5 - 9]
+tallest_part    = 5.6;    // tallest socket on the back of the board / höchster Stecker auf der Rückseite [4 - 9]
+display_usb_from_top = 24.4;  // centre of the USB port to the top edge of the board / Mitte USB bis Oberkante Platine
+plug_opening_long    = 15.2;  // opening for the plug of the cable, plug size plus about 2 / Öffnung für den Stecker, Stecker + ca. 2
+plug_opening_short   = 9.6;
+// buttons: centre to the right edge of the board / Taster: Mitte bis rechte Platinenkante
+user_button_from_right  = 50.0;
+boot_button_from_right  = 41.6;
+reset_button_from_right = 31.8;
+// three mounting holes: centre to the edges of the board / drei Löcher: Mitte bis Platinenkante
+hole1_from_right = 5.0;    hole1_from_top    = 5.0;    // top right / oben rechts
+hole2_from_left  = 11.8;   hole2_from_top    = 4.7;    // top left / oben links (the inner one / das innere)
+hole3_from_left  = 13.2;   hole3_from_bottom = 14.5;   // bottom left / unten links (the inner one / das innere)
+peg_diameter     = 2.6;    // pegs that go into these holes; holes are about 4.2 wide / Zapfen für diese Löcher
+
+/* ---------- Heat-set inserts and screws / Einschmelzmuttern und Schrauben ---------- */
+insert_hole     = 4.0;    // result of the fit card / Ergebnis der Testkarte (M3 x 5.7 x 4.6) [3.6 - 4.4]
+insert_depth    = 9;      // depth of the hole; M3 x 10 countersunk screw / Lochtiefe [7 - 10]
+screw_hole      = 3.4;    // hole for the screw in the back / Durchgangsloch
+screw_head      = 6.6;    // countersunk head plus a little / Senkkopf plus Spiel
