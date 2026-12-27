@@ -124,9 +124,9 @@ The variable names are from `openscad/measurements.scad`.
 
 **How to measure:** [`docs/measurement-guide.md`](docs/measurement-guide.md) has a drawing for every reading. The checklist in `print-log.md` has room for the results.
 
-**Never enter less than was measured** for `stack`, `battery_height`, `under_board` and `display_board_thickness`. The screws would press the case onto the glass, the battery or the solder joints. If a reading is outside its range, ask the owner.
+**Never enter less than was measured** for `stack`, `battery_height`, `under_board`, `display_board_thickness` and `glass_thickness`. The screws would press the case onto the glass, the battery or the solder joints. If a reading is outside its range, ask the owner.
 
-**If they can measure only a few things,** take these four first, then the three mounting holes, `display_usb_from_top`, `display_usb_depth`, `board_right_gap` and `button_height`.
+**If they can measure only a few things,** take these five first, then the three mounting holes, `display_usb_from_top`, `display_usb_depth`, `board_right_gap` and `button_height`.
 
 ## 5. Test pieces and what each result means
 

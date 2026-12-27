@@ -14,7 +14,7 @@
   </style>
   <rect width="1000" height="800" fill="#fff"/>
   <text x="30" y="38" class="h">Display from the USB SIDE</text>
-  <text x="30" y="62" class="s">Buttons on top, glass on the left. Strongly enlarged in depth, shortened in height.</text>
+  <text x="30" y="62" class="s">Drawn upright only to show the edges, measure it lying face down. Strongly enlarged in depth, shortened in height.</text>
   <rect x="300" y="160" width="31" height="500" rx="0" fill="#a9d3ea" stroke="#333" stroke-width="1.5"/>
   <rect x="451" y="215" width="45" height="425" rx="0" fill="#cfe3d4" stroke="#333" stroke-width="1.5"/>
   <path d="M331 646C401 670 431 630 451 610" stroke="#c98a00" stroke-width="4" fill="none"/>
@@ -36,10 +36,10 @@
   <text x="574" y="600" class="s" text-anchor="middle">tallest socket</text>
   <path class="x" d="M300 160L300 110"/>
   <path class="x" d="M331 160L331 110"/>
-  <path class="ln" d="M274 122L292 122M339 122L357 122"/>
-  <path d="M300 122L289 126.5L289 117.5Z" fill="#0b4f8a"/>
-  <path d="M331 122L342 117.5L342 126.5Z" fill="#0b4f8a"/>
-  <text x="266" y="118" class="v n" text-anchor="end">glass_thickness</text>
+  <path class="ld" d="M274 122L292 122M339 122L357 122"/>
+  <path d="M300 122L289 126.5L289 117.5Z" fill="#b00020"/>
+  <path d="M331 122L342 117.5L342 126.5Z" fill="#b00020"/>
+  <text x="266" y="118" class="v d" text-anchor="end">⚠ glass_thickness</text>
   <text x="266" y="136" class="s" text-anchor="end">front glass alone, model 1.1</text>
   <path class="x" d="M451 215L451 110"/>
   <path class="x" d="M496 215L496 110"/>

@@ -10,19 +10,20 @@ For the person holding the calipers. It shows what to measure, where to put the 
 
 ## Don't break anything
 
-1. **Unplug everything first:** the USB cable, and the battery from its board.
+1. **Unplug everything first:** the USB cable, and the battery if it has a plug. If the battery's wires are soldered to the board, leave them on and don't cut them. The solder joints are then live, so keep all metal away from the board, calipers too.
 2. **Never squeeze the battery.** Let the flat part of the jaws just touch it. Never use the pointed tips, and don't let the metal touch bare wire ends or contacts.
 3. **Never pull on the display's flat cable.** Glass and board are two loose pieces, and this thin cable is all that joins them. Stop if it pulls tight.
-4. **Don't press on the glass.** Lay it face down on something soft and clean.
+4. **Don't press on the glass.** Lay the display face down on something soft and clean, and measure it lying there.
 5. **Zero the calipers** with the jaws closed, and check the zero again between parts.
 
-### Four readings that must not be too small
+### Five readings that must not be too small
 
 All three retro cases are closed with screws, and a screw can push much harder than a hand. If one of these values is smaller than the real part, the case presses on it.
 
 | Value | If it is too small |
 |---|---|
 | `stack` | The case presses on the glass, and the glass can crack |
+| `glass_thickness` | The screws clamp the glass between the front and the rails, and it can crack |
 | `battery_height` | The lid presses on the battery, which is a fire risk |
 | `under_board` | Solder joints and the battery wires are crushed under the XIAO |
 | `display_board_thickness` | The rails jam on the board, and forcing them on can crack it or tear the flat cable |
@@ -47,24 +48,25 @@ Take these first, in this order. The models are least sure about them, or a mist
 
 1. `stack`
 2. `battery_height`
-3. `under_board`, once the wires are soldered on
+3. `under_board`, once the wires are soldered to the XIAO, but before the battery is connected to them. See [section 5](#5-xiao-esp32c6)
 4. `display_board_thickness`
-5. The three mounting holes
-6. `display_usb_from_top` and `display_usb_depth`
-7. `board_right_gap`
-8. `button_height`
+5. `glass_thickness`
+6. The three mounting holes
+7. `display_usb_from_top` and `display_usb_depth`
+8. `board_right_gap`
+9. `button_height`
 
 ## 1. Display, from the USB side
 
-Hold the display upright with the buttons on top, and look at the short side with the USB port.
+Lay the display **face down** on something soft, and look at the short side with the USB port. The drawing shows it upright only so that you can find the edges. Don't hold it upright: one of the two loose pieces could hang from the flat cable.
 
 ![Display from the USB side, with stack, thicknesses, button height and USB depth](img/display-side.svg)
 
 | Value | How to measure it |
 |---|---|
-| ⚠ `stack` | Glass and board together, with the flat cable folded the way it wants to lie. From the front of the glass to the **bare** back of the board, not to a chip or socket. Measure near all four corners without pressing the two together, and enter the largest |
+| ⚠ `stack` | Glass and board together, with the flat cable folded the way it wants to lie. From the front of the glass to the **bare** back of the board, not to a chip or socket. Have a second person support the board at its natural distance, without pressing it down or lifting it. Measure near all four corners, and enter the largest. Don't add a reserve either: a `stack` that is much too large stretches the flat cable |
 | ⚠ `display_board_thickness` | The bare board at an edge, away from chips and solder. Measure both long edges, because the rails go there |
-| `glass_thickness` | The front glass alone, where it sticks out past the board |
+| ⚠ `glass_thickness` | The front glass alone, where it sticks out past the board. Include any film or tape on it |
 | `button_height` | From the top edge of the board to the tip of a button that isn't pressed. Measure all three. If they differ, enter the largest and note the others. It sets the length of the plunger, the loose button on top of the TV. Too small by more than 0.5, and the TV keeps the button pressed |
 | `display_usb_depth` | From the back of the board to the middle of the USB port. Measure from the back of the board to the far side of the metal port, then subtract half of the port's thickness |
 | `tallest_part` | From the bare back of the board to the top of the tallest socket. Only the plain frame uses it |
@@ -152,13 +154,20 @@ Measure **every battery** you'll use and enter the largest reading.
 
 | Value | How to measure it |
 |---|---|
-| ⚠ `under_board` | **After soldering.** From the underside of the board to the lowest point of solder, wire or resistor, with the wires bent the way they'll lie. If it isn't soldered yet, leave 3.0 and measure again before you print tests 3 and 4 |
+| ⚠ `under_board` | **With the wires soldered on, but without a battery on them.** Read the list below this table first. From the underside of the board to the lowest point of solder, wire or resistor, with the wires bent the way they'll lie. If it isn't soldered yet, leave 3.0 and measure again before you print tests 3 and 4 |
 | `board_length`, `board_width` | The bare board, without the USB port |
 | `board_thickness` | The bare board at an edge |
 | `usb_sticks_out` | From the edge of the board to the front of the metal port |
 | `usb_width`, `usb_height` | The metal port: its long side, and its height above the board |
 
-Everything except `under_board` comes from the maker's files, so one quick check is enough. Leave `reset_from_side` and `reset_from_usb` as they are.
+**Is there a battery on the wires? Metal on the solder joints can short it, and that is a fire risk.**
+
+- **Best:** measure when the wires are soldered to the XIAO, but before the battery is connected to them.
+- **The battery has a plug:** unplug it first, then measure.
+- **The battery is soldered on:** no calipers and no other metal near the joints. Don't cut the wires to get it off. Hold a plastic ruler beside the board and round up to the next half millimetre, or keep 3.0 and let test 4 show whether the wires have enough room.
+- **Not sure?** Treat it as soldered on.
+
+Everything except `under_board` comes from the maker's files, so one quick check is enough. If a battery is soldered on, skip that check and keep the values. Leave `reset_from_side` and `reset_from_usb` as they are.
 
 Keep the charging cable at hand. No value uses its size, but test 4 (XIAO corner) tries it in the real opening.
 
@@ -184,11 +193,13 @@ The models use one size for all sensors, and the SHT45 is only assumed to match 
 
 | Test | Checks |
 |---|---|
-| 1. Screen frame, rails and plunger | `stack`, glass, board thickness, borders, buttons, `button_height`, card slot, USB port and plug |
+| 1. Screen frame, rails and plunger | `stack`, the glass and its thickness (with the depth check in the printing guide), board thickness, borders, buttons, `button_height`, card slot, USB port and plug |
 | 2. Hole gauge | The three holes, `display_usb_from_top`, `display_board_width` |
-| 3. Cartridge floor | Length and width of battery and XIAO, all sensor values |
+| 3. Cartridge floor | Length and width of battery and XIAO, `sensor_length`, `sensor_width` |
 | 4. XIAO corner | `under_board`, `board_thickness`, the XIAO's USB port and reset button |
 
-Print the plunger (`test_plunger.stl`) again if `button_height`, `stack`, or a glass or board size has changed. **No test piece checks `battery_height`,** so measure it with extra care.
+Print the plunger (`test_plunger.stl`) again if `button_height`, `glass_height` or `display_board_height` has changed.
+
+**What no test piece checks:** `battery_height` and `sensor_thickness`, so measure them with extra care. Also the inside of the Controller, the TV's back with its screws, and the place of the SHT45 in the TV. Print the Controller's front and back first and try them with the electronics before anything is glued. Never force a lid shut or pull it shut with the screws.
 
 How to try each piece is in section 5 of [`printing-agent-guide.md`](../printing-agent-guide.md).

@@ -25,7 +25,8 @@ Go from top to bottom. Tick a box with `[x]`, and fill in the empty cells.
 
 The [measurement guide](docs/measurement-guide.md) has a drawing for each reading. "Range" is what the models were checked for. If a reading is outside it, ask the owner and don't enter a smaller number.
 
-- [ ] USB cable and battery unplugged, calipers read zero when closed
+- [ ] USB cable unplugged, and the battery too if it has a plug. Calipers read zero when closed
+- [ ] Is a battery soldered to the XIAO's wires, or are you not sure? Then **no metal near the solder joints**, and don't measure `under_board` with calipers. Section 5 of the measurement guide says what to do instead
 
 **Danger: never enter less than you measured.** Too small, and the screws press the case onto glass, battery or solder joints. Measure three times and enter the largest.
 
@@ -33,8 +34,9 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 |---|---|---|---|---|---|---|---|
 | Front of the glass to the bare back of the board, near the corners | `stack` | 7.0 | 5.5 – 9 | | | | |
 | Battery at its thickest spot, every battery | `battery_height` | 9 | 7 – 13 | | | | |
-| XIAO: underside to the lowest solder or wire, after soldering | `under_board` | 3.0 | 2 – 5 | | | | |
+| XIAO: underside to the lowest solder or wire. Wires soldered on, **no battery connected** | `under_board` | 3.0 | 2 – 5 | | | | |
 | Display board, bare, both long edges | `display_board_thickness` | 1.6 | 1 – 2 | | | | |
+| Front glass alone | `glass_thickness` | 1.1 | 0.7 – 1.6 | | | | |
 
 **Unsure: from photos or estimates.** A wrong value costs a reprint. "Right" and "left" are as seen from the front: right is the edge with the USB port, also when you look at the back.
 
@@ -52,7 +54,7 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 | USB edge to the middle of the reset button | `reset_button_from_right` | 31.8 | | |
 | Card slot: USB edge to its near side | `sd_slot_from_right` | 53 | 45 – 60 | |
 | Card slot: width | `sd_slot_width` | 18.5 | 12 – 20 | |
-| Front glass alone | `glass_thickness` | 1.1 | 0.7 – 1.6 | |
+| Bare back of the board to the top of the tallest socket. Plain frame only | `tallest_part` | 5.6 | 4 – 9 | |
 | Glass edge to the picture: left, right | `cover_left`, `cover_right` | 1.9, 11.4 | | |
 | Glass edge to the picture: top, bottom | `cover_top`, `cover_bottom` | 2.8, 2.8 | | |
 | USB plug of the display, long side **+ 2** | `plug_opening_long` | 15.2 | | |
@@ -90,12 +92,13 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 ### 4. Wave 2, only after measuring
 
 - [ ] Slice and print `test_screen_frame`, `test_rail_print_2` (twice), `test_display`, `test_cartridge_floor` and `test_xiao_wall`
-- [ ] Print `test_plunger` again if `button_height`, `stack`, or a glass or board size has changed
+- [ ] Print `test_plunger` again if `button_height`, `glass_height` or `display_board_height` has changed
 - [ ] Try them as in section 5 of the [guide](printing-agent-guide.md)
 
 | Test | Result | What was off: side and mm |
 |---|---|---|
 | 1. Screen frame, rails and plunger | open | |
+| 1. Depth check: frame height minus depth to the rails is at most `stack` + 3.5 | open | |
 | 2. Hole gauge | open | |
 | 3. Cartridge floor | open | |
 | 4. XIAO corner: wires, plug, paperclip | open | |
@@ -104,7 +107,9 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 ### 5. When all tests fit
 
 - [ ] Run `sh update_models.sh tv cartridge controller`
-- [ ] Slice the retro parts again, see "Out of date" below, and print them
+- [ ] Slice the retro parts again, see "Out of date" below. Print the Controller's front and back first, because no test piece covers its inside
+- [ ] Try them with the electronics before anything is glued. The back must close by hand, don't force it and don't pull it shut with the screws
+- [ ] Print the rest. The TV's back with its screws, and the holder and opening for the SHT45, have no test piece either, so try them with the same care
 - [ ] Melt in all six inserts **before** a battery goes into a case
 - [ ] Before the last screw, check that nothing touches the battery. No test piece checks its height
 
