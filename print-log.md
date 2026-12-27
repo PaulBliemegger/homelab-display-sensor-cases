@@ -31,6 +31,37 @@ Look at the display from the front, with the USB port on the right and the butto
 | Date | Variable | Old | New | Why | Plates to slice again |
 |---|---|---|---|---|---|
 
+## Changes to the shapes
+
+All of these are untested until someone has printed them.
+
+| Date | Parts | What changed | Why |
+|---|---|---|---|
+| 2026-12-27 | Controller front, cross, buttons | Holes are 1.4 deep and closed instead of open to the inside. Pegs are 1.1 long, were 1.7 | Glue or a tool could get through to the battery |
+| 2026-12-27 | Controller pills | Both on one bar, `pills.stl`, glued in from behind. Replaces `pill_print_2.stl` | The single pills were tiny |
+| 2026-12-27 | Cartridge console | Tube below the reset hole | A tilted paperclip could reach the battery |
+| 2026-12-27 | Cartridge console, controller back | New value `battery_top_gap` = 1.5, was fixed at 0.9 and 0.8. Wide pads instead of narrow ribs. The controller's rim keeps the same distance | Room for a thicker or swollen battery |
+| 2026-12-27 | Cartridge | Label recess and grip grooves slope at 45° on the side that prints as a ceiling | Prints cleaner without supports |
+| 2026-12-27 | TV handle and front | Handle pegs slope at 45° below. Pegs and slots are narrower, 3.9 and 4.6, and sit fully under the handle's square feet | The pegs hung in the air, and a gap beside the handle led into the case |
+| 2026-12-27 | TV back, back of the plain display frame | Wider root on the three pegs | Pegs could snap off |
+| 2026-12-27 | TV front, controller front, cartridge console | Holes in the face on the plate widen by 0.4 at the mouth | The first layer spreads |
+
+## Out of date
+
+| File | Because of |
+|---|---|
+| `sliced/after_the_tests/2_sensor_shells_bone.3mf` | Cartridge, controller front and back |
+| `sliced/after_the_tests/3_sensor_dark_parts_black.3mf` | Console, cross, pills |
+| `sliced/after_the_tests/4_accents_white.3mf` | Controller buttons. The old pegs are too long for the new holes |
+| `sliced/after_the_tests/5_tv_shells_bone_PROVISIONAL.3mf` | TV front and back |
+| `sliced/after_the_tests/6_tv_dark_parts_black_PROVISIONAL.3mf` | TV handle. The old pegs are too wide for the new slots |
+| `retro/controller/reference-sheet.pdf` | Pills, closed holes, battery pads |
+| `retro/cartridge/reference-sheet.pdf` | Label recess, grooves, reset tube, battery pads |
+| `retro/tv/reference-sheet.pdf` | Handle, pegs in the back |
+| `minimal/display_minimal/reference-sheet.pdf` | Root of the pegs in the back, a small detail |
+
+`sliced/print_first/1_test_parts_black.3mf` and `test_parts_first/test-guide.pdf` are still right.
+
 ## Prints
 
 | Date | Plate | Filament | Notes |
