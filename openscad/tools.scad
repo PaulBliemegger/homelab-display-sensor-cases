@@ -8,6 +8,8 @@ module slab(x0, x1, z0, z1, r, y0, y1) { prism(y0, y1) rr(x0, x1, z0, z1, r); }
 module ycyl(r, y0, y1, x, z, r2=undef, n=48) { translate([x, y1, z]) rotate([90, 0, 0]) cylinder(h=y1-y0, r1=(r2==undef ? r : r2), r2=r, $fn=n); }   // r at y0, r2 at y1
 module side(x0, x1, pts) { translate([x0, 0, 0]) rotate([90, 0, 90]) linear_extrude(x1-x0) polygon(pts); }                                          // pts are [y, z]
 module chbox(x0, x1, y0, y1, z0, z1, c) { hull() { bx(x0, x1, y0+c, y1-c, z0+c, z1-c); bx(x0+c, x1-c, y0, y1, z0+c, z1-c); bx(x0+c, x1-c, y0+c, y1-c, z0, z1); } }
+module entry(c=0.4) { hull() { prism(-0.01, 0) offset(delta=c) children(); prism(c-0.01, c) children(); } }    // widens the mouth of a hole in the face y = 0 (a convex 2D shape), because the first layer spreads on the plate
+module pad(x0, x1, y0, y1, z0, z1, c=0.8) { hull() { bx(x0, x1, y0, y1, z0+c, z1); bx(x0+c, x1-c, y0+c, y1-c, z0, z1); } }    // block with its lower edges cut off at 45 degrees
 module ball(r, p) { translate(p) sphere(r, $fn=20); }
 // print position: which side lies on the plate
 module face_down() { rotate([90, 0, 0]) children(); }                       // y = 0 on the plate

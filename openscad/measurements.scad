@@ -13,6 +13,8 @@ battery_room    = 0.6;    // extra length and width around the battery / Luft um
 battery_length  = 32;     // [28 - 45]
 battery_width   = 20;     // [16 - 28]
 battery_height  = 9;      // thickness; measure the thickest spot / Dicke, dickste Stelle [7 - 13]
+battery_top_gap = 1.5;    // free room between the battery and the pads above it, so that a swollen one isn't squeezed (cartridge and controller)
+                          // Luft zwischen Akku und den Flächen darüber, damit er nicht gequetscht wird (Cartridge und Controller) [1.5 - 2.5]
 
 /* ---------- XIAO ESP32C6, no pins soldered / ohne Pins ---------- */
 board_length    = 21.0;   // circuit board only, without the USB port / nur Platine, ohne USB-Buchse [20.5 - 22]

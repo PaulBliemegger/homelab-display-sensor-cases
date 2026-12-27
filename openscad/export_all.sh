@@ -8,6 +8,6 @@ make() { file=$1; shift; for p in "$@"; do echo "$file $p"; "$OPENSCAD" -q -o "e
 make test_parts fit_card display_gauge screen_frame rail cartridge_floor click_box click_lid
 make tv front back rail handle keys knob foot
 make cartridge floor console cartridge label keys
-make controller front back stand dpad button pill
+make controller front back stand dpad button pills
 make minimal_frame front back rail foot_left foot_right dot
 make tile front_fade front_rows back dot

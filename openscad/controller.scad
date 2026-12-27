@@ -1,6 +1,6 @@
 // CONTROLLER on a stand, for XIAO ESP32C6, battery and SHT41. Measurements are in measurements.scad.
-// Choose a part, press F6 (render), then F7 (export STL). Print button and pill twice.
-part = "assembled";   // [assembled, front, back, stand, dpad, button, pill]
+// Choose a part, press F6 (render), then F7 (export STL). Print button twice.
+part = "assembled";   // [assembled, front, back, stand, dpad, button, pills]
 include <sensor_common.scad>
 t = 2.2;  z0 = 3.9;                                                        // wall, underside of the battery
 s = usb_height+3;                                                          // front face of the board
@@ -10,7 +10,8 @@ D = max(17, battery_height+8, s+PT+under_board+4.6);                       // de
 xb = -W+10.1+PW;  ze = H-usb_sticks_out;  zf = ze-PL;                       // board: middle, USB edge, far edge
 b0 = W-8.9-BR-battery_length;  b1 = b0+battery_length+BR;                   // battery
 x0 = b0-13.5;  x1 = x0+sensor_length+10;  sx = (x0+x1)/2;  zr = H-10-sensor_width;  sz = zr+3+sensor_width/2;   // room for the sensor
-DC = [-W+20, 18];  BQ = [[W-26, 15.5], [W-13, 27]];  PQ = [[-7, 13], [-1, 13]];
+DC = [-W+20, 18];  BQ = [[W-26, 15.5], [W-13, 27]];  PQ = [[b0-11.5, 13], [b0-5.5, 13]];
+BLIND = 1.4;                                                               // depth of the holes for the glued parts; the rest of the wall stays closed in front of the battery
 SNAP = [for (q=[-1, 1], z=[17, 32]) [q, z]];
 module ol(g, y0, y1) { slab(-W+g, W-g, g, H-g, max(11-g, 0.5), y0, y1); }
 
@@ -43,11 +44,14 @@ module front() difference() {
   for (k=[0:floor((x1-x0-6.5)/4)]) hull() { ycyl(1, -3, t+0.6, x0+2.5+k*4, zr+4, n=16); ycyl(1, -3, t+0.6, x0+5.5+k*4, zr+2+sensor_width, n=16); }
   for (k=[0:floor((x1-x0-9.49)/4.5)]) bx(x0+3.9+k*4.5, x0+6.1+k*4.5, 6, 12, H-t-1, H+1);
   ycyl(1, -1, t+1, xb-RX, ze-reset_from_usb); ycyl(1, -1, 0.8, -xb+RX, ze-reset_from_usb);
-  ycyl(2.6, -1, t+0.2, DC[0], DC[1]); bx(DC[0]-7, DC[0]-5, -1, t+0.2, DC[1]-1, DC[1]+1);
-  for (p=BQ) bx(p[0]-2.6, p[0]+2.6, -1, t+0.2, p[1]-2.6, p[1]+2.6);
-  for (p=PQ) slab(p[0]-1.1, p[0]+1.1, p[1]-2.6, p[1]+2.6, 1, -1, t+0.2);
+  for (q=[-1, 1]) entry() translate([q*(xb-RX), ze-reset_from_usb]) circle(1, $fn=32);
+  ycyl(2.6, -1, BLIND, DC[0], DC[1]); bx(DC[0]-7, DC[0]-5, -1, BLIND, DC[1]-1, DC[1]+1);
+  entry() translate(DC) circle(2.6, $fn=48); entry() translate([DC[0]-6, DC[1]]) square(2, true);
+  for (p=BQ) { bx(p[0]-2.6, p[0]+2.6, -1, BLIND, p[1]-2.6, p[1]+2.6); entry() translate(p) square(5.2, true); }
+  for (p=PQ) { slab(p[0]-2.1, p[0]+2.1, p[1]-4.7, p[1]+4.7, 2, -1, t+0.2); entry() rr(p[0]-2.1, p[0]+2.1, p[1]-4.7, p[1]+4.7, 2); }    // open, the pills are glued in from behind
   for (n=SNAP) ball(1.15, [n[0]*(W-t), D-3.9, n[1]]);
 }
+module back_pad(x0, x1, y0, y1, z0, z1, c=0.8) { hull() { bx(x0, x1, y0+c, y1, z0, z1); bx(x0+c, x1-c, y0, y1, z0+c, z1-c); } }
 module back() difference() {
   union() {
     difference() {
@@ -58,11 +62,12 @@ module back() difference() {
       }
       ol(t+fit_gap+1.6, D-5.6, D-1.95);
       bx(x0-2, x1+2, 0, D-2, zr-3, H+30);
+      bx(b0-0.5, b1+0.5, 0, t+battery_height+battery_top_gap, z0-0.5, z0+battery_width+BR+0.5);    // the rim keeps the same distance from the battery
     }
     y = s+PT+0.4;
     for (q=[-1, 1]) bx(xb+q*(PW-2.6), xb+q*(PW-0.3), y, D-1.9, zf+0.2, zf+1.6);
     bx(xb-3, xb+3, y, D-1.9, ze-1.6, ze-0.3);
-    for (x=[b0+8, b1-9.6]) bx(x, x+1.5, t+battery_height+0.8, D-1.9, z0+3, z0+battery_width-3);
+    for (x=[b0+5.8, b1-11.8]) back_pad(x, x+6, t+battery_height+battery_top_gap, D-1.9, z0+3, z0+battery_width-3);    // wide pads over the battery
     bx(sx-5, sx+5, 5.4+sensor_thickness, D-1.9, sz+sensor_width/2-1.6, sz+sensor_width/2-0.4);
   }
   for (x=[3, 7, 11.6, 16, 20]) slab(x0+x-1.1, x0+x+1.1, zr+4, zr+3+sensor_width, 1, D-3, D+1);
@@ -74,10 +79,13 @@ module dpad() {
     union() { hull() { ycyl(12.4, -0.8, 0, DC[0], DC[1], n=8); ycyl(11.7, -1.3, 0, DC[0], DC[1], n=8); } hull() { ycyl(11.5, -1.3, 0, DC[0], DC[1], n=8); ycyl(9.4, -3.6, 0, DC[0], DC[1], n=8); } }
     cut(-0.6, 0.6, 4, 8.2); cut(-0.6, 0.6, -8.2, -4); cut(4, 8.2, -0.6, 0.6); cut(-8.2, -4, -0.6, 0.6);
   }
-  ycyl(2.35, -0.1, 1.7, DC[0], DC[1]); bx(DC[0]-6.75, DC[0]-5.25, -0.1, 1.7, DC[1]-0.75, DC[1]+0.75);
+  ycyl(2.35, -0.1, BLIND-0.3, DC[0], DC[1]); bx(DC[0]-6.75, DC[0]-5.25, -0.1, BLIND-0.3, DC[1]-0.75, DC[1]+0.75);
 }
-module button(x, z) { hull() { slab(x-6, x+6, z-6, z+6, 2.6, -2.8, 0); slab(x-5.3, x+5.3, z-5.3, z+5.3, 1.9, -3.5, 0); } bx(x-2.35, x+2.35, -0.1, 1.7, z-2.35, z+2.35); }
-module pill(x, z) { hull() { slab(x-1.8, x+1.8, z-4.4, z+4.4, 1.7, -1.1, 0); slab(x-1.3, x+1.3, z-3.9, z+3.9, 1.2, -1.7, 0); } slab(x-0.85, x+0.85, z-2.35, z+2.35, 0.8, -0.1, 1.7); }
+module button(x, z) { hull() { slab(x-6, x+6, z-6, z+6, 2.6, -2.8, 0); slab(x-5.3, x+5.3, z-5.3, z+5.3, 1.9, -3.5, 0); } bx(x-2.35, x+2.35, -0.1, BLIND-0.3, z-2.35, z+2.35); }
+module pills() {                                   // both pills on one bar, glued in from behind
+  slab(PQ[0][0]-3.7, PQ[1][0]+3.7, PQ[0][1]-6.7, PQ[0][1]+6.7, 1, t+0.2, t+1.6);
+  for (p=PQ) hull() { slab(p[0]-1.8, p[0]+1.8, p[1]-4.4, p[1]+4.4, 1.7, -1.1, t+0.4); slab(p[0]-1.3, p[0]+1.3, p[1]-3.9, p[1]+3.9, 1.2, -1.7, t+0.4); }
+}
 module lean() { translate([0, 0, 10]) rotate([-20, 0, 0]) children(); }
 module stand() {
   e = D-17;
@@ -92,7 +100,7 @@ module out(p) {
   if (p == "stand") stand();
   if (p == "dpad") translate([0, 0, 3.6]) face_down() dpad();
   if (p == "button") translate([0, 0, 3.5]) face_down() button(0, 0);
-  if (p == "pill") translate([0, 0, 1.7]) face_down() pill(0, 0);
+  if (p == "pills") back_down(t+1.6) pills();
 }
-if (part == "assembled") { lean() { color("wheat") { front(); back(); } color("tomato") for (p=BQ) button(p[0], p[1]); color("dimgray") { dpad(); for (p=PQ) pill(p[0], p[1]); } } color("dimgray") stand(); }
+if (part == "assembled") { lean() { color("wheat") { front(); back(); } color("tomato") for (p=BQ) button(p[0], p[1]); color("dimgray") { dpad(); pills(); } } color("dimgray") stand(); }
 else out(part);

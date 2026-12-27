@@ -31,7 +31,7 @@ One display and two room sensors for temperature and humidity.
 
 ### Files and how often to print them
 
-Files with `_print_2` in the name are needed twice, all others once. The retro set makes 23 parts.
+Files with `_print_2` in the name are needed twice, all others once. The retro set makes 22 parts.
 
 | File | On the plate (x × y × z) | Colour | How it lies |
 |---|---|---|---|
@@ -50,11 +50,11 @@ Files with `_print_2` in the name are needed twice, all others once. The retro s
 | `retro/controller/front.stl` | 92 × 50 × 15 | bone | face down |
 | `retro/controller/back.stl` | 92 × 50 × 10.6 | bone | ribs up |
 | `retro/controller/stand.stl` | 48 × 46 × 28 | black | upright |
-| `retro/controller/dpad.stl` | 24.8 × 24.8 × 5.3 | black | face down, pegs up |
-| `retro/controller/button_print_2.stl` | 12 × 12 × 5.2 | white | face down, peg up |
-| `retro/controller/pill_print_2.stl` | 3.6 × 8.8 × 3.4 | black | face down, peg up |
+| `retro/controller/dpad.stl` | 24.8 × 24.8 × 4.7 | black | face down, pegs up |
+| `retro/controller/button_print_2.stl` | 12 × 12 × 4.6 | white | face down, peg up |
+| `retro/controller/pills.stl` | 13.4 × 13.4 × 5.5 | black | pills up. Both sit on one bar |
 
-- The reference sheets still show the small keys and buttons in red. White is the current choice.
+- The reference sheets still show the small keys and buttons in red. White is the current choice. The controller's sheet also still shows two single pills with pegs, and holes that go through the front. `print-log.md` lists what else is out of date.
 - `test_cartridge_floor.stl` is the same part as `floor.stl`, and `test_rail_print_2.stl` the same as the TV's rail. If the test prints fit, keep them and don't print those parts again.
 - Each folder has a `reference-sheet.pdf` with pictures and assembly steps.
 
@@ -76,7 +76,7 @@ Files with `_print_2` in the name are needed twice, all others once. The retro s
 
 - **Material:** ordinary PLA. The TV's and controller's fronts lie face down, so their faces take on the texture of the plate.
 - **Cat label:** plain black works, because the cat stands out by 1 mm. For a cat in another colour, pause at 1.2 mm and change the filament.
-- **Longest bridges:** about 10 mm over the USB slots.
+- **Longest bridges:** about 15 mm over the TV's plug opening, about 10 mm over the USB slots of the sensor cases. The lower edge of the Cartridge's label recess (32 mm wide) and of its grip grooves would print as a ceiling, so both slope at 45°.
 - **Watch the first layers**, because nothing has been printed yet.
 
 **Plates and estimates,** by OrcaSlicer. The sliced files are in `sliced/`.
@@ -90,7 +90,7 @@ Files with `_print_2` in the name are needed twice, all others once. The retro s
 | 5 TV shells, bone | 3 h 32 min | 128 g |
 | 6 Dark TV parts, black | 33 min | 16 g |
 
-Plates 5 and 6 are provisional until tests 1 and 2 fit. **Use `back.stl` and plate 5 only in the version from 27 December, 12:37 UTC or later.** The clicks of older backs don't catch without screws. After any change to a model, the matching sliced files are out of date.
+**Plates 2 to 6 are out of date.** The models have changed since they were sliced, so slice the new STL files before printing them, see `print-log.md`. Times and filament in the table are from the old plates. Plate 1 is still right. Plates 5 and 6 are also provisional until tests 1 and 2 fit. After any change to a model, the matching sliced files are out of date.
 
 ## 4. Real parts and how sure each size is
 
@@ -99,6 +99,7 @@ The variable names are from `openscad/measurements.scad`.
 | Part | Size in the models | Variables | Source | Certainty |
 |---|---|---|---|---|
 | Battery, type 902030, 500 mAh | 32 × 20 × 9 | `battery_length`, `_width`, `_height` | Owner's figures. The shop lists 30 × 20 × 9 | Good. Measure the thickest spot, and the length including the taped end |
+| Free room above the battery | 1.5 | `battery_top_gap` | Design choice, so that a thicker or swollen battery isn't squeezed. Cartridge and Controller only | Not smaller than 1.5 |
 | XIAO ESP32C6, no pins | 21 × 17.8 × 1.2, USB port sticks out 1.5 | `board_length`, `_width`, `_thickness`, `usb_sticks_out` | Seeed's board files | Good |
 | USB-C port of the XIAO | 9 × 3.2 | `usb_width`, `usb_height` | Seeed's board files | Good |
 | Free height under the XIAO | 3 | `under_board` | Design choice, for solder and battery cable | Depends on the soldering |
@@ -150,7 +151,7 @@ The models are OpenSCAD files in `openscad/`. With the default values, they give
 | `measurements.scad` | Nothing by itself. **All measurements are here, the only file to edit** | |
 | `tv.scad` | TV | `front`, `back`, `rail`, `handle`, `keys`, `knob`, `foot` |
 | `cartridge.scad` | Cartridge | `floor`, `console`, `cartridge`, `label`, `keys` |
-| `controller.scad` | Controller | `front`, `back`, `stand`, `dpad`, `button`, `pill` |
+| `controller.scad` | Controller | `front`, `back`, `stand`, `dpad`, `button`, `pills` |
 | `tile.scad` | Both tiles | `front_fade` (tile A), `front_rows` (tile B), `back`, `dot` |
 | `minimal_frame.scad` | Plain display frame | `front`, `back`, `rail`, `foot_left`, `foot_right`, `dot` |
 | `test_parts.scad` | Test pieces | `fit_card`, `display_gauge`, `screen_frame`, `rail`, `cartridge_floor`, `click_box`, `click_lid` |
@@ -169,6 +170,7 @@ The models are OpenSCAD files in `openscad/`. With the default values, they give
 
 | Changed | Export again |
 |---|---|
+| `battery_top_gap` | Cartridge console and Controller back |
 | Battery, XIAO or SHT41 values | Cartridge, Controller, and the tiles if used. `cartridge_floor` as the test |
 | `sensor_…` values | Also the TV's front, because it has a holder for the optional SHT45 |
 | Glass, display board, `stack`, holes, buttons, plug | TV: front, back and both rails. `screen_frame`, `rail` and `display_gauge` as tests |
@@ -198,9 +200,11 @@ Keep these properties when you change a shape.
 | Nothing but plastic around the board's end opposite the USB port, and no cables there | The antenna sits there |
 | 3 mm under the XIAO in the Cartridge | Battery wires are soldered to pads on the underside |
 | Room for two parts of about 8 × 3 × 3 beside battery or board | Two resistors on short wires |
-| Battery lies loosely between ribs, never pressed | Pressure or sharp points can damage it |
+| Battery lies loosely between ribs, never pressed. Wide pads with sloped edges stay 1.5 mm above it | Pressure or sharp points can damage it, and a battery can swell |
+| Controller: the holes for the cross and the square buttons are 1.4 mm deep and closed at the bottom | Glue or a tool can't get through to the battery |
+| Cartridge: a tube guides the paperclip from the reset hole down to just above the USB port | A tilted paperclip can't reach the battery |
 | TV: rails carry glass and board separately, and the back presses on the rails | Nothing may press on the glass. The two pieces aren't fixed to each other |
-| TV: three pegs in the back go into the board's holes | They keep the board in place when a cable is plugged in |
+| TV: three pegs in the back go into the board's holes | They keep the board in place when a cable is plugged in. Their wider root helps against snapping and stays behind the board |
 
 **Design rules used**
 
@@ -208,6 +212,7 @@ Keep these properties when you change a shape.
 - 0.4 mm gap on each side between parts that slide together.
 - Click closures: bumps of 1 mm radius that snap into slightly larger hollows.
 - No supports: visible faces lie on the plate, and overhangs are chamfered.
+- Holes for decoration in a face that lies on the plate widen by 0.4 mm at the mouth, because the first layer spreads a little.
 - Loose decoration (keys, knobs, buttons, label, dot) is glued, never clicked.
 
 ## 8. After printing
@@ -216,7 +221,9 @@ Keep these properties when you change a shape.
 - **Inserts, optional and only for the TV:** melt three M3 inserts into the 4.0 holes in the front, straight and flush. One that sticks out keeps the back from closing. Screws: countersunk M3 × 10, DIN 7991, 2 mm hex key. The back also clicks on without screws.
 - **The plain display frame** takes two inserts and two of the same screws.
 - **Don't glue anything yet.** The owner lets the electronics run outside the cases for a day first. Then use little glue, and keep it away from ports, clicks and reset holes.
-- **Reset holes:** Cartridge, in the console's top behind the cartridge. Controller, top left of the front. The one at the top right is decoration. Check that the real ones are open.
+- **TV handle:** decoration only. **Never lift or carry the TV by it.** It is glued on with two small pegs. Hold the case itself.
+- **Controller pills:** glue the bar in from behind, before the battery goes in. Put the glue on the bar's rim, not into the openings. The cross and the square buttons are glued in from the front.
+- **Reset holes:** Cartridge, in the console's top behind the cartridge. A tube inside leads the paperclip to the button. Push it in straight and gently. Controller, top left of the front. The one at the top right is decoration. Check that the real ones are open.
 - **Hand over:** all parts, the test pieces, and a note of every measurement that was changed.
 
 ## 9. Tested and untested
@@ -225,9 +232,10 @@ Keep these properties when you change a shape.
 |---|---|
 | All STL files are closed, printable solids | Any real print |
 | Parts don't overlap, and electronics of the listed sizes fit inside | Real sizes of the display's holes, ports and stack |
+| Parts changed on 27 December (closed button holes, pills on a bar, reset tube, battery pads, handle pegs, root of the TV's pegs) don't overlap each other, the battery or the boards | How these new shapes print and fit |
 | Back, console and display can be put on without collisions | How firmly the clicks hold in real PLA |
 | The clicks of both display backs were corrected and checked again on 27 December, because their bumps were too short to catch | |
-| All parts slice, and no layer starts in mid-air. The only warning is "floating regions" for `retro/tv/front.stl`, see section 3 | Bridges and the springy key |
+| All parts sliced before the changes of 27 December, and no layer started in mid-air. The changed parts haven't been sliced yet. The only warning is "floating regions" for `retro/tv/front.stl`, see section 3 | Bridges and the springy key |
 | | Inserts in the 4.0 holes |
 
 **What helps the owner most after the test print:** for each of the five tests, "fits" or what is off, on which side, by how many millimetres. Add the caliper readings from the list in section 4 and the filament used.

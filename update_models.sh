@@ -8,7 +8,7 @@ failed=0
 
 # make <scad file> <part> <STL file>. The old STL stays if the export fails.
 make() {
-  if "$OPENSCAD" -q -o new_part.stl -D "part=\"$2\"" "openscad/$1.scad" && [ -s new_part.stl ]; then
+  if "$OPENSCAD" -q --export-format binstl -o new_part.stl -D "part=\"$2\"" "openscad/$1.scad" && [ -s new_part.stl ]; then
     mv new_part.stl "$3" && echo "updated $3"
   else
     rm -f new_part.stl; echo "FAILED  $3"; failed=1
@@ -32,8 +32,8 @@ run() {
     cartridge)
       for p in floor console cartridge label keys; do make cartridge $p retro/cartridge/$p.stl; done ;;
     controller)
-      for p in front back stand dpad; do make controller $p retro/controller/$p.stl; done
-      for p in button pill; do make controller $p retro/controller/${p}_print_2.stl; done ;;
+      for p in front back stand dpad pills; do make controller $p retro/controller/$p.stl; done
+      make controller button retro/controller/button_print_2.stl ;;
     minimal)
       for p in front back foot_left foot_right dot; do make minimal_frame $p minimal/display_minimal/$p.stl; done
       make minimal_frame rail minimal/display_minimal/rail_print_2.stl ;;
