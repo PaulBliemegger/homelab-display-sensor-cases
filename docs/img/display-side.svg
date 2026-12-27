@@ -54,7 +54,7 @@
   <path d="M638 175L633.5 186L642.5 186Z" fill="#0b4f8a"/>
   <path d="M638 215L642.5 204L633.5 204Z" fill="#0b4f8a"/>
   <text x="655" y="191" class="v n">button_height</text>
-  <text x="655" y="209" class="s">edge of the board to button tip, not pressed</text>
+  <text x="655" y="209" class="s">board edge to tip, not pressed, model 1.6</text>
   <path class="x" d="M606 405L730 405"/>
   <path class="ln" d="M716 223L716 397"/>
   <path d="M716 215L711.5 226L720.5 226Z" fill="#0b4f8a"/>

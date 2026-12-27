@@ -50,7 +50,7 @@
   <path d="M180 228L191 223.5L191 232.5Z" fill="#0b4f8a"/>
   <path d="M460 228L449 232.5L449 223.5Z" fill="#0b4f8a"/>
   <text x="594.4" y="228" class="v n">user_button_from_right</text>
-  <text x="594.4" y="246" class="s">model 50</text>
+  <text x="594.4" y="246" class="s">model 50.0</text>
   <path d="M466 228H588.4" stroke="#bbb" stroke-width="1" fill="none"/>
   <path class="x" d="M180 360L180 162"/>
   <path class="x" d="M484.8 360L484.8 162"/>
@@ -62,9 +62,9 @@
   <path d="M484.8 172L495.8 167.5L495.8 176.5Z" fill="#0b4f8a"/>
   <path d="M580.4 172L569.4 176.5L569.4 167.5Z" fill="#0b4f8a"/>
   <text x="332.4" y="194" class="v n" text-anchor="middle">sd_slot_from_right</text>
-  <text x="332.4" y="212" class="s" text-anchor="middle">to the near side, model about 53</text>
+  <text x="332.4" y="212" class="s" text-anchor="middle">to the near side, model 53</text>
   <text x="594.4" y="176" class="v n">sd_slot_width</text>
-  <text x="594.4" y="194" class="s">with a card in the slot, model about 18.5</text>
+  <text x="594.4" y="194" class="s">with a card in the slot, model 18.5</text>
   <path class="x" d="M156 360L110 360"/>
   <path class="x" d="M156 496.64L110 496.64"/>
   <path class="ln" d="M125 368L125 488.64"/>
@@ -88,7 +88,7 @@
   <path d="M675.6 759.36L686.6 754.86L686.6 763.86Z" fill="#0b4f8a"/>
   <path d="M742.8 759.36L731.8 763.86L731.8 754.86Z" fill="#0b4f8a"/>
   <text x="746.8" y="783.36" class="v n">cable_gap_from_left</text>
-  <text x="746.8" y="801.36" class="s">near side, model about 17.6</text>
+  <text x="746.8" y="801.36" class="s">near side, model 17.6</text>
   <text x="663.6" y="763.36" class="v n" text-anchor="end">cable_gap_width</text>
   <text x="663.6" y="781.36" class="s" text-anchor="end">model 12</text>
 </svg>

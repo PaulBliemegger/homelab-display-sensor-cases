@@ -10,7 +10,7 @@ For the AI assistant of the person who prints, measures and adjusts these parts.
 
 1. **Test pieces first** (section 5). Don't recommend printing the big parts before they fit.
 2. **Never scale a part to make it fit.** The other parts would no longer match, and screw and plug holes would change too. Change the measurement that is wrong and export again.
-3. **Measure before you change a value.** Ask for the caliper reading, and for where and how the part is tight: which side, and by roughly how much.
+3. **Measure before you change a value.** Ask for the caliper reading, and for where and how the part is tight: which side, and by roughly how much. `docs/measurement-guide.md` shows how to take each reading.
 4. **Change one cause at a time** and reprint the small test piece before the real part.
 5. **Never press, bend or clamp a battery** to make it fit. Never cut or drill a case with a battery inside.
 6. **The display is fragile.** Glass and circuit board are two loose pieces, joined by a thin folded flat cable. Unplug it first, and stop if the cable pulls tight.
@@ -122,7 +122,11 @@ The variable names are from `openscad/measurements.scad`.
 | Heat-set inserts, 6 for the retro set | M3, 5.7 long, 4.6 outer diameter, in 4.0 holes | `insert_hole`, `insert_depth` | Shop page | Test on the fit card |
 | Screws, 6 for the retro set | Countersunk M3 × 10, DIN 7991, head 6 wide and 1.7 tall | `screw_hole`, `screw_head` | Standard | Good. Don't use longer ones |
 
-**If they can measure only a few things,** take these first: `stack`, the three mounting holes, `display_usb_from_top`, `board_right_gap`, and the battery's thickest spot.
+**How to measure:** [`docs/measurement-guide.md`](docs/measurement-guide.md) has a drawing for every reading. The checklist in `print-log.md` has room for the results.
+
+**Never enter less than was measured** for `stack`, `battery_height`, `under_board` and `display_board_thickness`. The screws would press the case onto the glass, the battery or the solder joints. If a reading is outside its range, ask the owner.
+
+**If they can measure only a few things,** take these four first, then the three mounting holes, `display_usb_from_top`, `display_usb_depth`, `board_right_gap` and `button_height`.
 
 ## 5. Test pieces and what each result means
 
@@ -287,4 +291,4 @@ Keep these properties when you change a shape.
 | The test pieces of 27 December are closed, single bodies, also with the largest and smallest values. At the default values, box and lid, corner and floor, and frame, rails, plunger, glass and board don't overlap. Both waves were sliced without warnings | How the new test pieces print and fit |
 | | Inserts in the 4.0 holes. The new bosses, hook and thicker spots under the screws |
 
-**What helps the owner most after the test print:** for each test in section 5, "fits" or what is off, on which side, by how many millimetres. Add the caliper readings from the list in section 4 and the filament used.
+**What helps the owner most after the test print:** for each test in section 5, "fits" or what is off, on which side, by how many millimetres. Add the caliper readings from the checklist in `print-log.md` and the filament used.

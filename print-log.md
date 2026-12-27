@@ -2,41 +2,111 @@
 
 Nothing has been printed yet.
 
-## Test parts
+## Checklist for 29 December
 
-Section 5 of the guide says how to try each one.
+Go from top to bottom. Tick a box with `[x]`, and fill in the empty cells.
+
+### 1. Wave 1, before 29 December, no electronics needed
+
+- [ ] Get 6 heat-set inserts M3 × 5.7 × 4.6 and 6 countersunk screws M3 × 10 (DIN 7991) for the cases, and at least 2 more inserts for the tests
+- [ ] Slice and print `test_fit_card`, `test_closure_box`, `test_closure_lid`, `test_plunger_coupon` and `test_plunger` from `test_parts_first/`
+- [ ] Print one each of `retro/tv/knob_print_2`, `retro/tv/foot_print_2` and `retro/controller/button_print_2`. They are real parts, keep them
+- [ ] Try them. Section 5 of the [guide](printing-agent-guide.md) says how
 
 | Test | Result | What was off: side and mm |
 |---|---|---|
-| **Wave 1, no electronics needed** | | |
 | A. Fit card: insert, which number fits | open | |
 | A. Fit card, S: screw head level | open | |
 | A. Fit card, K, B, F: knob, button, foot | open | |
 | B. Closure box and lid: rim, hook, screw | open | |
 | C. Plunger in its piece of wall | open | |
-| **Wave 2, only after measuring** | | |
+
+### 2. Caliper readings, on 29 December
+
+The [measurement guide](docs/measurement-guide.md) has a drawing for each reading. "Range" is what the models were checked for. If a reading is outside it, ask the owner and don't enter a smaller number.
+
+- [ ] USB cable and battery unplugged, calipers read zero when closed
+
+**Danger: never enter less than you measured.** Too small, and the screws press the case onto glass, battery or solder joints. Measure three times and enter the largest.
+
+| What | Variable | In the models | Range | 1 | 2 | 3 | Largest |
+|---|---|---|---|---|---|---|---|
+| Front of the glass to the bare back of the board, near the corners | `stack` | 7.0 | 5.5 – 9 | | | | |
+| Battery at its thickest spot, every battery | `battery_height` | 9 | 7 – 13 | | | | |
+| XIAO: underside to the lowest solder or wire, after soldering | `under_board` | 3.0 | 2 – 5 | | | | |
+| Display board, bare, both long edges | `display_board_thickness` | 1.6 | 1 – 2 | | | | |
+
+**Unsure: from photos or estimates.** A wrong value costs a reprint. "Right" and "left" are as seen from the front: right is the edge with the USB port, also when you look at the back.
+
+| What | Variable | In the models | Range | Measured |
+|---|---|---|---|---|
+| Hole top right, to the right and top edge | `hole1_from_right`, `hole1_from_top` | 5.0, 5.0 | | |
+| Hole top left, to the left and top edge | `hole2_from_left`, `hole2_from_top` | 11.8, 4.7 | | |
+| Hole bottom left, to the left and bottom edge | `hole3_from_left`, `hole3_from_bottom` | 13.2, 14.5 | | |
+| Middle of the USB port to the top edge | `display_usb_from_top` | 24.4 | | |
+| Back of the board to the middle of the USB port | `display_usb_depth` | 1.7 | 1 – 3 | |
+| Glass edge to board edge, USB side | `board_right_gap` | 1.5 | | |
+| Top edge of the board to the tip of a button | `button_height` | 1.6 | 0.5 – 2.2 | |
+| USB edge to the middle of the user button | `user_button_from_right` | 50.0 | | |
+| USB edge to the middle of the boot button | `boot_button_from_right` | 41.6 | | |
+| USB edge to the middle of the reset button | `reset_button_from_right` | 31.8 | | |
+| Card slot: USB edge to its near side | `sd_slot_from_right` | 53 | 45 – 60 | |
+| Card slot: width | `sd_slot_width` | 18.5 | 12 – 20 | |
+| Front glass alone | `glass_thickness` | 1.1 | 0.7 – 1.6 | |
+| Glass edge to the picture: left, right | `cover_left`, `cover_right` | 1.9, 11.4 | | |
+| Glass edge to the picture: top, bottom | `cover_top`, `cover_bottom` | 2.8, 2.8 | | |
+| USB plug of the display, long side **+ 2** | `plug_opening_long` | 15.2 | | |
+| USB plug of the display, short side **+ 2** | `plug_opening_short` | 9.6 | | |
+
+**Probably right: a quick check is enough.**
+
+| What | Variable | In the models | Range | Measured |
+|---|---|---|---|---|
+| Battery with its taped end | `battery_length` | 32 | 28 – 45 | |
+| Battery | `battery_width` | 20 | 16 – 28 | |
+| Glass | `glass_width`, `glass_height` | 120, 67 | 117 – 124, 65 – 70 | |
+| Display board | `display_board_width`, `display_board_height` | 118.1, 63.1 | 115 – 121, 61 – 65 | |
+| XIAO without its port | `board_length`, `board_width` | 21.0, 17.8 | 20.5 – 22, 17 – 19 | |
+| XIAO, bare board | `board_thickness` | 1.2 | 0.8 – 1.7 | |
+| XIAO: board edge to the front of the port | `usb_sticks_out` | 1.5 | 1 – 2.5 | |
+| XIAO: metal port | `usb_width`, `usb_height` | 9.0, 3.2 | | |
+| SHT41 | `sensor_length`, `sensor_width` | 13, 10 | 10 – 18, 8 – 13 | |
+| SHT41, bare board | `sensor_thickness` | 1.0 | 0.8 – 1.7 | |
+| SHT45, the same three sizes | the same | 13, 10, 1.0 | the same | |
+
+**Write down as well.** The models have no value for the first two.
+
+| What | Answer |
+|---|---|
+| Display's thin flat cable: which edge does it fold around, how far from the corners, how wide? The rails must not pinch it | |
+| Width of the display's mounting holes, about 4.2 expected | |
+| Does the wire of the SHT45 reach its opening below the display? If not: `cable_gap_from_left` (17.6, range 14 – 40), `cable_gap_width` (12, range 8 – 15) | |
+
+### 3. Enter the readings and export
+
+- [ ] Enter them in `openscad/measurements.scad`, also `insert_hole` if test A showed another number than 4.0. Note each change below under "Changes to the models"
+- [ ] Run `sh update_models.sh tests`. Nothing may say `FAILED`
+
+### 4. Wave 2, only after measuring
+
+- [ ] Slice and print `test_screen_frame`, `test_rail_print_2` (twice), `test_display`, `test_cartridge_floor` and `test_xiao_wall`
+- [ ] Print `test_plunger` again if `button_height`, `stack`, or a glass or board size has changed
+- [ ] Try them as in section 5 of the [guide](printing-agent-guide.md)
+
+| Test | Result | What was off: side and mm |
+|---|---|---|
 | 1. Screen frame, rails and plunger | open | |
 | 2. Hole gauge | open | |
 | 3. Cartridge floor | open | |
 | 4. XIAO corner: wires, plug, paperclip | open | |
 | Fit card, 1 and 2: sensor holders | open | |
 
-## Measure first
+### 5. When all tests fit
 
-| What | Variable | In the models | Measured |
-|---|---|---|---|
-| Front of the glass to the back of the board | `stack` | 7.0 | |
-| Hole top right, to the right and top edge | `hole1_from_right`, `hole1_from_top` | 5.0, 5.0 | |
-| Hole top left, to the left and top edge | `hole2_from_left`, `hole2_from_top` | 11.8, 4.7 | |
-| Hole bottom left, to the left and bottom edge | `hole3_from_left`, `hole3_from_bottom` | 13.2, 14.5 | |
-| Middle of the display's USB port to the top edge | `display_usb_from_top` | 24.4 | |
-| Glass edge to board edge, USB side | `board_right_gap` | 1.5 | |
-| Top edge of the board to the tip of a button | `button_height` | 1.6 | |
-| Back of the board to the middle of the USB port | `display_usb_depth` | 1.7 | |
-| Card slot: USB edge to its near side, and its width | `sd_slot_from_right`, `sd_slot_width` | 53, 18.5 | |
-| Battery at its thickest spot | `battery_height` | 9 | |
-
-Look at the display from the front, with the USB port on the right and the buttons on top.
+- [ ] Run `sh update_models.sh tv cartridge controller`
+- [ ] Slice the retro parts again, see "Out of date" below, and print them
+- [ ] Melt in all six inserts **before** a battery goes into a case
+- [ ] Before the last screw, check that nothing touches the battery. No test piece checks its height
 
 ## Changes to the models
 
@@ -68,19 +138,23 @@ All of these are untested until someone has printed them.
 
 ## Out of date
 
-| File | Because of |
-|---|---|
-| `sliced/after_the_tests/2_sensor_shells_bone.3mf` | Cartridge, controller front and back. Old shells have no holes for inserts and screws |
-| `sliced/after_the_tests/3_sensor_dark_parts_black.3mf` | Console, cross, pills. The floor isn't on this plate, print the new one |
-| `sliced/after_the_tests/4_accents_white.3mf` | Controller buttons. The old pegs are too long for the new holes. The TV's plunger is missing |
-| `sliced/after_the_tests/5_tv_shells_bone_PROVISIONAL.3mf` | TV front and back |
-| `sliced/after_the_tests/6_tv_dark_parts_black_PROVISIONAL.3mf` | TV handle. The old pegs are too wide for the new slots |
-| `retro/controller/reference-sheet.pdf` | Pills, closed holes, battery pads, screws instead of clicks |
-| `retro/cartridge/reference-sheet.pdf` | Label recess, grooves, reset tube, battery pads, screw and hook instead of clicks, place of the keys |
-| `retro/tv/reference-sheet.pdf` | Handle, pegs in the back, button on top and its assembly, air slots in the floor. Says that the back clicks on and screws are optional |
-| `minimal/display_minimal/reference-sheet.pdf` | Button on top and its assembly. Root of the pegs in the back, a small detail |
-| `sliced/print_first/1_test_parts_black.3mf` | All of it except the rails. Don't print it, slice wave 1 and wave 2 instead. The floor on it has no screw hole and no hook |
-| `test_parts_first/test-guide.pdf` | Shows the old test pieces and one single plate. Click test, fit card, screen frame, hole gauge and cartridge floor have changed. The two waves, the closure, the plunger and the XIAO corner are missing. Use section 5 of `printing-agent-guide.md` |
+None of these files match the models any more. Don't print the plates. Slice them again, and make the sheets again, only when all tests fit, because the readings change the parts once more.
+
+| File | What is wrong with it | Replace with |
+|---|---|---|
+| **Sliced plates** | | |
+| `sliced/print_first/1_test_parts_black.3mf` | Old test pieces, all of it except the rails. The floor has no screw hole and no hook | Two plates, wave 1 now and wave 2 after measuring |
+| `sliced/after_the_tests/2_sensor_shells_bone.3mf` | Cartridge, controller front and back. Old shells have no holes for inserts and screws | Same parts, new STL files |
+| `sliced/after_the_tests/3_sensor_dark_parts_black.3mf` | Console, cross, and the single pills. The floor isn't on it | New STL files, `pills.stl` once instead of the two single pills. The floor from test 3 can be kept if it fits |
+| `sliced/after_the_tests/4_accents_white.3mf` | The controller buttons' pegs are too long for the new holes. The cartridge's keys are old. The TV's plunger is missing | New STL files, plus `retro/tv/plunger.stl` |
+| `sliced/after_the_tests/5_tv_shells_bone_PROVISIONAL.3mf` | TV front and back: screws instead of clicks, plunger, pegs, air slots | Same parts, new STL files |
+| `sliced/after_the_tests/6_tv_dark_parts_black_PROVISIONAL.3mf` | The handle's pegs are too wide for the new slots | Same parts, new STL files |
+| **Sheets** | | |
+| `test_parts_first/test-guide.pdf` | Old test pieces on one plate. The two waves, closure, plunger and XIAO corner are missing | New sheet. Until then, section 5 of `printing-agent-guide.md` |
+| `retro/tv/reference-sheet.pdf` | Handle, pegs in the back, button on top and its assembly, air slots in the floor. Says that the back clicks on and screws are optional | New sheet. Until then, section 8 of the guide |
+| `retro/cartridge/reference-sheet.pdf` | Label recess, grooves, reset tube, battery pads, place of the keys, screw and hook instead of clicks | The same |
+| `retro/controller/reference-sheet.pdf` | Pills on a bar, closed holes, battery pads, screws instead of clicks | The same |
+| `minimal/display_minimal/reference-sheet.pdf` | Button on top and its assembly. Root of the pegs in the back, a small detail | New sheet, only if the plain set is printed |
 
 ## Prints
 

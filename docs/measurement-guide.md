@@ -5,6 +5,7 @@ For the person holding the calipers. It shows what to measure, where to put the 
 - **All sizes are in millimetres.** Write down one decimal place, two if your calipers show them.
 - **Write down what the calipers show.** The files add the room around each part. The only exceptions are the two values for the [USB plug](#the-plug-of-the-usb-cable).
 - **"Model"** in the drawings is the value the files use now. Many of them come from photos, so a different reading is normal.
+- **What needs measuring first:** the test pieces of wave 2 and all cases. Wave 1 needs no electronics, so print it before.
 - **The drawings aren't to scale.** Never measure in them.
 
 ## Don't break anything
@@ -17,7 +18,7 @@ For the person holding the calipers. It shows what to measure, where to put the 
 
 ### Four readings that must not be too small
 
-Screws pull the cases shut, and a screw can push much harder than a hand. If one of these values is smaller than the real part, the case presses on it.
+All three retro cases are closed with screws, and a screw can push much harder than a hand. If one of these values is smaller than the real part, the case presses on it.
 
 | Value | If it is too small |
 |---|---|
@@ -64,7 +65,7 @@ Hold the display upright with the buttons on top, and look at the short side wit
 | ⚠ `stack` | Glass and board together, with the flat cable folded the way it wants to lie. From the front of the glass to the **bare** back of the board, not to a chip or socket. Measure near all four corners without pressing the two together, and enter the largest |
 | ⚠ `display_board_thickness` | The bare board at an edge, away from chips and solder. Measure both long edges, because the rails go there |
 | `glass_thickness` | The front glass alone, where it sticks out past the board |
-| `button_height` | From the top edge of the board to the tip of a button that isn't pressed. Measure all three. If they differ, enter the largest and note the others |
+| `button_height` | From the top edge of the board to the tip of a button that isn't pressed. Measure all three. If they differ, enter the largest and note the others. It sets the length of the plunger, the loose button on top of the TV. Too small by more than 0.5, and the TV keeps the button pressed |
 | `display_usb_depth` | From the back of the board to the middle of the USB port. Measure from the back of the board to the far side of the metal port, then subtract half of the port's thickness |
 | `tallest_part` | From the bare back of the board to the top of the tallest socket. Only the plain frame uses it |
 
@@ -116,11 +117,11 @@ Holes are measured to their centre: A + B ÷ 2. Write down the width of the hole
 | `reset_button_from_right`, `boot_button_from_right`, `user_button_from_right` | From the USB edge to the middle of each button. Read the names printed on the board, and don't rely on the order in the drawing |
 | `display_usb_from_top` | From the button edge to the middle of the USB port |
 | `sd_slot_from_right` | From the USB edge to the **near side** of the card slot |
-| `sd_slot_width` | The width of the slot. Put a card in and take the wider of the two |
+| `sd_slot_width` | The width of the slot. Put a card in and take the wider of the two. The rail and a spacer make room here |
 | `cable_gap_from_left` | From the edge opposite the USB port to the near side of the opening for the SHT45's wire |
 | `cable_gap_width` | The width of that opening |
 
-The opening for the wire is in the case, not on the board. Only change its two values if the socket you use for the SHT45 is somewhere else. Then place the opening so that the wire runs straight down from the socket. The wire's plug has to fit through, so measure that too.
+The opening for the wire is in the case, not on the board. It has nothing to do with the display's thin flat cable. Keep 17.6 and 12 unless the socket you use for the SHT45 is somewhere else. Then place the opening so that the wire runs straight down from the socket. The wire's plug has to fit through, so measure that too.
 
 ### The plug of the USB cable
 
@@ -143,7 +144,7 @@ Use the cable that will stay plugged into the display. Measure the plastic body,
 
 Measure **every battery** you'll use and enter the largest reading.
 
-`battery_top_gap` is not a reading. It is the free space the lid leaves above the battery, 1.5 by default. Don't lower it to make up for a thick battery. Enter the real `battery_height` instead.
+`battery_top_gap` is not a reading. It is the free space the Cartridge and the Controller leave above the battery, 1.5 by default and 2.5 at most. Never go below 1.5, because a battery can swell. Don't lower it to make up for a thick battery. Enter the real `battery_height` instead.
 
 ## 5. XIAO ESP32C6
 
@@ -151,7 +152,7 @@ Measure **every battery** you'll use and enter the largest reading.
 
 | Value | How to measure it |
 |---|---|
-| ⚠ `under_board` | **After soldering.** From the underside of the board to the lowest point of solder, wire or resistor, with the wires bent the way they'll lie. If it isn't soldered yet, leave 3.0 and measure again before you print the floor |
+| ⚠ `under_board` | **After soldering.** From the underside of the board to the lowest point of solder, wire or resistor, with the wires bent the way they'll lie. If it isn't soldered yet, leave 3.0 and measure again before you print tests 3 and 4 |
 | `board_length`, `board_width` | The bare board, without the USB port |
 | `board_thickness` | The bare board at an edge |
 | `usb_sticks_out` | From the edge of the board to the front of the metal port |
@@ -159,7 +160,7 @@ Measure **every battery** you'll use and enter the largest reading.
 
 Everything except `under_board` comes from the maker's files, so one quick check is enough. Leave `reset_from_side` and `reset_from_usb` as they are.
 
-Also write down the thickness of the charging cable's plastic plug body. No value uses it, but it shows whether the plug has room above the table once the board is in its case.
+Keep the charging cable at hand. No value uses its size, but test 4 (XIAO corner) tries it in the real opening.
 
 ## 6. SHT41 and SHT45
 
@@ -176,6 +177,18 @@ The models use one size for all sensors, and the SHT45 is only assumed to match 
 ## When you're done
 
 1. Read the list back once and compare it with the "model" values. If something is off by more than 2 mm, measure it again. Often it was the wrong edge, or left and right were swapped.
-2. Write every reading into `print-log.md`, including the ones that match.
+2. Write every reading into [`print-log.md`](../print-log.md), including the ones that match.
 3. Enter the readings in `openscad/measurements.scad`, or tell your AI agent. For example: "`stack` is 7.3 and `battery_height` is 9.4."
-4. Export and print the test pieces before any big part.
+4. Run `sh update_models.sh tests`. If it says `FAILED`, OpenSCAD usually names the value that doesn't fit. Measure that one again, and don't change it just to get rid of the message.
+5. Slice and print wave 2. These test pieces check the readings:
+
+| Test | Checks |
+|---|---|
+| 1. Screen frame, rails and plunger | `stack`, glass, board thickness, borders, buttons, `button_height`, card slot, USB port and plug |
+| 2. Hole gauge | The three holes, `display_usb_from_top`, `display_board_width` |
+| 3. Cartridge floor | Length and width of battery and XIAO, all sensor values |
+| 4. XIAO corner | `under_board`, `board_thickness`, the XIAO's USB port and reset button |
+
+Print the plunger (`test_plunger.stl`) again if `button_height`, `stack`, or a glass or board size has changed. **No test piece checks `battery_height`,** so measure it with extra care.
+
+How to try each piece is in section 5 of [`printing-agent-guide.md`](../printing-agent-guide.md).
