@@ -1,8 +1,8 @@
 // PORTABLE TV for the LilyGo display. Measurements are in measurements.scad.
 // Choose a part, press F6 (render), then F7 (export STL). Print rail, knob and foot twice.
-part = "assembled";   // [assembled, front, back, rail, handle, keys, knob, foot]
+part = "assembled";   // [assembled, front, back, rail, handle, keys, plunger, knob, foot]
 include <display_common.scad>
-SIDE = 3;  TOP = T0+SIDE;
+SIDE = WALL;  TOP = T0+SIDE;
 X0 = -CW/2-14.8;  X1 = CW/2+5.3;  XM = (X0+X1)/2;  ZB = -5.8;
 YF = FRONT+stack+19.2;  YB = YF+14;                // seam and back of the case
 ZK = 8;
@@ -18,15 +18,15 @@ module front() difference() {
       window();
       prism(-1, 0.8) difference() { rr(WX0-4.4, WX1+4.4, WZ0-4, WZ1+3.6, 5); rr(WX0-3, WX1+3, WZ0-2.8, WZ1+2.4, 3.8); }
       bx(-CW/2, X1-70, FRONT, YF+1, ZB+3, CHIN-1.8); bx(X1-64, CW/2+1, FRONT+1.6, YF+1, ZB+3, CHIN-1.8); bx(X0+3, -CW/2-2, FRONT, YF+1, ZB+3, TOP-3);
-      cable_gap(); plug_opening(X1+9); key_cut();
+      cable_gap(); plug_opening(X1+9); plunger_hole();
     }
-    key(TOP+0.8); sensor_rails();
+    sensor_rails();
     for (s=SCREWS) { ycyl(4.4, s[2], YF, s[0], s[1], n=64); if (s[0] < 0) bx(X0+1, s[0], s[2], YF, s[1]-3.4, s[1]+3.4); else bx(s[0], X1-1, s[2], YF, s[1]-3.4, s[1]+3.4);
       if (s[1] > 40) bx(s[0]-3.4, s[0]+3.4, s[2], YF, s[1], TOP-1); else bx(s[0]-3.4, s[0]+3.4, s[2], YF, ZB+1, s[1]); }
   }
   pin_holes();
   for (k=[1:11]) slab(X0+10.5+k*4.6, X0+12.9+k*4.6, ZK-6.5, ZK+6.5, 1.15, -1, FRONT+0.5);
-  for (k=[0:5]) bx(X0+23.5+k*4.6, X0+25.9+k*4.6, 9, 22, ZB-1, ZB+3.5);
+  for (k=[2:5]) bx(X0+23.5+k*4.6, X0+25.9+k*4.6, 9, 22, ZB-1, ZB+3.5);        // air for the sensor, beside the foot and its slot
   for (x=KNOBS) { ycyl(2.7, -1, 6, x, ZK); entry() translate([x, ZK]) circle(2.7, $fn=48); }
   for (x=KEYS) { bx(x-3.2, x+3.2, -1, 6, ZK-3.2, ZK+3.2); entry() translate([x, ZK]) square(6.4, true); }
   for (x=HX) bx(x-2.3, x+2.3, 16.7, 23.3, T0-0.5, TOP+1);
@@ -45,7 +45,7 @@ module back() {
           union() { shell(); slab(-CW/2+fit_gap, CW/2-fit_gap, CHIN+fit_gap, CHIN+CH-fit_gap, 0.6, YF-3.6, YF+0.1); }
           hole(YF-9, YF+0.2);
           hull() { hole(YF+0.1, YF+0.2); slab(X0+i+2.4, X1-i-2.4, CHIN+m, TOP-i-2.4, 2, YB-2.3, YB-2.2); }
-          bx(CW/2-6, CW, 0, YF, ZC+USBZ-9, ZC+USBZ+9); bx(-CW/2+15.7, -CW/2+33.7, 0, YF, CHIN-1, CHIN+6);
+          bx(CW/2-6, CW, 0, YF, ZC+USBZ-9, ZC+USBZ+9); cable_gap_rim(YF);
         }
         pegs(YB-1, 1.6); rail_posts(YB-1);
         }
@@ -75,8 +75,9 @@ module out(p) {
   if (p == "rail") rail_print();
   if (p == "handle") translate([0, 0, -15]) face_down() handle();
   if (p == "keys") back_down(5.1) keys();
+  if (p == "plunger") plunger_print();
   if (p == "knob") translate([-KNOBS[0], 0, 6]) face_down() knob(KNOBS[0]);
   if (p == "foot") translate([-FX[0], 0, 5-ZB]) foot(FX[0]);
 }
-if (part == "assembled") { color("wheat") { front(); back(); } color("steelblue") { rail(); rail(true); } color("dimgray") { handle(); for (x=KNOBS) knob(x); for (x=FX) foot(x); } color("tomato") keys(); }
+if (part == "assembled") { color("wheat") { front(); back(); } color("steelblue") { rail(); rail(true); } color("dimgray") { handle(); for (x=KNOBS) knob(x); for (x=FX) foot(x); } color("tomato") { keys(); plunger(); } }
 else out(part);

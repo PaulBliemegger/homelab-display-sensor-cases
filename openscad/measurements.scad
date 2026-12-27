@@ -53,12 +53,23 @@ stack           = 7.0;    // front of the glass to the back of the board. The ra
                           // Vorderseite Glas bis Rückseite Platine. Must not be smaller than the real stack / nicht kleiner als gemessen [5.5 - 9]
 tallest_part    = 5.6;    // tallest socket on the back of the board / höchster Stecker auf der Rückseite [4 - 9]
 display_usb_from_top = 24.4;  // centre of the USB port to the top edge of the board / Mitte USB bis Oberkante Platine
+display_usb_depth    = 1.7;   // back of the board to the middle of the USB port / Rückseite Platine bis Mitte USB-Buchse [1 - 3]
 plug_opening_long    = 15.2;  // opening for the plug of the cable, plug size plus about 2 / Öffnung für den Stecker, Stecker + ca. 2
 plug_opening_short   = 9.6;
 // buttons: centre to the right edge of the board / Taster: Mitte bis rechte Platinenkante
 user_button_from_right  = 50.0;
 boot_button_from_right  = 41.6;
 reset_button_from_right = 31.8;
+button_height           = 1.6;    // top edge of the board to the tip of a button that isn't pressed; if they differ, the largest
+                                  // Oberkante Platine bis Spitze eines nicht gedrückten Tasters; bei Unterschieden der größte Wert [0.5 - 2.2]
+// slot for the memory card, beside the buttons: right edge of the board to the near side of the slot, and its width
+// Kartenslot neben den Tastern: rechte Platinenkante bis zur näheren Seite des Slots, und seine Breite
+sd_slot_from_right = 53.0;   // [45 - 60]
+sd_slot_width      = 18.5;   // [12 - 20]
+// opening in the case, below the display, for the wire of the SHT45 sensor: left edge of the board to the near side of the opening, and its width
+// Öffnung im Gehäuse unter dem Display für das Kabel des SHT45: linke Platinenkante bis zur näheren Seite der Öffnung, und ihre Breite
+cable_gap_from_left = 17.6;  // [14 - 40]
+cable_gap_width     = 12.0;  // [8 - 15]
 // three mounting holes: centre to the edges of the board / drei Löcher: Mitte bis Platinenkante
 hole1_from_right = 5.0;    hole1_from_top    = 5.0;    // top right / oben rechts
 hole2_from_left  = 11.8;   hole2_from_top    = 4.7;    // top left / oben links (the inner one / das innere)

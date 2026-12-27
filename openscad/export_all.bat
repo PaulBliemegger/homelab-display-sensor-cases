@@ -4,10 +4,10 @@ cd /d "%~dp0"
 set "SCAD=C:\Program Files\OpenSCAD\openscad.com"
 if not exist export mkdir export
 call :make test_parts fit_card display_gauge screen_frame rail cartridge_floor click_box click_lid
-call :make tv front back rail handle keys knob foot
+call :make tv front back rail handle keys plunger knob foot
 call :make cartridge floor console cartridge label keys
 call :make controller front back stand dpad button pills
-call :make minimal_frame front back rail foot_left foot_right dot
+call :make minimal_frame front back rail foot_left foot_right dot plunger
 call :make tile front_fade front_rows back dot
 pause
 exit /b

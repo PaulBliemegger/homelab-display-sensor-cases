@@ -27,7 +27,7 @@ run() {
       make test_parts click_box       $t/test_click_box.stl
       make test_parts click_lid       $t/test_click_lid.stl ;;
     tv)
-      for p in front back handle keys; do make tv $p retro/tv/$p.stl; done
+      for p in front back handle keys plunger; do make tv $p retro/tv/$p.stl; done
       for p in rail knob foot; do make tv $p retro/tv/${p}_print_2.stl; done ;;
     cartridge)
       for p in floor console cartridge label keys; do make cartridge $p retro/cartridge/$p.stl; done ;;
@@ -35,7 +35,7 @@ run() {
       for p in front back stand dpad pills; do make controller $p retro/controller/$p.stl; done
       make controller button retro/controller/button_print_2.stl ;;
     minimal)
-      for p in front back foot_left foot_right dot; do make minimal_frame $p minimal/display_minimal/$p.stl; done
+      for p in front back foot_left foot_right dot plunger; do make minimal_frame $p minimal/display_minimal/$p.stl; done
       make minimal_frame rail minimal/display_minimal/rail_print_2.stl ;;
     tiles)
       make tile front_fade minimal/tile_a/front.stl

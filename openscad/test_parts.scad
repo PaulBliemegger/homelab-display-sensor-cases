@@ -17,7 +17,7 @@ module screen_frame() difference() {
   slab(-CW/2-1.6, CW/2+1.6, CHIN-1.6, CHIN+CH+1.6, 2, 0, RAIL_END+0.5);
   bx(-CW/2, CW/2, FRONT, 80, CHIN, CHIN+CH);
   prism(-9, 9) rr(WX0, WX1, WZ0, WZ1, 1.5);
-  bx(CW/2-1, CW/2+9, YBD+1.7+SLACK/2-plug_opening_short/2, 80, ZC+USBZ-plug_opening_long/2, ZC+USBZ+plug_opening_long/2);
+  bx(CW/2-1, CW/2+9, USBY+SLACK/2-plug_opening_short/2, 80, ZC+USBZ-plug_opening_long/2, ZC+USBZ+plug_opening_long/2);
   bx(KU-5, KR+5, YBD-1, 80, CHIN+CH-1, CHIN+CH+9);
 }
 // Little box and lid with the same gap and bumps as the cases
