@@ -8,7 +8,7 @@ failed=0
 
 # make <scad file> <part> <STL file>. The old STL stays if the export fails.
 make() {
-  if "$OPENSCAD" -q -o new_part.stl -D "part=\"$2\"" "openscad/$1.scad" && [ -s new_part.stl ]; then
+  if "$OPENSCAD" -q --export-format binstl -o new_part.stl -D "part=\"$2\"" "openscad/$1.scad" && [ -s new_part.stl ]; then
     mv new_part.stl "$3" && echo "updated $3"
   else
     rm -f new_part.stl; echo "FAILED  $3"; failed=1
