@@ -7,7 +7,6 @@ X0 = -CW/2-14.8;  X1 = CW/2+5.3;  XM = (X0+X1)/2;  ZB = -5.8;
 YF = FRONT+stack+19.2;  YB = YF+14;                // seam and back of the case
 ZK = 8;
 SCREWS = [[X0+7.5, 1, FRONT-0.1], [X0+7.5, TOP-8, FRONT-0.1], [X1-8, 0, FRONT+1.5]];
-BUMPS = [[-CW/2, ZC-20], [-CW/2, ZC+15], [CW/2, ZC-22]];
 KNOBS = [X1-27, X1-11];  KEYS = [X1-58, X1-50, X1-42];  HX = [XM-37.8, XM+37.8];  FX = [X0+23.5, X1-24];
 
 module front() difference() {
@@ -31,7 +30,6 @@ module front() difference() {
   for (x=KEYS) { bx(x-3.2, x+3.2, -1, 6, ZK-3.2, ZK+3.2); entry() translate([x, ZK]) square(6.4, true); }
   for (x=HX) bx(x-2.3, x+2.3, 16.7, 23.3, T0-0.5, TOP+1);
   for (x=FX) bx(x-4.3, x+4.3, 11.7, 20.3, ZB-1, ZB+3.5);
-  for (b=BUMPS) ball(1.1, [b[0], YF-2, b[1]]);
   for (s=SCREWS) ycyl(insert_hole/2, YF-insert_depth, YF+1, s[0], s[1], n=64);
 }
 module back() {
@@ -51,7 +49,6 @@ module back() {
         }
         union() { shell(); bx(-CW/2+0.1, CW/2-0.1, 0, YF+1, CHIN+0.2, CHIN+CH-0.2); }
       }
-      for (b=BUMPS) ball(1, [b[0]+(b[0] < 0 ? 1 : -1)*(fit_gap+0.35), YF-2, b[1]]);
     }
     for (k=[0:8]) { slab(4+k*5, 6.4+k*5, ZC+2, ZC+18, 1.15, YB-4, YB+1); slab(4+k*5, 6.4+k*5, ZC-26, ZC-14, 1.15, YB-4, YB+1); }
     for (s=SCREWS) { ycyl(screw_hole/2, YF-5, YB+1, s[0], s[1], n=64); ycyl(screw_hole/2, YF+1.6, YF+1.6+(screw_head-screw_hole)/2, s[0], s[1], r2=screw_head/2, n=64); ycyl(screw_head/2, YF+1.5+(screw_head-screw_hole)/2, YB+1, s[0], s[1], n=64); }
