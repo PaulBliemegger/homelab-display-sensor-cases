@@ -98,7 +98,7 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 | Test | Result | What was off: side and mm |
 |---|---|---|
 | 1. Screen frame, rails and plunger | open | |
-| 1. Depth check: frame height minus depth to the rails is at most `stack` + 3.5 | open | |
+| 1. Depth check: measured frame height minus depth to the rails is at most `stack` + 3.5 | open | |
 | 2. Hole gauge | open | |
 | 3. Cartridge floor | open | |
 | 4. XIAO corner: wires, plug, paperclip | open | |
