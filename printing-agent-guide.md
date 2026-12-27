@@ -84,14 +84,16 @@ Files with `_print_2` in the name are needed twice, all others once. The retro s
 
 | Plate | Time | Filament |
 |---|---|---|
-| 1 Test parts, black | 1 h 42 min | 56 g |
+| 1 Test parts, black (old pieces) | 1 h 42 min | 56 g |
+| Wave 1, not in `sliced/`: five test pieces, one knob, button and foot | 1 h 15 min | 39 g |
+| Wave 2, not in `sliced/`: five test pieces, the rail twice | 1 h 18 min | 41 g |
 | 2 Sensor shells, bone | 1 h 16 min | 40 g |
 | 3 Dark sensor parts, black, without the floor | 59 min | 32 g |
 | 4 Accents, white | 10 min | 3 g |
 | 5 TV shells, bone | 3 h 32 min | 128 g |
 | 6 Dark TV parts, black | 33 min | 16 g |
 
-**All plates are out of date.** The models have changed since they were sliced, so slice the new STL files before printing them, see `print-log.md`. Times and filament in the table are from the old plates. On plate 1 only the Cartridge's floor has changed: replace it with the new `test_cartridge_floor.stl` and slice again. Plates 5 and 6 are also provisional until tests 1 and 2 fit. After any change to a model, the matching sliced files are out of date.
+**All plates are out of date.** The models have changed since they were sliced, so slice the new STL files before printing them, see `print-log.md`. Times and filament of plates 1 to 6 are from the old plates. Don't print plate 1: it has the old test pieces. Slice the two waves in section 5 instead. Their figures are from OrcaSlicer 2.5.3 with the settings above, everything on one plate and in one colour. Plates 5 and 6 are also provisional until tests 1 and 2 of wave 2 fit. After any change to a model, the matching sliced files are out of date.
 
 ## 4. Real parts and how sure each size is
 
@@ -124,15 +126,34 @@ The variable names are from `openscad/measurements.scad`.
 
 ## 5. Test pieces and what each result means
 
-All in `test_parts_first/`, on one plate. `test-guide.pdf` has pictures. Tests need the real electronics, so print them before or while the owner is there.
+All in `test_parts_first/`. They are cut out of the real cases, so a piece that fits says something about the case. Only the plate of the fit card, its insert posts and sensor holders, and the bars and port walls of the hole gauge are drawn separately. `test-guide.pdf` still shows the old pieces, so use the tables here.
+
+There are two waves. **Wave 1 needs no electronics,** print it at any time. **Print wave 2 only after measuring,** because its sizes come from the readings. Export the pieces with `sh update_models.sh wave1`, `wave2`, or `tests` for both.
+
+**Wave 1: printer, inserts, screws and moving parts.** You need at least two inserts and one M3 × 10 screw beyond the ones for the cases, or take the screw from those.
 
 | Test | How to try it | Good fit | If not, look at |
 |---|---|---|---|
-| **1. Screen frame and two rails** | One rail onto each long edge of the board, flat side towards the glass. Lay glass, board and rails into the frame, glass first. Plug in USB | Rails go on without force, glass lies flat, picture fully visible, plug goes in | See the list below |
+| **A. Fit card, bottom row** `test_fit_card.stl` | Melt one insert into the post marked 4.0, from above. Try another post only if it is too loose or too tight | Goes in straight, sits flush, doesn't turn when the screw is tightened | Set `insert_hole` to the number that fits |
+| **A. Fit card, S** | Push the screw through from the smooth side, the side that lay on the plate | The head sits level with the surface or slightly below | `screw_head` for the head, `screw_hole` for the shaft |
+| **A. Fit card, K, B, F** | From the smooth side, push in the TV's knob (K), the Controller's square button (B) and the TV's foot (F). They are the real parts from `retro/`. Don't glue | Go in by hand and lie flat. B is closed at the bottom, as in the case | First layer spread too far, or too much flow. These holes have a fixed gap, no measurement changes them |
+| **B. Closure** `test_closure_box.stl`, `test_closure_lid.stl` | Melt an insert into the boss of the box and let it cool. Hold the lid tilted, put its hook over the ledge in the box, swing it shut and put in the screw. Open and close it a few times | The rim goes in without force, the hook holds, the seam closes all around. Look at the corner beside the USB opening, which is far from screw and hook | Rim too tight: raise `fit_gap` in steps of 0.05, to 0.5 at most. Hook breaks or a corner stays open: tell the owner, that is a change of shape |
+| **C. Plunger** `test_plunger_coupon.stl`, `test_plunger.stl` | Push the plunger through the hole from the inside, the end with the sloped edges first. The inside is the side with the wider pocket | Slides freely, falls back by its own weight or a light touch, and can't pass through to the outside. The upper edge of the hole doesn't sag | Remove stringing first, then `fit_gap` |
+
+- The closure pieces are the Cartridge's console and floor, without the holders for the electronics and without the middle of the console's top. The box is therefore a little softer than the real console.
+- In the TV, the slot for the foot is in a wall that prints upright. On the card it lies flat on the plate and has a widened mouth. So F tests the size of peg and slot, not how the TV's wall prints.
+- Holders 1 and 2 on the card are for the SHT41 and SHT45. Try them when the sensors are there, a sensor should lie flat. Else look at the `sensor_…` values.
+- The length of the plunger depends on `button_height`, `stack`, the glass and the board. Wave 1 only tests how it slides.
+- **The click closures of the plain set have no test piece any more.** `tile.scad` and `minimal_frame.scad` still close with clicks. If the owner wants the plain set, print a tile's front and back first and try them empty.
+
+**Wave 2: fit of the electronics, after measuring**
+
+| Test | How to try it | Good fit | If not, look at |
+|---|---|---|---|
+| **1. Screen frame and two rails** `test_screen_frame.stl`, `test_rail_print_2.stl`, plunger | Put the plunger into the top wall first. One rail onto each long edge of the board, flat side towards the glass. Hold the plunger outwards and lay glass, board and rails into the frame, glass first. Plug in USB | Rails go on without force, glass lies flat, picture fully visible, plug goes in all the way through the full wall. The plunger sticks out by about 1 mm, the button clicks and pushes it back | See the list below |
 | **2. Hole gauge** `test_display.stl` | Hold it against the back of the board, three pegs over the three holes | All pegs drop in, the USB port sits between the two small walls | The `hole…` value of the peg that misses. Port off: `display_usb_from_top`. Left and right pegs too close together or too far apart: also check `display_board_width` |
-| **3. Cartridge floor** | Lay in battery, XIAO (port to the back edge) and SHT41 | Battery flat between its ribs, board on its four posts, sensor in its tray | Battery: `battery_length`, `battery_width`, or a bit more `battery_room`. Board: `board_width`, `board_length`. Sensor: `sensor_length`, `sensor_width`, and `sensor_thickness` for the holder above it |
-| **4. Click box and lid** | Press on, open at the notches | The lid's rim goes in without force | Too tight: raise `fit_gap` in steps of 0.05, to 0.5 at most. The retro cases are closed with screws now, so only the fit of the rim counts, not how firmly it clicks. The click matters for the plain set only |
-| **5. Fit card** | Sensor into holders 1 and 2. Melt one insert into the post marked 4.0 | Sensor lies flat, insert straight and firm | Set `insert_hole` to the number that fits. Sensor: the `sensor_…` values. Ignore the openings A and B |
+| **3. Cartridge floor** `test_cartridge_floor.stl` | Lay in battery, XIAO (port to the back edge) and SHT41 | Battery flat between its ribs, board on its four posts, sensor in its tray | Battery: `battery_length`, `battery_width`, or a bit more `battery_room`. Board: `board_width`, `board_length`. Sensor: `sensor_length`, `sensor_width`, and `sensor_thickness` for the holder above it |
+| **4. XIAO corner** `test_xiao_wall.stl` | Lay the XIAO with its soldered wires into the floor from test 3. If the battery is already soldered on, lay it loosely in its place, nothing may press on it. Otherwise leave it out. Then put the corner over the board by hand and hold it. Plug in the real USB-C cable. Push a paperclip gently into the reset hole | The corner sits flat on the floor, the wires have room under the board, the plug goes in all the way, the paperclip finds the button | Corner stays up or board sits high: `under_board`, `board_thickness`. Plug: `usb_sticks_out`, `usb_width`, `usb_height`. Paperclip: `reset_from_side`, `reset_from_usb` |
 
 **Test 1 in detail**
 
@@ -145,6 +166,7 @@ All in `test_parts_first/`, on one plate. `test-guide.pdf` has pictures. Tests n
 | Frame covers part of the picture, or shows the black border | `cover_left`, `cover_right`, `cover_top`, `cover_bottom` |
 | Plug hits the frame | `display_usb_from_top`, `display_usb_depth`, `plug_opening_long`, `plug_opening_short` |
 | Memory card or its slot hits the rail | `sd_slot_from_right`, `sd_slot_width` |
+| The TV's button on top is always pressed, sticks out too far or doesn't reach the button | `button_height`, then `stack`. Export and print the plunger again |
 | Buttons hit the rail | `user_button_from_right`, `reset_button_from_right`. The third button, boot, sits between them. `user_button_from_right` also moves the plunger, the other two the pin holes in the case |
 
 **Before changing `fit_gap`,** rule out the printer: elephant's foot, stringing, too much flow. If all parts are too tight, calibrate flow first. `fit_gap` changes every case with a lid or sliding parts, so all of those parts have to be exported again.
@@ -161,7 +183,7 @@ The models are OpenSCAD files in `openscad/`. With the default values, they give
 | `controller.scad` | Controller | `front`, `back`, `stand`, `dpad`, `button`, `pills` |
 | `tile.scad` | Both tiles | `front_fade` (tile A), `front_rows` (tile B), `back`, `dot` |
 | `minimal_frame.scad` | Plain display frame | `front`, `back`, `rail`, `foot_left`, `foot_right`, `dot`, `plunger` |
-| `test_parts.scad` | Test pieces | `fit_card`, `display_gauge`, `screen_frame`, `rail`, `cartridge_floor`, `click_box`, `click_lid` |
+| `test_parts.scad` | Test pieces | `fit_card`, `closure_box`, `closure_lid`, `plunger_coupon`, `plunger`, `screen_frame`, `rail`, `display_gauge`, `cartridge_floor`, `xiao_wall_test` |
 | `tools.scad`, `sensor_common.scad`, `display_common.scad` | Shared code | |
 
 **Steps**
@@ -178,13 +200,13 @@ The models are OpenSCAD files in `openscad/`. With the default values, they give
 | Changed | Export again |
 |---|---|
 | `battery_top_gap` | Cartridge console and Controller back |
-| Battery, XIAO or SHT41 values | Cartridge, Controller, and the tiles if used. `cartridge_floor` as the test |
+| Battery, XIAO or SHT41 values | Cartridge, Controller, and the tiles if used. `cartridge_floor` and `xiao_wall_test` as the tests |
 | `sensor_…` values | Also the TV's front, because it has a holder for the optional SHT45 |
-| `button_height` | TV: plunger only |
+| `button_height` | TV: plunger only. `plunger` in the `screen_frame` as the test |
 | `cable_gap_…` | TV front and back |
-| Glass, display board, `stack`, holes, buttons, card slot, USB port, plug | TV: front, back, plunger and both rails. `screen_frame`, `rail` and `display_gauge` as tests |
-| `insert_…`, `screw_…` | TV front and back, Cartridge console and floor, Controller front and back. `cartridge_floor` as the test for `screw_…` |
-| `fit_gap` | All cases, and the TV's plunger. `click_box` and `click_lid` as the test |
+| Glass, display board, `stack`, holes, buttons, card slot, USB port, plug | TV: front, back, plunger and both rails. `screen_frame`, `rail`, `plunger` and `display_gauge` as tests |
+| `insert_…`, `screw_…` | TV front and back, Cartridge console and floor, Controller front and back. `fit_card`, `closure_box` and `closure_lid` as the tests |
+| `fit_gap` | All cases, and the TV's plunger. `closure_box`, `closure_lid`, `plunger_coupon` and `plunger` as the tests |
 
 **Limits**
 
@@ -256,6 +278,7 @@ Keep these properties when you change a shape.
 | Screws, inserts and bosses of the Controller and Cartridge don't touch or narrow the room of the battery, the boards or the antenna end, and the Cartridge's floor swings shut on its hook, also with the largest and smallest battery, XIAO and sensor values | How well inserts and screws hold, and how strong the Cartridge's hook is |
 | The clicks of the plain display's back were corrected and checked again on 27 December, because their bumps were too short to catch | |
 | All parts sliced before the changes of 27 December, and no layer started in mid-air. Not all changed parts have been sliced since. The TV's and the plain frame's fronts, the TV's back, the plunger, the Controller's front and back, and the Cartridge's floor, console and keys were sliced again with OrcaSlicer 2.5.3, without warnings | Bridges |
+| The test pieces of 27 December are closed, single bodies, also with the largest and smallest values. At the default values, box and lid, corner and floor, and frame, rails, plunger, glass and board don't overlap. Both waves were sliced without warnings | How the new test pieces print and fit |
 | | Inserts in the 4.0 holes. The new bosses, hook and thicker spots under the screws |
 
-**What helps the owner most after the test print:** for each of the five tests, "fits" or what is off, on which side, by how many millimetres. Add the caliper readings from the list in section 4 and the filament used.
+**What helps the owner most after the test print:** for each test in section 5, "fits" or what is off, on which side, by how many millimetres. Add the caliper readings from the list in section 4 and the filament used.

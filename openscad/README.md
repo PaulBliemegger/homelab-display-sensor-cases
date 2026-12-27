@@ -11,7 +11,7 @@
 
 Alle Teile auf einmal: `export_all.bat` (Windows) oder `sh export_all.sh` (Mac, Linux).
 
-**Zuerst `test_parts.scad` drucken.** Einfach echte Messwerte eintragen, das Spiel kommt automatisch dazu. Passt etwas zu stramm: `fit_gap` in kleinen Schritten von 0.05 erhöhen. Bei den schlichten Gehäusen (`tile.scad`, `minimal_frame.scad`) klicken die Deckel mit mehr Spiel schwächer.
+**Zuerst `test_parts.scad` drucken,** in zwei Runden. Runde 1 braucht keine Elektronik: `fit_card`, `closure_box`, `closure_lid`, `plunger_coupon`, `plunger`. Runde 2 erst nach dem Messen: `screen_frame`, `rail`, `display_gauge`, `cartridge_floor`, `xiao_wall_test`. Einfach echte Messwerte eintragen, das Spiel kommt automatisch dazu. Passt etwas zu stramm: `fit_gap` in kleinen Schritten von 0.05 erhöhen. Bei den schlichten Gehäusen (`tile.scad`, `minimal_frame.scad`) klicken die Deckel mit mehr Spiel schwächer. Für diese Klicks gibt es kein Teststück mehr.
 
 **Grenzen**
 - Die Zahlen in [ ] sind der geprüfte Bereich. Größere Werte machen das Gehäuse größer. Kleinere Werte machen die Sensor-Gehäuse nicht kleiner als jetzt. Glas und Platine müssen zueinander passen: Steht die Platine links über das Glas hinaus, bricht OpenSCAD mit einer Meldung ab.
@@ -34,7 +34,7 @@ Alle Teile auf einmal: `export_all.bat` (Windows) oder `sh export_all.sh` (Mac, 
 
 Everything at once: `export_all.bat` (Windows) or `sh export_all.sh` (Mac, Linux).
 
-**Print `test_parts.scad` first.** Type in what the calipers show, the room around each part is added for you. If something is too tight, raise `fit_gap` in small steps of 0.05. On the plain cases (`tile.scad`, `minimal_frame.scad`), the lids click less firmly with a larger gap.
+**Print `test_parts.scad` first,** in two waves. Wave 1 needs no electronics: `fit_card`, `closure_box`, `closure_lid`, `plunger_coupon`, `plunger`. Wave 2 only after measuring: `screen_frame`, `rail`, `display_gauge`, `cartridge_floor`, `xiao_wall_test`. Type in what the calipers show, the room around each part is added for you. If something is too tight, raise `fit_gap` in small steps of 0.05. On the plain cases (`tile.scad`, `minimal_frame.scad`), the lids click less firmly with a larger gap. There is no test piece for these clicks any more.
 
 **Limits**
 - The numbers in [ ] are the range that was checked. Larger values make the case grow. Smaller values do not make the sensor cases smaller than they are now. Glass and board have to fit each other: OpenSCAD stops with a message if the board sticks out past the glass on the left.
@@ -52,11 +52,11 @@ Everything at once: `export_all.bat` (Windows) or `sh export_all.sh` (Mac, Linux
 
 | File | Parts | Print twice |
 |---|---|---|
-| `test_parts.scad` | fit_card, display_gauge, screen_frame, rail, cartridge_floor, click_box, click_lid | rail |
+| `test_parts.scad` | Wave 1: fit_card, closure_box, closure_lid, plunger_coupon, plunger. Wave 2: screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test | rail |
 | `tv.scad` | front, back, rail, handle, keys, plunger, knob, foot | rail, knob, foot |
 | `cartridge.scad` | floor, console, cartridge, label, keys | |
 | `controller.scad` | front, back, stand, dpad, button, pills | button |
 | `minimal_frame.scad` | front, back, rail, foot_left, foot_right, dot, plunger | rail |
 | `tile.scad` | front_fade (Tile A), front_rows (Tile B), back, dot | back and dot, if you print both tiles |
 
-`display_common.scad`, `sensor_common.scad` and `tools.scad` are helpers. They only have to be in the same folder.
+`display_common.scad`, `sensor_common.scad` and `tools.scad` are helpers. They only have to be in the same folder. Most test pieces are cut out of `tv.scad`, `cartridge.scad` and `controller.scad`, so they change together with the cases.
