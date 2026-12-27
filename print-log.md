@@ -64,7 +64,7 @@ All of these are untested until someone has printed them.
 | 2026-12-27 | Cartridge console, floor, keys | One boss at the front right, one countersunk hole in the floor, and a hook on the floor's left side with a ledge in the console. No clicks. The two keys sit about 6 further left. The opening for the USB port is up to 0.3 wider on one side | Same. The keys have to go in beside the boss, and the port needs room while the floor swings shut |
 | 2026-12-27 | Test pieces | Two waves. New: closure box and lid, plunger with a piece of the TV's wall, XIAO corner. Click box and lid are gone, so the clicks of the plain set have no test piece | The tests should match the screws and the plunger |
 | 2026-12-27 | Fit card | Insert holes 3.6, 3.8, 4.0, 4.2, 4.4, were 3.2, 3.6, 4.0, 4.2, 4.4. New: S, K, B, F for screw head, knob, button and foot. Openings A and B are gone | Same |
-| 2026-12-27 | Screen frame, hole gauge | The frame is cut out of the TV's front: 14.5 tall, was 10.8, with the hole for the plunger and the full wall at the plug. The gauge has the pegs of the TV's back with their wider root | Same |
+| 2026-12-27 | Screen frame, hole gauge | The frame is cut out of the TV's front: 17.2 tall, was 10.8, with the hole for the plunger and the full wall around the plug. The gauge has the pegs of the TV's back with their wider root | Same |
 
 ## Out of date
 

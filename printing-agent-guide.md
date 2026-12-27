@@ -86,14 +86,14 @@ Files with `_print_2` in the name are needed twice, all others once. The retro s
 |---|---|---|
 | 1 Test parts, black (old pieces) | 1 h 42 min | 56 g |
 | Wave 1, not in `sliced/`: five test pieces, one knob, button and foot | 1 h 15 min | 39 g |
-| Wave 2, not in `sliced/`: five test pieces, the rail twice | 1 h 18 min | 41 g |
+| Wave 2, not in `sliced/`: five test pieces, the rail twice | about 1 h 25 min | about 44 g |
 | 2 Sensor shells, bone | 1 h 16 min | 40 g |
 | 3 Dark sensor parts, black, without the floor | 59 min | 32 g |
 | 4 Accents, white | 10 min | 3 g |
 | 5 TV shells, bone | 3 h 32 min | 128 g |
 | 6 Dark TV parts, black | 33 min | 16 g |
 
-**All plates are out of date.** The models have changed since they were sliced, so slice the new STL files before printing them, see `print-log.md`. Times and filament of plates 1 to 6 are from the old plates. Don't print plate 1: it has the old test pieces. Slice the two waves in section 5 instead. Their figures are from OrcaSlicer 2.5.3 with the settings above, everything on one plate and in one colour. Plates 5 and 6 are also provisional until tests 1 and 2 of wave 2 fit. After any change to a model, the matching sliced files are out of date.
+**All plates are out of date.** The models have changed since they were sliced, so slice the new STL files before printing them, see `print-log.md`. Times and filament of plates 1 to 6 are from the old plates. Don't print plate 1: it has the old test pieces. Slice the two waves in section 5 instead. Their figures are from OrcaSlicer 2.5.3 with the settings above, everything on one plate and in one colour. For wave 2, a rough estimate was added, because the screen frame has become 2.7 taller since. Plates 5 and 6 are also provisional until tests 1 and 2 of wave 2 fit. After any change to a model, the matching sliced files are out of date.
 
 ## 4. Real parts and how sure each size is
 
@@ -142,17 +142,20 @@ There are two waves. **Wave 1 needs no electronics,** print it at any time. **Pr
 
 - The closure pieces are the Cartridge's console and floor, without the holders for the electronics and without the middle of the console's top. The box is therefore a little softer than the real console.
 - In the TV, the slot for the foot is in a wall that prints upright. On the card it lies flat on the plate and has a widened mouth. So F tests the size of peg and slot, not how the TV's wall prints.
-- Holders 1 and 2 on the card are for the SHT41 and SHT45. Try them when the sensors are there, a sensor should lie flat. Else look at the `sensor_…` values.
-- The length of the plunger depends on `button_height`, `stack`, the glass and the board. Wave 1 only tests how it slides.
+- Holder 1 on the card is for the SHT45, as in the TV. Holder 2 is for the SHT41, as in the Cartridge. Try each with its own sensor when the sensors are there, it should lie flat. Else look at the `sensor_…` values.
+- The length of the plunger depends on `button_height`, `glass_height` and `display_board_height`, not on `stack` or any width. Wave 1 only tests how it slides.
 - **The click closures of the plain set have no test piece any more.** `tile.scad` and `minimal_frame.scad` still close with clicks. If the owner wants the plain set, print a tile's front and back first and try them empty.
+
+- **No test piece covers the inside of the Controller.** Only one of its button holes is on the fit card. Its holders for board, battery and sensor, its rim, bosses, back and stand aren't shared with the Cartridge. Print its front and back first, and try them with the electronics before anything is glued. Don't force the back on, and don't tighten the screws if it doesn't close by hand.
+- **Also without a test piece:** the TV's back with its screws, the place of the SHT45's holder and the opening for its wire in the TV, and the height of the battery in every case. Try these with care on the finished parts.
 
 **Wave 2: fit of the electronics, after measuring**
 
 | Test | How to try it | Good fit | If not, look at |
 |---|---|---|---|
-| **1. Screen frame and two rails** `test_screen_frame.stl`, `test_rail_print_2.stl`, plunger | Put the plunger into the top wall first. One rail onto each long edge of the board, flat side towards the glass. Hold the plunger outwards and lay glass, board and rails into the frame, glass first. Plug in USB | Rails go on without force, glass lies flat, picture fully visible, plug goes in all the way through the full wall. The plunger sticks out by about 1 mm, the button clicks and pushes it back | See the list below |
+| **1. Screen frame and two rails** `test_screen_frame.stl`, `test_rail_print_2.stl`, plunger | Put the plunger into the top wall first. One rail onto each long edge of the board, flat side towards the glass. Hold the plunger outwards and lay glass, board and rails into the frame, glass first. Plug in USB | Rails go on without force, glass lies flat, the rails don't sit too high (see the check below), picture fully visible, plug goes in all the way through the full wall. With the frame held upright, the plunger sticks out by about 1 mm. The button clicks and pushes it back | See the list below |
 | **2. Hole gauge** `test_display.stl` | Hold it against the back of the board, three pegs over the three holes | All pegs drop in, the USB port sits between the two small walls | The `hole…` value of the peg that misses. Port off: `display_usb_from_top`. Left and right pegs too close together or too far apart: also check `display_board_width` |
-| **3. Cartridge floor** `test_cartridge_floor.stl` | Lay in battery, XIAO (port to the back edge) and SHT41 | Battery flat between its ribs, board on its four posts, sensor in its tray | Battery: `battery_length`, `battery_width`, or a bit more `battery_room`. Board: `board_width`, `board_length`. Sensor: `sensor_length`, `sensor_width`, and `sensor_thickness` for the holder above it |
+| **3. Cartridge floor** `test_cartridge_floor.stl` | Lay in battery, XIAO (port to the back edge) and SHT41 | Battery flat between its ribs, board on its four posts, sensor in its tray | Battery: `battery_length`, `battery_width`, or a bit more `battery_room`. Board: `board_width`, `board_length`. Sensor: `sensor_length`, `sensor_width`. This test doesn't check `sensor_thickness`, because the part above the sensor belongs to the console |
 | **4. XIAO corner** `test_xiao_wall.stl` | Lay the XIAO with its soldered wires into the floor from test 3. If the battery is already soldered on, lay it loosely in its place, nothing may press on it. Otherwise leave it out. Then put the corner over the board by hand and hold it. Plug in the real USB-C cable. Push a paperclip gently into the reset hole | The corner sits flat on the floor, the wires have room under the board, the plug goes in all the way, the paperclip finds the button | Corner stays up or board sits high: `under_board`, `board_thickness`. Plug: `usb_sticks_out`, `usb_width`, `usb_height`. Paperclip: `reset_from_side`, `reset_from_usb` |
 
 **Test 1 in detail**
@@ -162,12 +165,15 @@ There are two waves. **Wave 1 needs no electronics,** print it at any time. **Pr
 | Glass doesn't fit into the frame | `glass_width`, `glass_height`. The frame adds 0.7 on each side |
 | Rail doesn't go onto the board, or wobbles | `display_board_thickness`. The slot adds 0.2 |
 | Glass rattles, or the rail pinches it | `glass_thickness` |
+| Rails sit too high, see the check below | `glass_thickness` is too small. Measure it again and enter the largest reading |
 | Rail is too tight between glass and board, or the flat cable is stretched or squeezed | Measure and set `stack`. Never smaller than the real distance |
 | Frame covers part of the picture, or shows the black border | `cover_left`, `cover_right`, `cover_top`, `cover_bottom` |
 | Plug hits the frame | `display_usb_from_top`, `display_usb_depth`, `plug_opening_long`, `plug_opening_short` |
 | Memory card or its slot hits the rail | `sd_slot_from_right`, `sd_slot_width` |
-| The TV's button on top is always pressed, sticks out too far or doesn't reach the button | `button_height`, then `stack`. Export and print the plunger again |
+| The TV's button on top is always pressed, sticks out too far or doesn't reach the button | `button_height`, then `glass_height` and `display_board_height`. Export and print the plunger again |
 | Buttons hit the rail | `user_button_from_right`, `reset_button_from_right`. The third button, boot, sits between them. `user_button_from_right` also moves the plunger, the other two the pin holes in the case |
+
+**Check that the glass isn't too thick.** The rails lie on the glass, and in the finished TV the screws press the back towards them. With glass, board and rails in the frame, measure with the depth rod from the frame's rim down to the back of the rails, at both ends of both rails. The height of the frame (17.2 at the default values) minus this depth must not be more than `stack` + 3.5, so 10.5 with a `stack` of 7.0. If it is more, don't screw the TV together with these values.
 
 **Before changing `fit_gap`,** rule out the printer: elephant's foot, stringing, too much flow. If all parts are too tight, calibrate flow first. `fit_gap` changes every case with a lid or sliding parts, so all of those parts have to be exported again.
 

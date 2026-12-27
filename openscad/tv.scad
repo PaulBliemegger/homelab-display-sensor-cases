@@ -69,9 +69,9 @@ module foot(x) { hull() { bx(x-9, x+9, 3, 37, ZB-3, ZB); bx(x-8, x+8, 4, 36, ZB-
 
 // Test pieces, cut out of the front. test_parts.scad uses them.
 module plunger_coupon() intersection() { front(); bx(KU-10, KU+12, -1, PY1+fit_gap+3, T0-5, TOP+1); }    // top wall around the plunger
-module screen_frame() intersection() {             // walls around the display, high enough for the plunger, full thickness on top and at the plug
+module screen_frame() intersection() {             // walls around the display, high enough for the plunger and to close the opening for the plug, full thickness on top and at the plug
   front();
-  union() { y = PY1+fit_gap+2; bx(-CW/2-2.7, CW/2+1.6, -1, y, CHIN-1.8, TOP+1); bx(CW/2, X1+1, -1, y, ZC+USBZ-plug_opening_long/2-3, ZC+USBZ+plug_opening_long/2+3); }
+  union() { y = max(PY1+fit_gap+2, USBY+SLACK/2+plug_opening_short/2+1.5); bx(-CW/2-2.7, CW/2+1.6, -1, y, CHIN-1.8, TOP+1); bx(CW/2, X1+1, -1, y, ZC+USBZ-plug_opening_long/2-3, ZC+USBZ+plug_opening_long/2+3); }
 }
 // for the fit card, outer face on the plate, the hole at the origin
 module knob_socket() { x = KNOBS[0]; translate([-x, ZK, 0]) face_down() intersection() { front(); bx(x-6, x+6, 0, FRONT+1.6, ZK-6, ZK+6); } }
