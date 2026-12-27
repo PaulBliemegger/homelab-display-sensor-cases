@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 570" width="1000" height="570" role="img" aria-label="Battery">
+  <title>Battery</title>
+  <desc>Length with the taped end, width, thickest spot</desc>
+  <style>
+    text { font-family: "DejaVu Sans", Verdana, Arial, sans-serif; font-size: 16px; fill: #222; }
+    .h { font-size: 22px; font-weight: bold; }
+    .v { font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 17px; font-weight: bold; }
+    .s { font-size: 14px; fill: #444; }
+    .n { fill: #0b4f8a; }
+    .d { fill: #b00020; }
+    .ln { stroke: #0b4f8a; stroke-width: 2; fill: none; }
+    .ld { stroke: #b00020; stroke-width: 3; fill: none; }
+    .x { stroke: #777; stroke-width: 1; stroke-dasharray: 5 3; fill: none; }
+  </style>
+  <rect width="1000" height="570" fill="#fff"/>
+  <text x="30" y="38" class="h">Battery (902030, 500 mAh)</text>
+  <text x="30" y="62" class="s">Unplugged, loose on the table. Let the jaws just touch. Never squeeze, never use the pointed tips.</text>
+  <rect x="190" y="150" width="384" height="240" rx="10" fill="#d5d8dc" stroke="#333" stroke-width="1.5"/>
+  <rect x="534" y="150" width="40" height="240" rx="6" fill="#f0b24a" stroke="#333" stroke-width="1.5"/>
+  <text x="362" y="275" text-anchor="middle">battery from above</text>
+  <text transform="translate(560 315) rotate(-90)" text-anchor="middle">taped end</text>
+  <path d="M574 240C620 240 610 210 660 210" stroke="#c00000" stroke-width="4" fill="none"/>
+  <path d="M574 260C620 260 610 230 660 230" stroke="#222" stroke-width="4" fill="none"/>
+  <path class="x" d="M190 390L190 440"/>
+  <path class="x" d="M574 390L574 440"/>
+  <path class="ln" d="M198 425L566 425"/>
+  <path d="M190 425L201 420.5L201 429.5Z" fill="#0b4f8a"/>
+  <path d="M574 425L563 429.5L563 420.5Z" fill="#0b4f8a"/>
+  <text x="382" y="450" class="v n" text-anchor="middle">battery_length</text>
+  <text x="382" y="468" class="s" text-anchor="middle">with the taped end, without the wires, model 32</text>
+  <path class="x" d="M190 150L150 150"/>
+  <path class="x" d="M190 390L150 390"/>
+  <path class="ln" d="M164 158L164 382"/>
+  <path d="M164 150L159.5 161L168.5 161Z" fill="#0b4f8a"/>
+  <path d="M164 390L168.5 379L159.5 379Z" fill="#0b4f8a"/>
+  <text x="152" y="270" class="v n" text-anchor="end">battery_width</text>
+  <text x="152" y="288" class="s" text-anchor="end">model 20</text>
+  <path d="M750 158C736 200 736 340 750 382H850C864 340 864 200 850 158Z" stroke="#333" stroke-width="1.5" fill="#d5d8dc"/>
+  <text x="800" y="140" text-anchor="middle">from the side</text>
+  <path class="x" d="M739.5 270L739.5 432"/>
+  <path class="x" d="M860.5 270L860.5 432"/>
+  <path class="ld" d="M747.5 425L852.5 425"/>
+  <path d="M739.5 425L750.5 420.5L750.5 429.5Z" fill="#b00020"/>
+  <path d="M860.5 425L849.5 429.5L849.5 420.5Z" fill="#b00020"/>
+  <text x="800" y="450" class="v d" text-anchor="middle">⚠ battery_height</text>
+  <text x="800" y="468" class="s" text-anchor="middle">the THICKEST spot, model 9</text>
+  <text x="800" y="488" class="s" text-anchor="middle">Measure the middle and both ends.</text>
+  <rect x="30" y="512" width="940" height="38" rx="6" fill="#fde8ea" stroke="#b00020" stroke-width="1.5"/>
+  <text x="46" y="537">Puffed up, dented or smelling sweet? Don’t measure it and don’t use it. Tell the owner.</text>
+</svg>

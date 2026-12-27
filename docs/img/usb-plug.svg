@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" width="1000" height="310" role="img" aria-label="USB cable plug">
+  <title>USB cable plug</title>
+  <desc>Plastic body of the plug, plus 2 mm</desc>
+  <style>
+    text { font-family: "DejaVu Sans", Verdana, Arial, sans-serif; font-size: 16px; fill: #222; }
+    .h { font-size: 22px; font-weight: bold; }
+    .v { font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 17px; font-weight: bold; }
+    .s { font-size: 14px; fill: #444; }
+    .n { fill: #0b4f8a; }
+    .d { fill: #b00020; }
+    .ln { stroke: #0b4f8a; stroke-width: 2; fill: none; }
+    .ld { stroke: #b00020; stroke-width: 3; fill: none; }
+    .x { stroke: #777; stroke-width: 1; stroke-dasharray: 5 3; fill: none; }
+  </style>
+  <rect width="1000" height="310" fill="#fff"/>
+  <text x="30" y="38" class="h">Plug of the USB cable for the display</text>
+  <text x="30" y="62" class="s">Measure the plastic body at its thickest, then ADD 2 mm before you enter it.</text>
+  <rect x="150" y="150" width="211" height="122" rx="26" fill="#555" stroke="#333" stroke-width="1.5"/>
+  <rect x="210" y="190" width="91" height="42" rx="18" fill="#ddd" stroke="#333" stroke-width="1.5"/>
+  <path class="x" d="M150 176L150 110"/>
+  <path class="x" d="M361 176L361 110"/>
+  <path class="ln" d="M158 122L353 122"/>
+  <path d="M150 122L161 117.5L161 126.5Z" fill="#0b4f8a"/>
+  <path d="M361 122L350 126.5L350 117.5Z" fill="#0b4f8a"/>
+  <text x="255" y="108" text-anchor="middle">long side</text>
+  <path class="x" d="M335 150L400 150"/>
+  <path class="x" d="M335 272L400 272"/>
+  <path class="ln" d="M386 158L386 264"/>
+  <path d="M386 150L381.5 161L390.5 161Z" fill="#0b4f8a"/>
+  <path d="M386 272L390.5 261L381.5 261Z" fill="#0b4f8a"/>
+  <text x="398" y="216">short side</text>
+  <text x="560" y="170" class="v n">plug_opening_long</text>
+  <text x="560" y="188" class="s">= long side + 2, model 15.2</text>
+  <text x="560" y="230" class="v n">plug_opening_short</text>
+  <text x="560" y="248" class="s">= short side + 2, model 9.6</text>
+</svg>

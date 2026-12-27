@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 790" width="1000" height="790" role="img" aria-label="Display from the back: board and holes">
+  <title>Display from the back: board and holes</title>
+  <desc>Board size, three mounting holes, gap between glass and board</desc>
+  <style>
+    text { font-family: "DejaVu Sans", Verdana, Arial, sans-serif; font-size: 16px; fill: #222; }
+    .h { font-size: 22px; font-weight: bold; }
+    .v { font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 17px; font-weight: bold; }
+    .s { font-size: 14px; fill: #444; }
+    .n { fill: #0b4f8a; }
+    .d { fill: #b00020; }
+    .ln { stroke: #0b4f8a; stroke-width: 2; fill: none; }
+    .ld { stroke: #b00020; stroke-width: 3; fill: none; }
+    .x { stroke: #777; stroke-width: 1; stroke-dasharray: 5 3; fill: none; }
+  </style>
+  <rect width="1000" height="790" fill="#fff"/>
+  <text x="30" y="38" class="h">Display from the BACK: board and holes</text>
+  <text x="30" y="62" class="s">Buttons on top, so the USB port is now on the LEFT. The glass border is drawn wider than it is.</text>
+  <rect x="156" y="266" width="695.36" height="381.36" rx="4" fill="#33383d" stroke="#333" stroke-width="1.5"/>
+  <rect x="180" y="280" width="661.36" height="353.36" rx="0" fill="#cfe3d4" stroke="#333" stroke-width="1.5"/>
+  <rect x="30" y="78" width="940" height="56" rx="6" fill="#fff4d6" stroke="#c98a00" stroke-width="1.5"/>
+  <text x="46" y="101">You are looking at the BACK, so left and right are swapped. The names follow the FRONT:</text>
+  <text x="46" y="123">“from_right” = from the edge with the USB port.  “from_left” = from the opposite edge.</text>
+  <rect x="170" y="390.64" width="46" height="52" rx="6" fill="#bbb" stroke="#333" stroke-width="1.5"/>
+  <text x="224" y="422.64" class="s">USB port</text>
+  <rect x="349.08" y="271" width="18" height="22" rx="0" fill="#bbb" stroke="#333" stroke-width="1.5"/>
+  <rect x="403.96" y="271" width="18" height="22" rx="0" fill="#bbb" stroke="#333" stroke-width="1.5"/>
+  <rect x="451" y="271" width="18" height="22" rx="0" fill="#bbb" stroke="#333" stroke-width="1.5"/>
+  <circle cx="208" cy="308" r="11.76" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="775.28" cy="306.32" r="11.76" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="767.44" cy="552.16" r="11.76" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="226" y="314">hole 1</text>
+  <text x="757.28" y="312.32" text-anchor="end">hole 2</text>
+  <text x="749.44" y="558.16" text-anchor="end">hole 3</text>
+  <text x="470" y="450" class="s" text-anchor="middle">If two holes sit close together,</text>
+  <text x="470" y="470" class="s" text-anchor="middle">take the one nearer the middle.</text>
+  <path class="x" d="M208 308L208 215"/>
+  <path class="x" d="M180 280L180 215"/>
+  <path class="ln" d="M154 228L172 228M216 228L234 228"/>
+  <path d="M180 228L169 232.5L169 223.5Z" fill="#0b4f8a"/>
+  <path d="M208 228L219 223.5L219 232.5Z" fill="#0b4f8a"/>
+  <text x="242" y="222" class="v n">hole1_from_right</text>
+  <text x="242" y="240" class="s">model 5.0</text>
+  <path class="x" d="M775.28 306.32L775.28 215"/>
+  <path class="x" d="M841.36 280L841.36 215"/>
+  <path class="ln" d="M783.28 228L833.36 228"/>
+  <path d="M775.28 228L786.28 223.5L786.28 232.5Z" fill="#0b4f8a"/>
+  <path d="M841.36 228L830.36 232.5L830.36 223.5Z" fill="#0b4f8a"/>
+  <text x="763.28" y="222" class="v n" text-anchor="end">hole2_from_left</text>
+  <text x="763.28" y="240" class="s" text-anchor="end">model 11.8</text>
+  <path class="x" d="M208 308L120 308"/>
+  <path class="x" d="M180 280L78 280"/>
+  <path class="ln" d="M135 254L135 272M135 316L135 334"/>
+  <path d="M135 280L139.5 269L130.5 269Z" fill="#0b4f8a"/>
+  <path d="M135 308L130.5 319L139.5 319Z" fill="#0b4f8a"/>
+  <text x="122" y="218" class="v n" text-anchor="end">hole1_</text>
+  <text x="122" y="237" class="v n" text-anchor="end">from_top</text>
+  <text x="122" y="255" class="s" text-anchor="end">model 5.0</text>
+  <path class="x" d="M775.28 306.32L883.36 306.32"/>
+  <path class="x" d="M841.36 280L883.36 280"/>
+  <path class="ln" d="M871.36 254L871.36 272M871.36 314.32L871.36 332.32"/>
+  <path d="M871.36 280L875.86 269L866.86 269Z" fill="#0b4f8a"/>
+  <path d="M871.36 306.32L866.86 317.32L875.86 317.32Z" fill="#0b4f8a"/>
+  <text x="990" y="352" class="v n" text-anchor="end">hole2_</text>
+  <text x="990" y="371" class="v n" text-anchor="end">from_top</text>
+  <text x="990" y="389" class="s" text-anchor="end">model 4.7</text>
+  <path class="x" d="M767.44 552.16L883.36 552.16"/>
+  <path class="x" d="M841.36 633.36L883.36 633.36"/>
+  <path class="ln" d="M871.36 560.16L871.36 625.36"/>
+  <path d="M871.36 552.16L866.86 563.16L875.86 563.16Z" fill="#0b4f8a"/>
+  <path d="M871.36 633.36L875.86 622.36L866.86 622.36Z" fill="#0b4f8a"/>
+  <text x="990" y="584.16" class="v n" text-anchor="end">hole3_</text>
+  <text x="990" y="603.16" class="v n" text-anchor="end">from_</text>
+  <text x="990" y="622.16" class="v n" text-anchor="end">bottom</text>
+  <text x="990" y="640.16" class="s" text-anchor="end">model 14.5</text>
+  <path class="x" d="M767.44 552.16L767.44 685.36"/>
+  <path class="x" d="M841.36 633.36L841.36 733.36"/>
+  <path class="ln" d="M775.44 673.36L833.36 673.36"/>
+  <path d="M767.44 673.36L778.44 668.86L778.44 677.86Z" fill="#0b4f8a"/>
+  <path d="M841.36 673.36L830.36 677.86L830.36 668.86Z" fill="#0b4f8a"/>
+  <text x="755.44" y="677.36" class="v n" text-anchor="end">hole3_from_left</text>
+  <text x="755.44" y="695.36" class="s" text-anchor="end">model 13.2</text>
+  <path class="x" d="M156 633.36L156 685.36"/>
+  <path class="x" d="M180 633.36L180 733.36"/>
+  <path class="ln" d="M130 673.36L148 673.36M188 673.36L206 673.36"/>
+  <path d="M156 673.36L145 677.86L145 668.86Z" fill="#0b4f8a"/>
+  <path d="M180 673.36L191 668.86L191 677.86Z" fill="#0b4f8a"/>
+  <text x="216" y="677.36" class="v n">board_right_gap</text>
+  <text x="216" y="695.36" class="s">glass edge to board edge, model 1.5</text>
+  <path class="ln" d="M188 721.36L833.36 721.36"/>
+  <path d="M180 721.36L191 716.86L191 725.86Z" fill="#0b4f8a"/>
+  <path d="M841.36 721.36L830.36 725.86L830.36 716.86Z" fill="#0b4f8a"/>
+  <text x="510.68" y="746.36" class="v n" text-anchor="middle">display_board_width</text>
+  <text x="510.68" y="764.36" class="s" text-anchor="middle">model 118.1</text>
+  <path class="x" d="M180 633.36L78 633.36"/>
+  <path class="ln" d="M100 288L100 625.36"/>
+  <path d="M100 280L95.5 291L104.5 291Z" fill="#0b4f8a"/>
+  <path d="M100 633.36L104.5 622.36L95.5 622.36Z" fill="#0b4f8a"/>
+  <text x="90" y="470" class="v n" text-anchor="end">display_</text>
+  <text x="90" y="489" class="v n" text-anchor="end">board_</text>
+  <text x="90" y="508" class="v n" text-anchor="end">height</text>
+  <text x="90" y="526" class="s" text-anchor="end">model 63.1</text>
+</svg>
