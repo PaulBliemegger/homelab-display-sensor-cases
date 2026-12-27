@@ -190,7 +190,7 @@ The models are OpenSCAD files in `openscad/`. With the default values, they give
 
 - The number in `[ ]` behind a value is the range that was checked, at both ends and on the computer only. Outside it, look closely at the assembled view. The glass and board values also have to fit each other: OpenSCAD stops with a message if the board would stick out past the glass on the left. Then check `glass_width`, `display_board_width` and `board_right_gap`.
 - Larger values make a case grow. Smaller values don't make the sensor cases smaller than they are now.
-- `stack` must never be smaller than measured, or the case presses on the glass. OpenSCAD stops with a message if `stack`, glass and board can't fit together.
+- `stack` and `glass_thickness` must never be smaller than measured, or the case presses on the glass: the screws clamp a thicker glass between the front and the rails. OpenSCAD stops with a message if `stack`, glass and board can't fit together.
 - `fit_gap` covers the rims of lids, the TV's plunger and the posts that keep the display's rails in place. Small plug-in parts (knobs, handle, feet, label, the cartridge in its console) have their own fixed gap.
 - `tallest_part` only affects the plain display frame.
 - `button_height`: a value that is up to 0.5 too small does no harm, because the plunger rests loosely on the button and can move up by at least 0.5. More than that would keep the button pressed. A value that is too large makes the plunger too short. In an upright TV it sticks out by about 1, so at 1 too large it is flush and a finger can't press the button any more, and even less already leaves little to press. OpenSCAD stops with a message if the button is too tall for the room above the board.

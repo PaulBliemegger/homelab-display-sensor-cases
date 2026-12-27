@@ -25,7 +25,7 @@ module front() difference() {
     difference() { for (s=SCREWS) { ycyl(4.3, s[2], YF, s[0], s[1], n=64); bx(s[0], (s[0] < 0 ? -1 : 1)*(CW/2+0.5), s[2], YF, s[1]-3.1, s[1]+4.05); bx(s[0]-3.3, s[0]+3.15, s[2], YF, s[1], CHIN-0.9); }  }
   }
   pin_holes(); below();
-  for (s=SCREWS) ycyl(insert_hole/2, YF-insert_depth, 80, s[0], s[1], n=64);
+  for (s=SCREWS) ycyl(insert_hole/2, YF-BORE, 80, s[0], s[1], n=64);
   for (b=BUMPS) ball(1.1, [b[0], YF-2, b[1]]);
 }
 module back() difference() {

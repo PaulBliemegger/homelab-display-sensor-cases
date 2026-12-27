@@ -16,12 +16,12 @@ Alle Teile auf einmal: `export_all.bat` (Windows) oder `sh export_all.sh` (Mac, 
 **Grenzen**
 - Die Zahlen in [ ] sind der geprüfte Bereich. Größere Werte machen das Gehäuse größer. Kleinere Werte machen die Sensor-Gehäuse nicht kleiner als jetzt. Glas und Platine müssen zueinander passen: Steht die Platine links über das Glas hinaus, bricht OpenSCAD mit einer Meldung ab.
 - `battery_top_gap` ist die Luft über dem Akku in Cartridge und Controller. Nicht unter 1.5 gehen, ein Akku kann sich aufblähen.
-- `stack` nicht kleiner als gemessen eintragen, sonst drückt das Gehäuse auf das Glas.
+- `stack` und `glass_thickness` nicht kleiner als gemessen eintragen, sonst drückt das Gehäuse auf das Glas.
 - Beim Display wandern USB, Taster, Kartenslot und die drei Löcher mit. Die Abstandshalter hinter den Schienen haben feste Plätze, nur der oben links weicht dem Kartenslot aus.
 - `button_height` bestimmt die Länge des losen Knopfs oben (`plunger`). `cable_gap_from_left` und `cable_gap_width` sind die Öffnung im Gehäuse für das Kabel des SHT45, nicht für das Flachkabel des Displays.
 - `fit_gap` gilt für den Rand der Deckel, den losen Knopf oben und die Abstandshalter, die die Schienen halten. Die kleinen Steckteile (Knöpfe, Griff, Füße, Label, Cartridge) haben ihr eigenes festes Spiel.
 - TV, Controller und Cartridge werden verschraubt, nicht geklickt: zusammen 6 Einschmelzmuttern M3 x 5.7 x 4.6 und 6 Senkkopfschrauben M3 x 10 (TV 3, Controller 2, Cartridge 1). Keine längeren Schrauben nehmen. Muttern immer einschmelzen, bevor ein Akku im Gehäuse liegt.
-- `insert_depth` ist die Lochtiefe. Controller und Cartridge bohren mindestens 8.7 tief, damit die Schraube nicht aufsitzt.
+- `insert_depth` ist die Lochtiefe. Alle Gehäuse bohren mindestens 8.7 tief, auch bei einem kleineren Wert, damit die Schraube nicht aufsitzt.
 - Der Boden der Cartridge hat links einen Haken: zuerst links einhängen, dann rechts zuklappen und verschrauben.
 - Verzierung, Wandstärken und Kabelwege sind fest.
 
@@ -39,12 +39,12 @@ Everything at once: `export_all.bat` (Windows) or `sh export_all.sh` (Mac, Linux
 **Limits**
 - The numbers in [ ] are the range that was checked. Larger values make the case grow. Smaller values do not make the sensor cases smaller than they are now. Glass and board have to fit each other: OpenSCAD stops with a message if the board sticks out past the glass on the left.
 - `battery_top_gap` is the free room above the battery in the cartridge and the controller. Don't go below 1.5, because a battery can swell.
-- Never type in a `stack` smaller than measured, or the case will press on the glass.
+- Never type in a `stack` or `glass_thickness` smaller than measured, or the case will press on the glass.
 - On the display, the USB port, the buttons, the card slot and the three holes follow your values. The spacers behind the rails have fixed places, only the one at the top left makes room for the card slot.
 - `button_height` sets the length of the loose button on top (`plunger`). `cable_gap_from_left` and `cable_gap_width` are the opening in the case for the wire of the SHT45, not for the display's flat cable.
 - `fit_gap` is used for the rims of lids, the loose button on top and the posts that keep the rails in place. The small plug-in parts (knobs, handle, feet, label, cartridge) have their own fixed gap.
 - TV, controller and cartridge are closed with screws, not clicks: 6 heat-set inserts M3 x 5.7 x 4.6 and 6 countersunk screws M3 x 10 in total (TV 3, controller 2, cartridge 1). Don't use longer screws. Always melt in the inserts before a battery is in the case.
-- `insert_depth` is the depth of the hole. In the controller and the cartridge it is at least 8.7, so that the screw doesn't hit the bottom.
+- `insert_depth` is the depth of the hole. In all cases it is at least 8.7, even if the value is smaller, so that the screw doesn't hit the bottom.
 - The cartridge's floor has a hook on the left: hook in the left side first, then swing the right side shut and put in the screw.
 - Decoration, wall thickness and cable paths are fixed.
 

@@ -30,7 +30,7 @@ module front() difference() {
   for (x=KEYS) { bx(x-3.2, x+3.2, -1, 6, ZK-3.2, ZK+3.2); entry() translate([x, ZK]) square(6.4, true); }
   for (x=HX) bx(x-2.3, x+2.3, 16.7, 23.3, T0-0.5, TOP+1);
   for (x=FX) bx(x-4.3, x+4.3, 11.7, 20.3, ZB-1, ZB+3.5);
-  for (s=SCREWS) ycyl(insert_hole/2, YF-insert_depth, YF+1, s[0], s[1], n=64);
+  for (s=SCREWS) ycyl(insert_hole/2, YF-BORE, YF+1, s[0], s[1], n=64);
 }
 module back() {
   i = 11; m = fit_gap+1.5;
