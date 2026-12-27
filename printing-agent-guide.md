@@ -91,7 +91,7 @@ Files with `_print_2` in the name are needed twice, all others once. The retro s
 | 5 TV shells, bone | 3 h 32 min | 128 g |
 | 6 Dark TV parts, black | 33 min | 16 g |
 
-**Plates 2 to 6 are out of date.** The models have changed since they were sliced, so slice the new STL files before printing them, see `print-log.md`. Times and filament in the table are from the old plates. Plate 1 is still right. Plates 5 and 6 are also provisional until tests 1 and 2 fit. After any change to a model, the matching sliced files are out of date.
+**All plates are out of date.** The models have changed since they were sliced, so slice the new STL files before printing them, see `print-log.md`. Times and filament in the table are from the old plates. On plate 1 only the Cartridge's floor has changed: replace it with the new `test_cartridge_floor.stl` and slice again. Plates 5 and 6 are also provisional until tests 1 and 2 fit. After any change to a model, the matching sliced files are out of date.
 
 ## 4. Real parts and how sure each size is
 
@@ -117,7 +117,8 @@ The variable names are from `openscad/measurements.scad`.
 | Slot for the memory card, from the USB edge | 53, 18.5 wide | `sd_slot_from_right`, `sd_slot_width` | Photos | **Unsure** |
 | Opening in the case for the wire of the SHT45, from the board's left edge | 17.6, 12 wide | `cable_gap_from_left`, `cable_gap_width` | Design choice. Not for the display's flat cable | Change it only if the wire needs another place |
 | Edge of the visible picture | see file | `cover_left`, `_right`, `_top`, `_bottom` | Photos and published sizes | **Unsure** |
-| Heat-set inserts | M3, 5.7 long, 4.6 outer diameter, in 4.0 holes | `insert_hole`, `insert_depth` | Shop page | Test on the fit card |
+| Heat-set inserts, 6 for the retro set | M3, 5.7 long, 4.6 outer diameter, in 4.0 holes | `insert_hole`, `insert_depth` | Shop page | Test on the fit card |
+| Screws, 6 for the retro set | Countersunk M3 × 10, DIN 7991, head 6 wide and 1.7 tall | `screw_hole`, `screw_head` | Standard | Good. Don't use longer ones |
 
 **If they can measure only a few things,** take these first: `stack`, the three mounting holes, `display_usb_from_top`, `board_right_gap`, and the battery's thickest spot.
 
@@ -130,7 +131,7 @@ All in `test_parts_first/`, on one plate. `test-guide.pdf` has pictures. Tests n
 | **1. Screen frame and two rails** | One rail onto each long edge of the board, flat side towards the glass. Lay glass, board and rails into the frame, glass first. Plug in USB | Rails go on without force, glass lies flat, picture fully visible, plug goes in | See the list below |
 | **2. Hole gauge** `test_display.stl` | Hold it against the back of the board, three pegs over the three holes | All pegs drop in, the USB port sits between the two small walls | The `hole…` value of the peg that misses. Port off: `display_usb_from_top`. Left and right pegs too close together or too far apart: also check `display_board_width` |
 | **3. Cartridge floor** | Lay in battery, XIAO (port to the back edge) and SHT41 | Battery flat between its ribs, board on its four posts, sensor in its tray | Battery: `battery_length`, `battery_width`, or a bit more `battery_room`. Board: `board_width`, `board_length`. Sensor: `sensor_length`, `sensor_width`, and `sensor_thickness` for the holder above it |
-| **4. Click box and lid** | Press on, shake, open at the notches | Stays shut, opens by hand | Too tight: raise `fit_gap` in steps of 0.05, to 0.5 at most. A larger gap also weakens the click. Falls off: lower it in the same steps |
+| **4. Click box and lid** | Press on, open at the notches | The lid's rim goes in without force | Too tight: raise `fit_gap` in steps of 0.05, to 0.5 at most. The retro cases are closed with screws now, so only the fit of the rim counts, not how firmly it clicks. The click matters for the plain set only |
 | **5. Fit card** | Sensor into holders 1 and 2. Melt one insert into the post marked 4.0 | Sensor lies flat, insert straight and firm | Set `insert_hole` to the number that fits. Sensor: the `sensor_…` values. Ignore the openings A and B |
 
 **Test 1 in detail**
@@ -146,7 +147,7 @@ All in `test_parts_first/`, on one plate. `test-guide.pdf` has pictures. Tests n
 | Memory card or its slot hits the rail | `sd_slot_from_right`, `sd_slot_width` |
 | Buttons hit the rail | `user_button_from_right`, `reset_button_from_right`. The third button, boot, sits between them. `user_button_from_right` also moves the plunger, the other two the pin holes in the case |
 
-**Before changing `fit_gap`,** rule out the printer: elephant's foot, stringing, too much flow. If all parts are too tight, calibrate flow first. `fit_gap` changes every case that clicks or slides together, so all of those parts have to be exported again.
+**Before changing `fit_gap`,** rule out the printer: elephant's foot, stringing, too much flow. If all parts are too tight, calibrate flow first. `fit_gap` changes every case with a lid or sliding parts, so all of those parts have to be exported again.
 
 ## 6. Adjusting the models with OpenSCAD
 
@@ -182,7 +183,7 @@ The models are OpenSCAD files in `openscad/`. With the default values, they give
 | `button_height` | TV: plunger only |
 | `cable_gap_…` | TV front and back |
 | Glass, display board, `stack`, holes, buttons, card slot, USB port, plug | TV: front, back, plunger and both rails. `screen_frame`, `rail` and `display_gauge` as tests |
-| `insert_…`, `screw_…` | TV front and back |
+| `insert_…`, `screw_…` | TV front and back, Cartridge console and floor, Controller front and back. `cartridge_floor` as the test for `screw_…` |
 | `fit_gap` | All cases, and the TV's plunger. `click_box` and `click_lid` as the test |
 
 **Limits**
@@ -190,7 +191,7 @@ The models are OpenSCAD files in `openscad/`. With the default values, they give
 - The number in `[ ]` behind a value is the range that was checked, at both ends and on the computer only. Outside it, look closely at the assembled view. The glass and board values also have to fit each other: OpenSCAD stops with a message if the board would stick out past the glass on the left. Then check `glass_width`, `display_board_width` and `board_right_gap`.
 - Larger values make a case grow. Smaller values don't make the sensor cases smaller than they are now.
 - `stack` must never be smaller than measured, or the case presses on the glass. OpenSCAD stops with a message if `stack`, glass and board can't fit together.
-- `fit_gap` covers lids, click rims, the TV's plunger and the posts that keep the display's rails in place. Small plug-in parts (knobs, handle, feet, label, the cartridge in its console) have their own fixed gap.
+- `fit_gap` covers the rims of lids, the TV's plunger and the posts that keep the display's rails in place. Small plug-in parts (knobs, handle, feet, label, the cartridge in its console) have their own fixed gap.
 - `tallest_part` only affects the plain display frame.
 - `button_height`: a value that is up to 0.5 too small does no harm, because the plunger rests loosely on the button and can move up by at least 0.5. More than that would keep the button pressed. A value that is too large makes the plunger too short. In an upright TV it sticks out by about 1, so at 1 too large it is flush and a finger can't press the button any more, and even less already leaves little to press. OpenSCAD stops with a message if the button is too tall for the room above the board.
 - Fixed: the position of the spacers behind the rails (only the one at the top left makes room for the card slot), decoration, wall thickness and cable paths. Changing those means editing the case's own file.
@@ -212,6 +213,8 @@ Keep these properties when you change a shape.
 | Battery lies loosely between ribs, never pressed. Wide pads with sloped edges stay 1.5 mm above it | Pressure or sharp points can damage it, and a battery can swell |
 | Controller: the holes for the cross and the square buttons are 1.4 mm deep and closed at the bottom | Glue or a tool can't get through to the battery |
 | Cartridge: a tube guides the paperclip from the reset hole down to just above the USB port | A tilted paperclip can't reach the battery |
+| Controller and Cartridge: the screws end in closed bosses, at least 11 mm from the battery. The inserts are at least 15 mm from the antenna end of the XIAO with the default sizes | A screw must never reach a battery, and metal near the antenna weakens WiFi |
+| Cartridge: one screw at the front right, and a hook on the left side of the floor | There is room for only one boss without a larger case |
 | TV: rails carry glass and board separately, and the back presses on the rails | Nothing may press on the glass. The two pieces aren't fixed to each other |
 | TV: three pegs in the back go into the board's holes | They keep the board in place when a cable is plugged in. Their wider root helps against snapping and stays behind the board |
 | TV: the button on top is a loose plunger with a wide collar on the inside | Nothing has to bend or be cut. The collar keeps it from falling out, and the button on the board pushes it back up |
@@ -220,7 +223,8 @@ Keep these properties when you change a shape.
 
 - Outer walls 2 to 2.4 mm, display front 1.8 mm.
 - 0.4 mm gap on each side between parts that slide together.
-- Click closures: bumps of 1 mm radius that snap into slightly larger hollows.
+- Retro cases: M3 heat-set inserts and countersunk M3 × 10 screws. The rims only guide the lids. The lid is 2.5 mm thick under a screw head, and the head sits about 0.1 mm below the surface.
+- Plain set only: click closures with bumps of 1 mm radius that snap into slightly larger hollows.
 - No supports: visible faces lie on the plate, and overhangs are chamfered.
 - Holes for decoration in a face that lies on the plate widen by 0.4 mm at the mouth, because the first layer spreads a little.
 - Loose decoration (keys, knobs, buttons, label, dot) is glued, never clicked.
@@ -229,9 +233,12 @@ Keep these properties when you change a shape.
 
 - **TV, plunger on top:** no knife and no glue. Lay the front face down and push `plunger.stl` through the hole in the top wall from the inside, the wide end with the sloped edges outwards, until its collar sits in the pocket. It must slide freely. If not, remove stringing first. **Then** put in glass, board and rails, and hold the plunger pushed outwards meanwhile, so that the rail passes under it. At the end it rests on the board's user button. When the TV stands upright, it sticks out by about 1 mm. Press it: the button should click, and the plunger should come back up.
 - **The plain display frame** has the same plunger, `minimal/display_minimal/plunger.stl`.
-- **Inserts, optional and only for the TV:** melt three M3 inserts into the 4.0 holes in the front, straight and flush. One that sticks out keeps the back from closing. Screws: countersunk M3 × 10, DIN 7991, 2 mm hex key. The back also clicks on without screws.
+- **Inserts, needed for all three retro cases:** they no longer click shut. Melt the M3 inserts (5.7 long, 4.6 wide) into the 4.0 holes, straight and flush: three in the TV's front, two in the Controller's front, one in the Cartridge's console. That makes six. One that sticks out keeps the case from closing. **Do this before any battery or electronics are in the case,** and let the plastic cool down.
+- **Screws:** six countersunk M3 × 10, DIN 7991, 2 mm hex key. Never longer ones. Tighten them only until the seam is closed, because PLA cracks.
+- **Closing the Cartridge:** hold the floor tilted and put its left side in first (seen from the front, the side opposite the screw), so that its hook goes over the ledge inside the console. Then swing the right side shut and put in the screw from below. To open it, take out the screw, swing the right side down by about 20 mm, and unhook the left side. Don't pull the floor straight off, or the hook breaks.
+- **Cartridge keys:** they go in from the inside, to the left of the screw boss.
 - **The plain display frame** takes two inserts and two of the same screws.
-- **Don't glue anything yet.** The owner lets the electronics run outside the cases for a day first. Then use little glue, and keep it away from ports, clicks and reset holes.
+- **Don't glue anything yet.** The owner lets the electronics run outside the cases for a day first. Then use little glue, and keep it away from ports, seams, screws and reset holes.
 - **TV handle:** decoration only. **Never lift or carry the TV by it.** It is glued on with two small pegs. Hold the case itself.
 - **Controller pills:** glue the bar in from behind, before the battery goes in. Put the glue on the bar's rim, not into the openings. The cross and the square buttons are glued in from the front.
 - **Reset holes:** Cartridge, in the console's top behind the cartridge. A tube inside leads the paperclip to the button. Push it in straight and gently. Controller, top left of the front. The one at the top right is decoration. Check that the real ones are open.
@@ -245,9 +252,10 @@ Keep these properties when you change a shape.
 | Parts don't overlap, and electronics of the listed sizes fit inside | Real sizes of the display's holes, ports and stack |
 | Parts changed on 27 December (closed button holes, pills on a bar, reset tube, battery pads, handle pegs, root of the TV's pegs) don't overlap each other, the battery or the boards | How these new shapes print and fit |
 | The TV's plunger slides freely, can't fall out, and stays clear of glass and rail while the display goes in, with `button_height` from 0.5 to 2.2 | Real height of the buttons, and how the plunger feels |
-| Back, console and display can be put on without collisions | How firmly the clicks hold in real PLA |
-| The clicks of both display backs were corrected and checked again on 27 December, because their bumps were too short to catch | |
-| All parts sliced before the changes of 27 December, and no layer started in mid-air. The changed parts haven't been sliced yet. The TV's and the plain frame's fronts and the plunger were sliced again with OrcaSlicer 2.5.3, without warnings | Bridges |
-| | Inserts in the 4.0 holes |
+| Back, console and display can be put on without collisions | How firmly the clicks of the plain set hold in real PLA |
+| Screws, inserts and bosses of the Controller and Cartridge don't touch or narrow the room of the battery, the boards or the antenna end, and the Cartridge's floor swings shut on its hook, also with the largest and smallest battery, XIAO and sensor values | How well inserts and screws hold, and how strong the Cartridge's hook is |
+| The clicks of the plain display's back were corrected and checked again on 27 December, because their bumps were too short to catch | |
+| All parts sliced before the changes of 27 December, and no layer started in mid-air. Not all changed parts have been sliced since. The TV's and the plain frame's fronts, the TV's back, the plunger, the Controller's front and back, and the Cartridge's floor, console and keys were sliced again with OrcaSlicer 2.5.3, without warnings | Bridges |
+| | Inserts in the 4.0 holes. The new bosses, hook and thicker spots under the screws |
 
 **What helps the owner most after the test print:** for each of the five tests, "fits" or what is off, on which side, by how many millimetres. Add the caliper readings from the list in section 4 and the filament used.

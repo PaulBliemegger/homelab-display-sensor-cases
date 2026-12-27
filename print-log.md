@@ -49,23 +49,26 @@ All of these are untested until someone has printed them.
 | 2026-12-27 | TV back, back of the plain display frame | Wider root on the three pegs | Pegs could snap off |
 | 2026-12-27 | TV front, controller front, cartridge console | Holes in the face on the plate widen by 0.4 at the mouth | The first layer spreads |
 | 2026-12-27 | TV front, front of the plain display frame | Loose button `plunger.stl` in a hole with a pocket, instead of the springy key with three ribs to cut | The key was fragile and needed a knife |
+| 2026-12-27 | TV front, TV back | Click bumps and hollows are gone. The three inserts and screws that were optional are now needed | Screws hold better than PLA clicks |
 | 2026-12-27 | TV front | The two air slots behind the left foot are left out | The bar between them started in mid-air |
+| 2026-12-27 | Controller front, controller back | Two bosses for inserts, lower left and upper right, and two countersunk holes in the back, which is 2.5 thick there. No clicks | Same |
+| 2026-12-27 | Cartridge console, floor, keys | One boss at the front right, one countersunk hole in the floor, and a hook on the floor's left side with a ledge in the console. No clicks. The two keys sit about 6 further left. The opening for the USB port is up to 0.3 wider on one side | Same. The keys have to go in beside the boss, and the port needs room while the floor swings shut |
 
 ## Out of date
 
 | File | Because of |
 |---|---|
-| `sliced/after_the_tests/2_sensor_shells_bone.3mf` | Cartridge, controller front and back |
-| `sliced/after_the_tests/3_sensor_dark_parts_black.3mf` | Console, cross, pills |
+| `sliced/after_the_tests/2_sensor_shells_bone.3mf` | Cartridge, controller front and back. Old shells have no holes for inserts and screws |
+| `sliced/after_the_tests/3_sensor_dark_parts_black.3mf` | Console, cross, pills. The floor isn't on this plate, print the new one |
 | `sliced/after_the_tests/4_accents_white.3mf` | Controller buttons. The old pegs are too long for the new holes. The TV's plunger is missing |
 | `sliced/after_the_tests/5_tv_shells_bone_PROVISIONAL.3mf` | TV front and back |
 | `sliced/after_the_tests/6_tv_dark_parts_black_PROVISIONAL.3mf` | TV handle. The old pegs are too wide for the new slots |
-| `retro/controller/reference-sheet.pdf` | Pills, closed holes, battery pads |
-| `retro/cartridge/reference-sheet.pdf` | Label recess, grooves, reset tube, battery pads |
-| `retro/tv/reference-sheet.pdf` | Handle, pegs in the back, button on top and its assembly, air slots in the floor |
+| `retro/controller/reference-sheet.pdf` | Pills, closed holes, battery pads, screws instead of clicks |
+| `retro/cartridge/reference-sheet.pdf` | Label recess, grooves, reset tube, battery pads, screw and hook instead of clicks, place of the keys |
+| `retro/tv/reference-sheet.pdf` | Handle, pegs in the back, button on top and its assembly, air slots in the floor. Says that the back clicks on and screws are optional |
 | `minimal/display_minimal/reference-sheet.pdf` | Button on top and its assembly. Root of the pegs in the back, a small detail |
-
-`sliced/print_first/1_test_parts_black.3mf` and `test_parts_first/test-guide.pdf` are still right.
+| `sliced/print_first/1_test_parts_black.3mf` | Cartridge floor: no screw hole and no hook, so the printed test floor can't be used in the finished case. Its trays still test the electronics. All other parts on the plate are unchanged |
+| `test_parts_first/test-guide.pdf` | Cartridge floor, and the click of box and lid, which only the plain set still has |
 
 ## Prints
 
