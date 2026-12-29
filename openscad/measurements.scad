@@ -79,5 +79,5 @@ peg_diameter     = 2.6;    // pegs that go into these holes; holes are about 4.2
 /* ---------- Heat-set inserts and screws / Einschmelzmuttern und Schrauben ---------- */
 insert_hole     = 4.2;    // result of the fit card / Ergebnis der Testkarte (M3 x 5.7 x 4.6) [3.6 - 4.4]
 insert_depth    = 9;      // depth of the hole; M3 x 10 countersunk screw / Lochtiefe [7 - 10]. Less than 8.7 is drilled 8.7 deep / unter 8.7 wird 8.7 tief gebohrt
-screw_hole      = 3.4;    // hole for the screw in the back / Durchgangsloch
-screw_head      = 6.6;    // countersunk head plus a little / Senkkopf plus Spiel
+screw_hole      = 3.2;    // hole for the screw in the back / Durchgangsloch
+screw_head      = 6.4;    // countersunk head plus a little / Senkkopf plus Spiel

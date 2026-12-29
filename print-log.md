@@ -119,6 +119,8 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 
 | Date | Variable | Old | New | Why | Plates to slice again |
 |---|---|---|---|---|---|
+| 2026-12-29 | `screw_head` | 6.6 | 6.4 | Best seat on the printed screw test | none sliced yet |
+| 2026-12-29 | `screw_hole` | 3.4 | 3.2 | Best hole on the printed screw test | none sliced yet |
 | 2026-12-29 | `insert_hole` | 4.0 | 4.2 | Best hole on the printed insert test | none sliced yet |
 | 2026-12-29 | `battery_length` | 32 | 32.5 | Measured | none sliced yet |
 | 2026-12-29 | `battery_width` | 20 | 20.05 | Measured | none sliced yet |
@@ -170,4 +172,4 @@ None of these sheets match the models any more. Make them again only when all te
 
 | Date | Plate | Filament | Notes |
 |---|---|---|---|
-| 2026-12-29 | `test_inserts` and `test_screws` | not noted yet | First prints of this project. Insert: 4.2 fits well. HEAD and HOLE still open |
+| 2026-12-29 | `test_inserts` and `test_screws` | not noted yet | First prints of this project. Insert: 4.2 fits well. Screw: HEAD 6.4 and HOLE 3.2 |
