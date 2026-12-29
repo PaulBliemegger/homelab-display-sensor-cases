@@ -43,7 +43,7 @@ SHEETS = {
   parts=[('Front','front.stl',BONE,'face down',(0,0)),('Back','back.stl',BONE,'flat, pegs up',(150,0)),('Rails, print 2','rail_print_2.stl',BLACK,'flat',(0,-62),(0,-75)),('Handle','handle.stl',BLACK,'flat',(115,-72)),('Knobs, print 2','knob_print_2.stl',BLACK,'face down, peg up',(205,-64),(205,-82)),('Feet, print 2','foot_print_2.stl',BLACK,'peg up',(225,-74),(250,-74)),('Keys','keys.stl',WHITE,'keys up',(0,-90)),('Plunger','plunger.stl',WHITE,'on its flat side',(30,-90))],
   steps=[INSERTS.format(n='three M3 inserts', hole='the 4.2 holes', where=' in the front'),
    'Lay the front face down. Push the plunger through the hole in the top wall from inside, sloped edges first. It must slide freely. No knife, no glue.',
-   'Glue the keys in from behind and the knobs into their holes. Put the SHT45 between the two rails behind the speaker slots, and lead its wire up through the gap.',
+   'Glue the keys in from behind and the knobs into their holes. Tuck the left end of the SHT45 (seen from the front) under the lip behind the speaker slots, chip towards the slots, and press the other end down until the clip snaps. Lead its wire up through the gap.',
    'Slide one rail onto each long edge of the board, flat side towards the glass. The flat cable stays folded between glass and board. Never pull on it.',
    'Hold the plunger outwards and lay glass, board and rails into the front, glass first. The USB port faces the opening on the right.',
    'Put on the back by hand. Its three pegs go into the holes of the board, and it presses on the rails, not on the glass. Then put in three countersunk M3 × 10 screws.',

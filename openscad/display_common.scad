@@ -30,14 +30,14 @@ WX0 = -glass_width/2+cover_left;  WX1 = glass_width/2-cover_right;
 WZ0 = ZC-glass_height/2+cover_bottom;  WZ1 = ZC+glass_height/2-cover_top;
 SX = -CW/2+16.7;                                   // middle of the SHT45
 assert(stack >= FRONT+1 && stack <= 9.5, "stack: 5.5 to 9");
-assert(stack-display_board_thickness-0.2-1.2 >= glass_thickness+0.1, "stack is too small for this glass and board");
+assert(stack-display_board_thickness-rail_play-1.2 >= glass_thickness+0.1, "stack is too small for this glass and board");
 assert(glass_height > display_board_height+2, "the rails need the glass to be at least 2 mm taller than the board");
 assert(L >= -CW/2+0.3, "the board sticks out past the glass on the left: check glass_width, display_board_width and board_right_gap");
 assert(TIP <= T0-0.3, "button_height is too large for the room above the board");
 assert(G0 >= -CW/2+14 && G1 <= -4, "the opening for the SHT45 wire must stay between the spacers and the middle wall");
 
 module rail_flat() {                               // top rail, z = 0 is the middle of the glass
-  gh = glass_height/2; k0 = KU-4; k1 = KR+4; s = display_board_thickness+0.2; x0 = -glass_width/2+3; x1 = glass_width/2-4;
+  gh = glass_height/2; k0 = KU-4; k1 = KR+4; s = display_board_thickness+rail_play; x0 = -glass_width/2+3; x1 = glass_width/2-4;
   difference() {
     union() {
       difference() { bx(x0, x1, FRONT+glass_thickness+0.1, RAIL_END, T+0.4, CH/2-0.25); bx(-99, 99, 0, FRONT+glass_thickness+1.7, T-1, gh-1.2); }
@@ -87,6 +87,22 @@ module plunger(lift=0) {                           // goes in from the inside be
   }
 }
 module plunger_print() { translate([-KU, 0, -PY0]) face_down() plunger(); }       // lies on its flat front, so its layers run along the stem
+// Holder of the SHT45 in the TV. It holds the board by itself, also while the case is open: tuck the left end under the fixed lip, then press the right end
+// down until the clip snaps over it. Only the short ends are touched, the middle stays free for the solder joints. The clip needs its height to bend.
+SH = 4.5;                                          // height of the shelves
+SY = FRONT+SH+sensor_thickness;                    // back of the sensor board
+module sensor_holder() {
+  l = sensor_length/2;  b = sensor_width/2+0.3;  f = FRONT-0.1;
+  module along(z0, z1) { translate([SX, 0, 10+z0]) linear_extrude(z1-z0) children(); }    // draws x and y
+  for (q=[-1, 1]) {
+    bx(SX+q*(l-1.6), SX+q*(l-0.35), f, FRONT+SH, 10-b-0.1, 10+b+0.1);                     // shelf
+    for (p=[-1, 1]) bx(SX+q*(l-2.6), SX+q*(l-0.35), f, SY+0.8, 10+p*b, 10+p*(b+1.4));     // stops above and below
+  }
+  along(-b-1.4, b+1.4) translate([-l-1.75, f]) square([1.6, SY+0.2-f]);                    // left wall, joined to the shelf
+  bx(SX-l-0.5, SX-l+0.4, f, FRONT+SH, 10-b, 10+b);
+  along(-4, 4) polygon([[-l-1.75, f], [-l-0.15, f], [-l-0.15, SY+0.1], [-l+0.65, SY+0.9], [-l+0.65, SY+1.3], [-l+0.15, SY+1.8], [-l-1.75, SY+1.8]]);    // lip, 45 degrees below
+  along(-3, 3) polygon([[l+0.15, f], [l+0.15, SY+0.1], [l-0.4, SY+0.65], [l-0.4, SY+0.85], [l+0.6, SY+2.1], [l+1.1, SY+2.1], [l+1.1, FRONT+0.8], [l+1.9, f]]);     // clip, thicker at its root
+}
 module sensor_rails() for (q=[-1, 1]) {
   bx(SX+q*(sensor_length/2+0.5), SX+q*(sensor_length/2+1.9), FRONT-0.1, FRONT+2.4+sensor_thickness, 10-sensor_width/2, 10+sensor_width/2);
   bx(SX+q*(sensor_length/2-0.9), SX+q*(sensor_length/2+0.6), FRONT-0.1, FRONT+1.3, 10-sensor_width/2, 10+sensor_width/2);

@@ -83,6 +83,7 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 | What | Answer |
 |---|---|
 | Display's thin flat cable: which edge does it fold around, how far from the corners, how wide? The rails must not pinch it | |
+| Both white 4-pin sockets on the display board: from the left and top edge, size, height, and their plug | |
 | Width of the display's mounting holes, about 4.2 expected | |
 | Does the wire of the SHT45 reach its opening below the display? If not: `cable_gap_from_left` (17.6, range 14 – 40), `cable_gap_width` (12, range 8 – 15) | |
 
@@ -93,7 +94,7 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 
 ### 4. Wave 2, only after measuring
 
-- [ ] Slice and print `test_screen_frame`, `test_rail_print_2` (twice), `test_display`, `test_cartridge_floor` and `test_xiao_wall`
+- [ ] Slice and print `test_screen_frame`, `test_rail_print_2` (twice), `test_display`, `test_cartridge_floor`, `test_xiao_wall`, `test_tv_corner_front` and `test_tv_corner_back`
 - [ ] Print `test_plunger` again if `button_height`, `glass_height` or `display_board_height` has changed
 - [ ] Try them as in section 5 of the [guide](printing-agent-guide.md)
 
@@ -104,6 +105,7 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 | 2. Hole gauge | open | |
 | 3. Cartridge floor | open | |
 | 4. XIAO corner: wires, plug, paperclip | open | |
+| 5. TV corner: SHT45, its wire and plug, screw | open | |
 | Fit card, 1 and 2: sensor holders | open | |
 
 ### 5. When all tests fit
@@ -111,7 +113,7 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 - [ ] Run `sh update_models.sh tv cartridge controller`
 - [ ] Slice the retro parts again. Print the Controller's front and back first, because no test piece covers its inside
 - [ ] Try them with the electronics before anything is glued. The back must close by hand, don't force it and don't pull it shut with the screws
-- [ ] Print the rest. The TV's back with its screws, and the holder and opening for the SHT45, have no test piece either, so try them with the same care
+- [ ] Print the rest. Most of the TV's back has no test piece either, so try them with the same care
 - [ ] Melt in all six inserts **before** a battery goes into a case
 - [ ] Before the last screw, check that nothing touches the battery. No test piece checks its height
 
@@ -160,6 +162,9 @@ All of these are untested until someone has printed them.
 | 2026-12-29 | Foot test | New, optional: `test_cartridge_foot.stl`, the lowest part of the cartridge | Shows whether the cartridge goes into the console before it is printed in its own colour |
 | 2026-12-29 | Press fit test | New, optional: `test_cartridge_foot_press.stl`, the foot three times with ribs 0.1, 0.2 and 0.3 too wide. Result: **0.2**, two notches | The plain foot was loose in the opening, and the cartridge should hold without glue |
 | 2026-12-29 | Cartridge, foot test | Six ribs on the foot, `foot_squeeze` = 0.2. Pressed into the console, no glue. The console is unchanged | 0.2 fitted best in the press fit test |
+| 2026-12-29 | Rails of the TV and the plain frame | New value `rail_play` = 0.35, was fixed at 0.2 | Slot was only 0.2 wider than the board, likely too tight once printed |
+| 2026-12-29 | TV front | New holder for the SHT45: one end goes under a fixed lip, a clip snaps over the other, stops above and below | In the printed Cartridge the board was loose. Here nothing held the sensor at all, it could slide down or fall out |
+| 2026-12-29 | TV corner | New test piece, `test_tv_corner_front.stl` and `test_tv_corner_back.stl` | The SHT45, its wire and the TV's back had no test piece |
 
 ## Sheets
 

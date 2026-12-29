@@ -126,6 +126,8 @@ Holes are measured to their centre: A + B ÷ 2. Write down the width of the hole
 
 The opening for the wire is in the case, not on the board. It has nothing to do with the display's thin flat cable. Keep 17.6 and 12 unless the socket you use for the SHT45 is somewhere else. Then place the opening so that the wire runs straight down from the socket. The wire's plug has to fit through, so measure that too.
 
+**Also write down, for both white 4-pin sockets:** the distance of each from the left and top edge of the board, its size, and its height above the board. Add the plug that goes into it. The models have no values for them. The case touches the back of the board around the three holes, about 3.5 in every direction from the middle of each hole, and along 1.2 of both long edges. Nothing may stand there.
+
 ### The plug of the USB cable
 
 ![The plastic body of the USB plug, long side and short side](img/usb-plug.svg)
@@ -198,9 +200,10 @@ The models use one size for all sensors, and the SHT45 is only assumed to match 
 | 2. Hole gauge | The three holes, `display_usb_from_top`, `display_board_width` |
 | 3. Cartridge floor | Length and width of battery and XIAO, `sensor_length`, `sensor_width` |
 | 4. XIAO corner | `under_board`, `board_thickness`, the XIAO's USB port and reset button |
+| 5. TV corner | Holder of the SHT45, its wire and plug, one screw of the TV |
 
 Print the plunger (`test_plunger.stl`) again if `button_height`, `glass_height` or `display_board_height` has changed.
 
-**What no test piece checks:** `battery_height` and `sensor_thickness`, so measure them with extra care. Also the inside of the Controller, the TV's back with its screws, and the place of the SHT45 in the TV. Print the Controller's front and back first and try them with the electronics before anything is glued. Never force a lid shut or pull it shut with the screws.
+**What no test piece checks:** `battery_height` and `sensor_thickness`, so measure them with extra care. Also the inside of the Controller, and most of the TV's back. Print the Controller's front and back first and try them with the electronics before anything is glued. Never force a lid shut or pull it shut with the screws.
 
 How to try each piece is in section 5 of [`printing-agent-guide.md`](../printing-agent-guide.md).

@@ -37,7 +37,9 @@ run() {
       make test_parts rail            $t/test_rail_print_2.stl
       make test_parts display_gauge   $t/test_display.stl
       make test_parts cartridge_floor $t/test_cartridge_floor.stl
-      make test_parts xiao_wall_test  $t/test_xiao_wall.stl ;;
+      make test_parts xiao_wall_test  $t/test_xiao_wall.stl
+      make test_parts tv_corner_front $t/test_tv_corner_front.stl
+      make test_parts tv_corner_back  $t/test_tv_corner_back.stl ;;
     tests) run inserts; run screws; run foot; run wave1; run wave2 ;;
     tv)
       for p in front back handle keys plunger; do make tv $p retro/tv/$p.stl; done

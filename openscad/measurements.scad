@@ -7,6 +7,7 @@
 
 /* ---------- Room between parts / Spiel ---------- */
 fit_gap         = 0.4;    // gap on each side between parts that slide together / Spalt pro Seite bei Steckteilen [0.2 - 0.6]
+rail_play       = 0.35;   // how much wider the slot of the display's rails is than the board, in total / Spiel im Schlitz der Display-Schienen, insgesamt [0.2 - 0.5]
 battery_room    = 0.6;    // extra length and width around the battery / Luft um den Akku [0.4 - 2]
 
 /* ---------- Battery / Akku ---------- */

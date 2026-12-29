@@ -162,12 +162,12 @@ There are two waves. **Wave 1 needs no electronics,** print it at any time. **Pr
 
 - The closure pieces are the Cartridge's console and floor, without the holders for the electronics and without the middle of the console's top. The box is therefore a little softer than the real console.
 - In the TV, the slot for the foot is in a wall that prints upright. On the card it lies flat on the plate and has a widened mouth. So F tests the size of peg and slot, not how the TV's wall prints.
-- Holder 1 on the card is for the SHT45, as in the TV. Holder 2 is for the SHT41, as in the Cartridge. Try each with its own sensor when the sensors are there, it should lie flat. Else look at the `sensor_…` values.
+- Holder 1 on the card is for the SHT45, as in the plain display frame. The TV has its own holder with a clip, see test 5. Holder 2 is for the SHT41, as in the Cartridge. Try each with its own sensor when the sensors are there, it should lie flat. Else look at the `sensor_…` values.
 - The length of the plunger depends on `button_height`, `glass_height` and `display_board_height`, not on `stack` or any width. Wave 1 only tests how it slides.
 - **The click closures of the plain set have no test piece any more.** `tile.scad` and `minimal_frame.scad` still close with clicks. If the owner wants the plain set, print a tile's front and back first and try them empty.
 
 - **No test piece covers the inside of the Controller.** Only one of its button holes is on the fit card. Its holders for board, battery and sensor, its rim, bosses, back and stand aren't shared with the Cartridge. Print its front and back first, and try them with the electronics before anything is glued. Don't force the back on, and don't tighten the screws if it doesn't close by hand.
-- **Also without a test piece:** the TV's back with its screws, the place of the SHT45's holder and the opening for its wire in the TV, and the height of the battery in every case. Try these with care on the finished parts.
+- **Also without a test piece:** the TV's back outside its lower left corner, and the height of the battery in every case. Try these with care on the finished parts.
 
 **Wave 2: fit of the electronics, after measuring**
 
@@ -177,13 +177,14 @@ There are two waves. **Wave 1 needs no electronics,** print it at any time. **Pr
 | **2. Hole gauge** `test_display.stl` | Hold it against the back of the board, three pegs over the three holes | All pegs drop in, the USB port sits between the two small walls | The `hole…` value of the peg that misses. Port off: `display_usb_from_top`. Left and right pegs too close together or too far apart: also check `display_board_width` |
 | **3. Cartridge floor** `test_cartridge_floor.stl` | Lay in battery, XIAO (port to the back edge) and SHT41 | Battery flat between its ribs, board on its four posts, sensor in its tray | Battery: `battery_length`, `battery_width`, or a bit more `battery_room`. Board: `board_width`, `board_length`. Sensor: `sensor_length`, `sensor_width`. This test doesn't check `sensor_thickness`, because the part above the sensor belongs to the console |
 | **4. XIAO corner** `test_xiao_wall.stl` | Lay the XIAO with its soldered wires into the floor from test 3. If the battery is already soldered on, lay it loosely in its place, nothing may press on it. Otherwise leave it out. Then put the corner over the board by hand and hold it. Plug in the real USB-C cable. Push a paperclip gently into the reset hole | The corner sits flat on the floor, the wires have room under the board, the plug goes in all the way, the paperclip finds the button | Corner stays up or board sits high: `under_board`, `board_thickness`. Plug: `usb_sticks_out`, `usb_width`, `usb_height`. Paperclip: `reset_from_side`, `reset_from_usb` |
+| **5. TV corner** `test_tv_corner_front.stl`, `test_tv_corner_back.stl` | The lower left corner of the TV, seen from the front. Melt in one insert and close it empty once. Tuck one end of the SHT45, with its wires soldered on, under the fixed lip, chip towards the slots, and press the other end down until the clip snaps. Pull gently on the wire. Then lead it with its plug up through the opening. Put on the back by hand, then the screw | The sensor stays in its holder with the case open, also upside down. The back closes by hand without pinching the wire | Clip breaks, doesn't snap, or a solder joint is in the way: tell the owner. Sensor too tight or loose: `sensor_…` values. Wire: `cable_gap_from_left`, `cable_gap_width` |
 
 **Test 1 in detail**
 
 | What happens | Likely value |
 |---|---|
 | Glass doesn't fit into the frame | `glass_width`, `glass_height`. The frame adds 0.7 on each side |
-| Rail doesn't go onto the board, or wobbles | `display_board_thickness`. The slot adds 0.2 |
+| Rail doesn't go onto the board, or wobbles | `display_board_thickness`, then `rail_play`, the room in the slot (0.35 in total) |
 | Glass rattles, or the rail pinches it | `glass_thickness` |
 | Rails sit too high, see the check below | `glass_thickness` is too small. Measure it again and enter the largest reading |
 | Rail is too tight between glass and board, or the flat cable is stretched or squeezed | Measure and set `stack`. Never smaller than the real distance |
@@ -209,7 +210,7 @@ The models are OpenSCAD files in `openscad/`. With the default values, they give
 | `controller.scad` | Controller | `front`, `back`, `stand`, `dpad`, `button`, `pills` |
 | `tile.scad` | Both tiles | `front_fade` (tile A), `front_rows` (tile B), `back`, `dot` |
 | `minimal_frame.scad` | Plain display frame | `front`, `back`, `rail`, `foot_left`, `foot_right`, `dot`, `plunger` |
-| `test_parts.scad` | Test pieces | `fit_card`, `insert_test`, `screw_test`, `cartridge_foot`, `cartridge_foot_press`, `closure_box`, `closure_lid`, `plunger_coupon`, `plunger`, `screen_frame`, `rail`, `display_gauge`, `cartridge_floor`, `xiao_wall_test` |
+| `test_parts.scad` | Test pieces | `fit_card`, `insert_test`, `screw_test`, `cartridge_foot`, `cartridge_foot_press`, `closure_box`, `closure_lid`, `plunger_coupon`, `plunger`, `screen_frame`, `rail`, `display_gauge`, `cartridge_floor`, `xiao_wall_test`, `tv_corner_front`, `tv_corner_back` |
 | `tools.scad`, `sensor_common.scad`, `display_common.scad` | Shared code | |
 
 **Steps**
@@ -227,7 +228,8 @@ The models are OpenSCAD files in `openscad/`. With the default values, they give
 |---|---|
 | `battery_top_gap` | Cartridge console and Controller back |
 | Battery, XIAO or SHT41 values | Cartridge, Controller, and the tiles if used. `cartridge_floor` and `xiao_wall_test` as the tests |
-| `sensor_…` values | Also the TV's front, because it has a holder for the optional SHT45 |
+| `sensor_…` values | Also the TV's front, because it holds the optional SHT45. `tv_corner_front` and `tv_corner_back` as the tests |
+| `rail_play` | The rails of the TV and of the plain frame. `rail` as the test |
 | `button_height` | TV: plunger only. `plunger` in the `screen_frame` as the test |
 | `cable_gap_…` | TV front and back |
 | Glass, display board, `stack`, holes, buttons, card slot, USB port, plug | TV: front, back, plunger and both rails. `screen_frame`, `rail`, `plunger` and `display_gauge` as tests |

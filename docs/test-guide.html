@@ -74,7 +74,7 @@ ul { margin: 0 0 2mm; padding-left: 5mm }
 <h1>Test prints, wave 2</h1>
 <div class="box" style="margin-top:0"><p><b>Stop: measure first.</b> The sizes of these parts come from the caliper readings. Enter the readings in openscad/measurements.scad, run “sh update_models.sh tests”, and only then slice and print. docs/measurement-guide.md shows how to measure.</p></div>
 <img class="wide" src="img/test-guide/wave2-overview.png" alt="">
-<p><b>Print from test_parts_first/:</b> test_screen_frame, test_rail_print_2 <b>(twice)</b>, test_display, test_cartridge_floor and test_xiao_wall. Print test_plunger again if button_height, glass_height or display_board_height has changed. About 1 h 25 min and 44 g, with the same settings as wave 1.</p>
+<p><b>Print from test_parts_first/:</b> test_screen_frame, test_rail_print_2 <b>(twice)</b>, test_display, test_cartridge_floor, test_xiao_wall, test_tv_corner_front and test_tv_corner_back. Print test_plunger again if button_height, glass_height or display_board_height has changed. About 1 h 25 min and 44 g, plus about 55 min and 23 g for the TV corner, with the same settings as wave 1.</p>
 <p><b>Be careful with the electronics.</b> The display’s glass and board are two loose pieces on a thin flat cable, so never pull on it. Never press, bend or clamp a battery.</p>
 <p>The two rails and the cartridge floor are real parts. Keep them if they fit.</p>
 </section>
@@ -108,7 +108,16 @@ ul { margin: 0 0 2mm; padding-left: 5mm }
 <p><b>Try this.</b> Lay the XIAO with its soldered wires into the floor. If the battery is already soldered on, lay it loosely in its place, and let nothing press on it. Otherwise leave it out. Put the corner over the board and hold it by hand. Plug in the real USB-C cable, and push a paperclip gently into the reset hole.</p>
 <p><b>Good fit.</b> The corner sits flat on the floor, the wires have room under the board, the plug goes in all the way, and the paperclip finds the button.</p>
 <p><b>If not.</b> Note whether the corner stays up, the plug stops early or the paperclip misses.</p></div></div>
+</section>
+
+<section class="two">
+<div class="test" style="margin-top:0"><div class="pic"><img src="img/test-guide/tv-corner.png" alt=""></div>
+<div class="txt"><h2>5. TV corner</h2>
+<p><b>Print test_tv_corner_front.stl and test_tv_corner_back.stl.</b> You need one insert and one screw.</p>
+<p><b>Try this.</b> Melt in the insert and close the corner empty once. Tuck one end of the SHT45, with its wires soldered on, under the fixed lip, chip towards the slots, and press the other end down until the clip snaps. Pull gently on the wire. Then lead it with its plug up through the opening. Put on the back by hand, then the screw.</p>
+<p><b>Good fit.</b> The sensor stays in its holder with the case open, also upside down. The back closes by hand and doesn’t pinch the wire.</p>
+<p><b>If not.</b> Note whether the clip breaks, doesn’t snap or is loose, and where the solder joints are.</p></div></div>
 <div class="box"><p><b>Which value to correct</b> for each problem is in section 5 of printing-agent-guide.md. Write the results into print-log.md.</p>
-<p><b>Not covered by any test:</b> the inside of the controller, the TV’s back, the place of the SHT45 in the TV, and the height of the battery. Try those with care on the finished parts, and don’t force them shut.</p></div>
+<p><b>Not covered by any test:</b> the inside of the controller, most of the TV’s back, and the height of the battery. Try those with care on the finished parts, and don’t force them shut.</p></div>
 </section>
 </body></html>

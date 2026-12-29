@@ -4,9 +4,9 @@
 // cartridge_foot_press: optional, the same foot with ribs for a press fit, in three strengths
 // cartridge_foot: optional, the foot of the cartridge, to try in the opening of the printed console
 // Wave 1 needs no electronics: fit_card, closure_box, closure_lid, plunger_coupon, plunger
-// Wave 2 only after measuring: screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test
+// Wave 2 only after measuring: screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test, tv_corner_front, tv_corner_back
 // Except for the card and the bars of the gauge, everything is cut out of the real cases, so it changes with them.
-part = "fit_card";   // [fit_card, insert_test, screw_test, cartridge_foot, cartridge_foot_press, closure_box, closure_lid, plunger_coupon, plunger, screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test]
+part = "fit_card";   // [fit_card, insert_test, screw_test, cartridge_foot, cartridge_foot_press, closure_box, closure_lid, plunger_coupon, plunger, screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test, tv_corner_front, tv_corner_back]
 include <display_common.scad>
 include <sensor_common.scad>
 use <cartridge.scad>
@@ -93,3 +93,5 @@ if (part == "rail") rail_print();
 if (part == "display_gauge") display_gauge();
 if (part == "cartridge_floor") translate([0, 0, 2]) cartridge_floor();
 if (part == "xiao_wall_test") top_down(console_height()) xiao_wall_test();
+if (part == "tv_corner_front") face_down() sensor_corner_front();
+if (part == "tv_corner_back") back_down(tv_depth()) sensor_corner_back();

@@ -20,7 +20,7 @@ module front() difference() {
       bx(-CW/2, X1-70, FRONT, YF+1, ZB+3, CHIN-1.8); bx(X1-64, CW/2+1, FRONT+1.6, YF+1, ZB+3, CHIN-1.8); bx(X0+3, -CW/2-2, FRONT, YF+1, ZB+3, TOP-3);
       cable_gap(); plug_opening(X1+9); plunger_hole();
     }
-    sensor_rails();
+    sensor_holder();
     for (s=SCREWS) { ycyl(4.4, s[2], YF, s[0], s[1], n=64); if (s[0] < 0) bx(X0+1, s[0], s[2], YF, s[1]-3.4, s[1]+3.4); else bx(s[0], X1-1, s[2], YF, s[1]-3.4, s[1]+3.4);
       if (s[1] > 40) bx(s[0]-3.4, s[0]+3.4, s[2], YF, s[1], TOP-1); else bx(s[0]-3.4, s[0]+3.4, s[2], YF, ZB+1, s[1]); }
   }
@@ -73,6 +73,11 @@ module screen_frame() intersection() {             // walls around the display, 
   front();
   union() { y = max(PY1+fit_gap+2, USBY+SLACK/2+plug_opening_short/2+1.5); bx(-CW/2-2.7, CW/2+1.6, -1, y, CHIN-1.8, TOP+1); bx(CW/2, X1+1, -1, y, ZC+USBZ-plug_opening_long/2-3, ZC+USBZ+plug_opening_long/2+3); }
 }
+// lower left corner of the closed TV: holder of the SHT45, the opening for its wire, one insert and screw
+module sensor_corner() bx(X0-1, G1+4, -5, YB+1, ZB-1, CHIN+8);
+module sensor_corner_front() intersection() { front(); sensor_corner(); }
+module sensor_corner_back() intersection() { back(); sensor_corner(); }
+function tv_depth() = YB;
 // for the fit card, outer face on the plate, the hole at the origin
 module knob_socket() { x = KNOBS[0]; translate([-x, ZK, 0]) face_down() intersection() { front(); bx(x-6, x+6, 0, FRONT+1.6, ZK-6, ZK+6); } }
 module foot_socket() difference() {
