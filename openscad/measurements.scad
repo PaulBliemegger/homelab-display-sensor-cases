@@ -19,7 +19,7 @@ battery_top_gap = 1.5;    // free room between the battery and the pads above it
 /* ---------- XIAO ESP32C6, no pins soldered / ohne Pins ---------- */
 board_length    = 21.07;   // circuit board only, without the USB port / nur Platine, ohne USB-Buchse [20.5 - 22]
 board_width     = 17.8;   // [17 - 19]
-board_thickness = 1.65;    // [0.8 - 1.7]
+board_thickness = 1.25;    // [0.8 - 1.7]
 usb_sticks_out  = 1.94;    // how far the USB port sticks out past the board / Überstand der USB-Buchse [1 - 2.5]
 usb_width       = 9.0;    // metal shell of the port, long side / Buchse, breite Seite
 usb_height      = 3.25;    // metal shell of the port, above the board / Buchse, Höhe über der Platine
