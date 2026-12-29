@@ -1,6 +1,6 @@
 # Print log
 
-Nothing has been printed yet.
+The first two test pieces are printing since 29 December, `test_inserts` and `test_screws`. No case part has been printed yet.
 
 ## Checklist for 29 December
 
@@ -161,3 +161,4 @@ None of these sheets match the models any more. Make them again only when all te
 
 | Date | Plate | Filament | Notes |
 |---|---|---|---|
+| 2026-12-29 | `test_inserts` and `test_screws` | not noted yet | Printing. First prints of this project. Results open: best insert hole, HEAD and HOLE |
