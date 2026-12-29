@@ -1,6 +1,6 @@
 # Print log
 
-The first two test pieces are printing since 29 December, `test_inserts` and `test_screws`. No case part has been printed yet.
+The first two test pieces were printed on 29 December, `test_inserts` and `test_screws`. No case part has been printed yet.
 
 ## Checklist for 29 December
 
@@ -119,6 +119,7 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 
 | Date | Variable | Old | New | Why | Plates to slice again |
 |---|---|---|---|---|---|
+| 2026-12-29 | `insert_hole` | 4.0 | 4.2 | Best hole on the printed insert test | none sliced yet |
 | 2026-12-29 | `battery_length` | 32 | 32.5 | Measured | none sliced yet |
 | 2026-12-29 | `battery_width` | 20 | 20.05 | Measured | none sliced yet |
 | 2026-12-29 | `board_length` | 21.0 | 21.07 | Measured | none sliced yet |
@@ -169,4 +170,4 @@ None of these sheets match the models any more. Make them again only when all te
 
 | Date | Plate | Filament | Notes |
 |---|---|---|---|
-| 2026-12-29 | `test_inserts` and `test_screws` | not noted yet | Printing. First prints of this project. Results open: best insert hole, HEAD and HOLE |
+| 2026-12-29 | `test_inserts` and `test_screws` | not noted yet | First prints of this project. Insert: 4.2 fits well. HEAD and HOLE still open |

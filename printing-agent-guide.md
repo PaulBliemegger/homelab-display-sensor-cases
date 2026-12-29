@@ -120,7 +120,7 @@ The variable names are from `openscad/measurements.scad`.
 | Slot for the memory card, from the USB edge | 53, 18.5 wide | `sd_slot_from_right`, `sd_slot_width` | Photos | **Unsure** |
 | Opening in the case for the wire of the SHT45, from the board's left edge | 17.6, 12 wide | `cable_gap_from_left`, `cable_gap_width` | Design choice. Not for the display's flat cable | Change it only if the wire needs another place |
 | Edge of the visible picture | see file | `cover_left`, `_right`, `_top`, `_bottom` | Photos and published sizes | **Unsure** |
-| Heat-set inserts, 6 for the retro set | M3, 5.7 long, 4.6 outer diameter, in 4.0 holes | `insert_hole`, `insert_depth` | Shop page | Test on the fit card |
+| Heat-set inserts, 6 for the retro set | M3, 5.7 long, 4.6 outer diameter, in 4.2 holes | `insert_hole`, `insert_depth` | Shop page, hole from the insert test | Test on the fit card |
 | Screws, 6 for the retro set | Countersunk M3 × 10, DIN 7991, head 6 wide and 1.7 tall | `screw_hole`, `screw_head` | Standard | Good. Don't use longer ones |
 
 **How to measure:** [`docs/measurement-guide.md`](docs/measurement-guide.md) has a drawing for every reading. The checklist in `print-log.md` has room for the results.
