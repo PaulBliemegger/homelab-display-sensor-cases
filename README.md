@@ -7,6 +7,7 @@ A small TV for an e-paper display, and a game cartridge and a controller for two
 The test parts come in two waves. Slice them yourself with the settings in section 3 of the [guide](printing-agent-guide.md). [`test-guide.pdf`](test_parts_first/test-guide.pdf) shows every test with pictures.
 
 1. **Wave 1, now, without any electronics** (about 1 h 15 min, 39 g): from `test_parts_first/` the files `test_fit_card`, `test_closure_box`, `test_closure_lid`, `test_plunger_coupon` and `test_plunger`. Also one each of `retro/tv/knob_print_2`, `retro/tv/foot_print_2` and `retro/controller/button_print_2`, which are real parts you can keep. You need at least two heat-set inserts and one screw.
+   **Only the inserts first?** `test_inserts` has just the five insert posts of the fit card (about 15 min, 6 g). Print it before wave 1, or to practise melting them in.
 2. **Measure** the real electronics. The [measurement guide](docs/measurement-guide.md) shows where to put the calipers. Write the readings into the checklist in [`print-log.md`](print-log.md). Correct `openscad/measurements.scad` and run `sh update_models.sh tests`. Your AI agent can do that, see below.
 3. **Wave 2, only after measuring** (about 1 h 25 min, 44 g): `test_screen_frame`, `test_rail_print_2` (twice), `test_display`, `test_cartridge_floor` and `test_xiao_wall`. Print `test_plunger` again if its measurements have changed.
 4. Try the parts as shown in `test-guide.pdf`. Section 5 of the guide has more detail. If something doesn't fit, correct the measurement, not the scale.

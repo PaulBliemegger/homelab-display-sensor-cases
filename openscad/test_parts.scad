@@ -1,9 +1,10 @@
 // TEST PIECES, print these first. Measurements are in measurements.scad.
 // Choose a part, press F6 (render), then F7 (export STL). Print rail twice.
+// insert_test is optional: only the posts for the heat-set inserts, to try them before wave 1 or to practise
 // Wave 1 needs no electronics: fit_card, closure_box, closure_lid, plunger_coupon, plunger
 // Wave 2 only after measuring: screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test
 // Except for the card and the bars of the gauge, everything is cut out of the real cases, so it changes with them.
-part = "fit_card";   // [fit_card, closure_box, closure_lid, plunger_coupon, plunger, screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test]
+part = "fit_card";   // [fit_card, insert_test, closure_box, closure_lid, plunger_coupon, plunger, screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test]
 include <display_common.scad>
 include <sensor_common.scad>
 use <cartridge.scad>
@@ -45,7 +46,19 @@ module fit_card() {
   txt("1", 15.5, 49); txt("2", 40, 49); txt("S", SEAT_AT[0]-2, 49); for (s=SOCKETS) txt(s[0], s[1]-2, 49);
   for (i=[0:4]) txt(str(INSERT_HOLES[i], INSERT_HOLES[i] == 4 ? ".0" : ""), 8.8+i*20.5, 8, 4.4);
 }
+// Only the insert posts of the fit card, closer together
+module insert_test() {
+  difference() {
+    union() {
+      linear_extrude(2.4) offset(r=3, $fn=48) translate([3, 3]) square([66, 15]);
+      for (i=[0:4]) translate([8+i*14, 14, 0]) cylinder(h=9, r=BOSS, $fn=64);
+    }
+    for (i=[0:4]) translate([8+i*14, 14, -1]) cylinder(h=20, r=INSERT_HOLES[i]/2, $fn=64);
+  }
+  for (i=[0:4]) txt(str(INSERT_HOLES[i], INSERT_HOLES[i] == 4 ? ".0" : ""), 3.8+i*14, 5, 4.4);
+}
 if (part == "fit_card") fit_card();
+if (part == "insert_test") insert_test();
 if (part == "closure_box") top_down(console_height()) closure_box();
 if (part == "closure_lid") translate([0, 0, 2]) closure_lid();
 if (part == "plunger_coupon") translate([-KU, T0, 0]) face_down() plunger_coupon();
