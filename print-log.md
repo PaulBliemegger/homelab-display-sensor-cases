@@ -185,7 +185,7 @@ All of these are untested until someone has printed them.
 | 2026-12-29 | Cartridge floor, Controller front | The XIAO slides under two fixed lips at the USB end and lies between two ribs. Nothing touches the pads that are used | The board was loose |
 | 2026-12-29 | Cartridge floor, Controller front, TV front, TV corner | SHT41 and SHT45 stand on a long edge: a slot at the short end without solder holes, two low cheeks below, a post beyond the holes. A post on the back keeps them there in the Controller and the TV | The printed clip broke, and it was in the way of the wires |
 | 2026-12-29 | Small parts of all three cases | Ribs for a press fit, `press` = 0.2. The cat is pressed into the plate, the pills are held by a post on the back | No glue |
-| 2026-12-29 | Test pieces | New: `test_holders.stl`, `test_press.stl`. Gone: `test_tv_clip.stl` | Same |
+| 2026-12-29 | Test pieces | New: `test_holders.stl`, `test_press.stl`. Gone: `test_tv_clip.stl`, and `test_cartridge_foot.stl`, which is the same as the piece with two notches in `test_cartridge_foot_press.stl` | Same |
 
 ## Sheets
 

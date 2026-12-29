@@ -24,7 +24,6 @@ run() {
     screws)   # only holes and seats for the screws, optional
       make test_parts screw_test      $t/test_screws.stl ;;
     foot)     # only the foot of the cartridge, optional
-      make test_parts cartridge_foot  $t/test_cartridge_foot.stl
       make test_parts cartridge_foot_press $t/test_cartridge_foot_press.stl ;;
     wave1)    # needs no electronics
       make test_parts fit_card        $t/test_fit_card.stl
