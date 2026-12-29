@@ -4,9 +4,10 @@
 // cartridge_foot_press: optional, the same foot with ribs for a press fit, in three strengths
 // cartridge_foot: optional, the foot of the cartridge, to try in the opening of the printed console
 // Wave 1 needs no electronics: fit_card, closure_box, closure_lid, plunger_coupon, plunger
-// Wave 2 only after measuring: screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test, tv_clip, tv_corner_front, tv_corner_back
+// Wave 2 only after measuring: screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test, holders, tv_corner_front, tv_corner_back
+// press_test: optional, the knob's peg with ribs in three strengths. One, two or three notches: 0.1, 0.2, 0.3
 // Except for the card and the bars of the gauge, everything is cut out of the real cases, so it changes with them.
-part = "fit_card";   // [fit_card, insert_test, screw_test, cartridge_foot, cartridge_foot_press, closure_box, closure_lid, plunger_coupon, plunger, screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test, tv_clip, tv_corner_front, tv_corner_back]
+part = "fit_card";   // [fit_card, insert_test, screw_test, cartridge_foot, cartridge_foot_press, closure_box, closure_lid, plunger_coupon, plunger, screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test, holders, press_test, tv_corner_front, tv_corner_back]
 include <display_common.scad>
 include <sensor_common.scad>
 use <cartridge.scad>
@@ -93,6 +94,9 @@ if (part == "rail") rail_print();
 if (part == "display_gauge") display_gauge();
 if (part == "cartridge_floor") translate([0, 0, 2]) cartridge_floor();
 if (part == "xiao_wall_test") top_down(console_height()) xiao_wall_test();
-if (part == "tv_clip") face_down() sensor_clip();
+module press_peg(k) { $s = k; difference() { union() { cylinder(h=4, r=6, $fn=48); translate([0, 0, 4]) { cylinder(h=3, r=2.45, $fn=48); for (i=[0:3]) rotate(45+i*90) translate([2.45, 0, 0]) hull() { translate([-0.3, -0.4, -0.1]) cube([0.55+k/10, 0.8, 2.3]); translate([-0.3, -0.4, 2.9]) cube([0.4, 0.8, 0.1]); } } } for (i=[0:k-1]) rotate((i-(k-1)/2)*30) translate([5, -0.6, -1]) cube([3, 1.2, 9]); } }
+module press_test() { difference() { translate([0, 0, 0]) linear_extrude(3.4) offset(r=3, $fn=32) square([32, 8], true); for (i=[-1:1]) translate([i*12, 0, -1]) cylinder(h=9, r=2.7, $fn=48); for (i=[-1:1]) translate([i*12, 0, -0.01]) cylinder(h=0.4, r1=3.1, r2=2.7, $fn=48); } for (i=[1:3]) translate([(i-2)*14, 15, 0]) press_peg(i); }
+if (part == "press_test") press_test();
+if (part == "holders") translate([0, 0, 2]) holder_test();
 if (part == "tv_corner_front") face_down() sensor_corner_front();
 if (part == "tv_corner_back") back_down(tv_depth()) sensor_corner_back();

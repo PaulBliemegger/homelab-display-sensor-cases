@@ -17,3 +17,35 @@ BORE = max(insert_depth, 8.7);
 module face_down() { rotate([90, 0, 0]) children(); }                       // y = 0 on the plate
 module back_down(d) { translate([0, 0, d]) rotate([-90, 0, 0]) children(); } // y = d on the plate
 module top_down(h) { translate([0, 0, h]) rotate([180, 0, 0]) children(); }
+
+// ---------- Holders, trays and press fits. Drawn on a wall at z = 0, up = into the case. Nothing here has to bend: clips broke in the test print ----------
+module upright(x, y, z) { multmatrix([[1, 0, 0, x], [0, 0, 1, y], [0, 1, 0, z], [0, 0, 0, 1]]) children(); }    // the same on a wall that faces y: y becomes z
+// Side view at the edge of a board: u = away from the board, zt = top of the board
+module lip_shape(zt, r, gap=0.2, up=0.5) polygon([[gap, r], [gap, zt+up], [-0.65, zt+up+0.65+gap], [-0.65, zt+up+1.1+gap], [-0.15, zt+up+1.6+gap], [1.75, zt+up+1.6+gap], [1.75, r]]);    // up = room above the board, to tilt it in
+module grip_shape(zt, r) polygon([[0.3, r], [0.3, zt+1.3], [0.8, zt+1.8], [1.85, zt+1.8], [1.85, r]]);
+module at_edge(x, q, y0, y1) { translate([x, y1, 0]) rotate([90, 0, 0]) linear_extrude(y1-y0) scale([q, 1]) children(); }    // q = 1: board on the left of it
+// Sensor board, standing on a long edge in two slots. Slide it in from above, pull it out again. Only the short ends are held, so the holes for the wires
+// along both long edges stay free. x = its length, y = across it. lift = height of its lower edge
+SLOT_OVER = 1.3;                                   // how much of each short end is in the slot
+module sensor_slot(lift=0.8, base=0) {
+  l = sensor_length/2;  g = sensor_thickness/2+0.15;  h = lift+8;
+  for (q=[-1, 1]) {
+    if (base > 0) bx(q*(l-3), q*(l+4.4), -g-1.6, g+1.6, -0.1, base);                    // bridges the air slots, so that nothing starts in mid-air
+    difference() {
+      bx(q*(l-SLOT_OVER), q*(l+1.9), -g-1.6, g+1.6, -0.1, h);
+      bx(q*(l-SLOT_OVER-1), q*(l+0.25), -g, g, lift, h+1);
+      hull() { bx(q*(l-SLOT_OVER-1), q*(l+0.25), -g, g, h-0.6, h-0.59); bx(q*(l-SLOT_OVER-1), q*(l+0.25), -g-0.6, g+0.6, h, h+0.01); }
+    }
+    hull() { bx(q*(l-0.9), q*(l-0.3), -g-0.1, -g+0.25, lift, h-2); bx(q*(l-0.9), q*(l-0.3), -g-0.1, -g+0.01, lift, h-1); }    // light friction, so that it stays while the case is open
+  }
+}
+// Open tray for the plug and socket of the battery, along x. The wires leave at both ends
+module plug_tray() {
+  l = plug_length/2+0.3;  b = plug_width/2+0.3;
+  for (q=[-1, 1]) { bx(-l-1.2, l+1.2, q*b, q*(b+1.2), -0.1, 4); for (p=[-1, 1]) bx(q*l, q*(l+1.2), p*(b-1), p*(b+0.1), -0.1, 4); }
+}
+// Open holder for wires that run along y. Press them in from above, one by one
+module cable_holder(g=2.8) for (q=[-1, 1]) at_edge(0, q, -1.5, 1.5) polygon([[g/2, -0.1], [g/2, 4.2], [g/2-0.5, 4.7], [g/2-0.5, 5], [g/2, 5.8], [g/2+1.2, 5.8], [g/2+1.2, -0.1]]);
+// Ribs for a press fit: around a round peg (radius rh = its hole) and on a flat side. They run along z from 0 to h and get lower towards h
+module rib(reach, h) hull() { translate([-0.3, -0.4, 0]) cube([0.3+reach, 0.8, max(0.1, h-0.8)]); translate([-0.3, -0.4, h-0.1]) cube([0.3+max(0.02, reach-press-0.15), 0.8, 0.1]); }
+module peg_ribs(r, rh, h, n=4) for (i=[0:n-1]) rotate(45+i*360/n) translate([r, 0, 0]) rib(rh-r+press, h);

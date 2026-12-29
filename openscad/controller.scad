@@ -4,14 +4,16 @@ part = "assembled";   // [assembled, front, back, stand, dpad, button, pills]
 include <sensor_common.scad>
 t = 2.2;  z0 = 3.9;                                                        // wall, underside of the battery
 s = usb_height+3;                                                          // front face of the board
-W = max(92, 41.6+board_width+battery_length+BR)/2;                         // half width
+W = max(96, 45.6+board_width+battery_length+BR)/2;                         // half width
 H = max(50, 19.4+battery_width+BR+sensor_width);                           // height
 D = max(17, battery_height+8, s+PT+under_board+4.6);                       // depth
 xb = -W+10.1+PW;  ze = H-usb_sticks_out;  zf = ze-PL;                       // board: middle, USB edge, far edge
 b0 = W-8.9-BR-battery_length;  b1 = b0+battery_length+BR;                   // battery
 x0 = b0-13.5;  x1 = x0+sensor_length+10;  sx = (x0+x1)/2;  zr = H-10-sensor_width;  sz = zr+3+sensor_width/2;   // room for the sensor
 DC = [-W+20, 18];  BQ = [[W-26, 15.5], [W-13, 27]];  PQ = [[b0-11.5, 13], [b0-5.5, 13]];
-BLIND = 1.4;                                                               // depth of the holes for the glued parts; the rest of the wall stays closed in front of the battery
+BLIND = 1.4;                                                               // depth of the blind holes for the pegs; the rest of the wall stays closed in front of the battery
+PLUG = [(xb+PW+1.7+b0-1.4)/2, zr0()-0.3-plug_width/2-0.3];                  // middle of the battery's plug, between the XIAO and the battery, below the sensor
+function zr0() = H-10-sensor_width-1.3;
 SCREWS = [[-W+7.5, 7.5], [W-7.5, H-7.5]];                                  // lower left: below the board, away from the antenna at its lower end; upper right: above the battery
 module ol(g, y0, y1) { slab(-W+g, W-g, g, H-g, max(11-g, 0.5), y0, y1); }
 
@@ -30,9 +32,12 @@ module front() difference() {
           bx(xb+q*(PW-2.4), xb+q*(PW-0.2), t-0.1, s, zf+0.2, zf+1.6);
           bx(xb+q*(PW-2.9), xb+q*(PW+0.1), t-0.1, s+PT+1.2, zf-1.9, zf-0.5);
           bx(xb+q*(PW+0.4), xb+q*(PW+1.7), t-0.1, s+PT+1.2, zf+8, zf+11);
-          bx(sx+q*(sensor_length/2+0.5), sx+q*(sensor_length/2+1.7), t-0.1, 4.6+sensor_thickness, sz-sensor_width/2+1, sz+sensor_width/2-1);
-          bx(sx+q*(sensor_length/2-0.8), sx+q*(sensor_length/2+0.6), t-0.1, 3.6, sz-sensor_width/2+1, sz+sensor_width/2-1);
         }
+        bx(xb-3.5, xb+3.5, t-0.1, s-usb_height-0.05, ze-6, ze-2.5);           // carries the USB end, below the port
+        upright(xb, t, ze) xiao_holder(s+PT-t);
+        upright(sx, t, sz) sensor_slot(1.6, 1.2);
+        upright(PLUG[0], t, PLUG[1]) plug_tray();
+        upright(PLUG[0]-6, t, 5) cable_holder();
         bx(b0-1.4, b0, t-0.1, 8, z0+3, z0+10); bx(b1, b1+1.4, t-0.1, 8, z0+6, z0+battery_width-3); bx(b0+4, b1-6.6, t-0.1, 5, z0-1.2, z0);
         for (x=[b0+2, b1-8.6]) bx(x, x+6, t-0.1, 8, z0+battery_width+BR, z0+battery_width+BR+1.2);
         difference() { bx(x0-1.3, x0, t-0.1, D-2.5, zr, H-t+0.1); bx(x0-3, x0+3, 9, 80, zr+2, zr+7); }
@@ -47,10 +52,10 @@ module front() difference() {
   for (k=[0:floor((x1-x0-9.49)/4.5)]) bx(x0+3.9+k*4.5, x0+6.1+k*4.5, 6, 12, H-t-1, H+1);
   ycyl(1, -1, t+1, xb-RX, ze-reset_from_usb); ycyl(1, -1, 0.8, -xb+RX, ze-reset_from_usb);
   for (q=[-1, 1]) entry() translate([q*(xb-RX), ze-reset_from_usb]) circle(1, $fn=32);
-  ycyl(2.6, -1, BLIND, DC[0], DC[1]); bx(DC[0]-7, DC[0]-5, -1, BLIND, DC[1]-1, DC[1]+1);
+  ycyl(2.6, -1, 9, DC[0], DC[1]); bx(DC[0]-7, DC[0]-5, -1, BLIND, DC[1]-1, DC[1]+1);    // the cross goes through the wall, there is no battery behind it
   entry() translate(DC) circle(2.6, $fn=48); entry() translate([DC[0]-6, DC[1]]) square(2, true);
   for (p=BQ) { bx(p[0]-2.6, p[0]+2.6, -1, BLIND, p[1]-2.6, p[1]+2.6); entry() translate(p) square(5.2, true); }
-  for (p=PQ) { slab(p[0]-2.1, p[0]+2.1, p[1]-4.7, p[1]+4.7, 2, -1, t+0.2); entry() rr(p[0]-2.1, p[0]+2.1, p[1]-4.7, p[1]+4.7, 2); }    // open, the pills are glued in from behind
+  for (p=PQ) { slab(p[0]-2.1, p[0]+2.1, p[1]-4.7, p[1]+4.7, 2, -1, t+0.2); entry() rr(p[0]-2.1, p[0]+2.1, p[1]-4.7, p[1]+4.7, 2); }    // open, the pills go in from behind
   for (p=SCREWS) at_back(p) insert_cut();
 }
 module at_back(p) { translate([p[0], D, p[1]]) rotate([90, 0, 0]) children(); }    // z = 0 on the back, up = into the case
@@ -73,7 +78,8 @@ module back() difference() {
     for (q=[-1, 1]) bx(xb+q*(PW-2.6), xb+q*(PW-0.3), y, D-1.9, zf+0.2, zf+1.6);
     bx(xb-3, xb+3, y, D-1.9, ze-1.6, ze-0.3);
     for (x=[b0+5.8, b1-11.8]) back_pad(x, x+6, t+battery_height+battery_top_gap, D-1.9, z0+3, z0+battery_width-3);    // wide pads over the battery
-    bx(sx-5, sx+5, 5.4+sensor_thickness, D-1.9, sz+sensor_width/2-1.6, sz+sensor_width/2-0.4);
+    bx(sx-2, sx+2, t+1.6+sensor_width+0.5, D-1.9, sz-0.7, sz+0.7);          // keeps the sensor in its slots
+    let (x=(PQ[0][0]+PQ[1][0])/2) bx(x-1.4, x+1.4, t+1.75, D-1.9, PQ[0][1]-3, PQ[0][1]+3);    // holds the pills from behind, no glue
   }
   for (x=[3, 7, 11.6, 16, 20]) slab(x0+x-1.1, x0+x+1.1, zr+4, zr+3+sensor_width, 1, D-3, D+1);
   for (p=SCREWS) at_back(p) screw_cut();
@@ -85,10 +91,10 @@ module dpad() {
     union() { hull() { ycyl(12.4, -0.8, 0, DC[0], DC[1], n=8); ycyl(11.7, -1.3, 0, DC[0], DC[1], n=8); } hull() { ycyl(11.5, -1.3, 0, DC[0], DC[1], n=8); ycyl(9.4, -3.6, 0, DC[0], DC[1], n=8); } }
     cut(-0.6, 0.6, 4, 8.2); cut(-0.6, 0.6, -8.2, -4); cut(4, 8.2, -0.6, 0.6); cut(-8.2, -4, -0.6, 0.6);
   }
-  ycyl(2.35, -0.1, BLIND-0.3, DC[0], DC[1]); bx(DC[0]-6.75, DC[0]-5.25, -0.1, BLIND-0.3, DC[1]-0.75, DC[1]+0.75);
+  ycyl(2.35, -0.1, t, DC[0], DC[1]); upright(DC[0], 0, DC[1]) peg_ribs(2.35, 2.6, t); bx(DC[0]-6.75, DC[0]-5.25, -0.1, BLIND-0.3, DC[1]-0.75, DC[1]+0.75);
 }
-module button(x, z) { hull() { slab(x-6, x+6, z-6, z+6, 2.6, -2.8, 0); slab(x-5.3, x+5.3, z-5.3, z+5.3, 1.9, -3.5, 0); } bx(x-2.35, x+2.35, -0.1, BLIND-0.3, z-2.35, z+2.35); }
-module pills() {                                   // both pills on one bar, glued in from behind
+module button(x, z) { hull() { slab(x-6, x+6, z-6, z+6, 2.6, -2.8, 0); slab(x-5.3, x+5.3, z-5.3, z+5.3, 1.9, -3.5, 0); } bx(x-2.35, x+2.35, -0.1, BLIND-0.2, z-2.35, z+2.35); upright(x, 0, z) for (a=[0:90:270]) rotate(a) translate([2.35, 0, 0]) rib(0.25+press, BLIND-0.2); }    // press fit
+module pills() {                                   // both pills on one bar, put in from behind
   slab(PQ[0][0]-3.7, PQ[1][0]+3.7, PQ[0][1]-6.7, PQ[0][1]+6.7, 1, t+0.2, t+1.6);
   for (p=PQ) hull() { slab(p[0]-1.8, p[0]+1.8, p[1]-4.4, p[1]+4.4, 1.7, -1.1, t+0.4); slab(p[0]-1.3, p[0]+1.3, p[1]-3.9, p[1]+3.9, 1.2, -1.7, t+0.4); }
 }

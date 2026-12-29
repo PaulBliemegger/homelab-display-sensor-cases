@@ -8,6 +8,7 @@
 /* ---------- Room between parts / Spiel ---------- */
 fit_gap         = 0.4;    // gap on each side between parts that slide together / Spalt pro Seite bei Steckteilen [0.2 - 0.6]
 rail_play       = 0.35;   // how much wider the slot of the display's rails is than the board, in total / Spiel im Schlitz der Display-Schienen, insgesamt [0.2 - 0.5]
+press           = 0.2;    // press fit without glue: how far small ribs are too wide, per side. 0.2 fitted best on the cartridge / Presssitz ohne Kleber [0.05 - 0.3]
 battery_room    = 0.6;    // extra length and width around the battery / Luft um den Akku [0.4 - 2]
 
 /* ---------- Battery / Akku ---------- */
@@ -16,6 +17,11 @@ battery_width   = 20.05;     // [16 - 28]
 battery_height  = 9;      // thickness; measure the thickest spot / Dicke, dickste Stelle [7 - 13]
 battery_top_gap = 1.5;    // free room between the battery and the pads above it, so that a swollen one isn't squeezed (cartridge and controller)
                           // Luft zwischen Akku und den Flächen darüber, damit er nicht gequetscht wird (Cartridge und Controller) [1.5 - 2.5]
+
+// plug and socket of the battery, plugged together, without the wires / Stecker und Buchse des Akkus, zusammengesteckt, ohne Kabel
+plug_length     = 14.6;   // [12 - 18]
+plug_width      = 6.04;   // [5 - 7]
+plug_height     = 4.77;   // [4 - 6.5]
 
 /* ---------- XIAO ESP32C6, no pins soldered / ohne Pins ---------- */
 board_length    = 21.07;   // circuit board only, without the USB port / nur Platine, ohne USB-Buchse [20.5 - 22]

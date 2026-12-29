@@ -20,7 +20,7 @@ module front() difference() {
       bx(-CW/2, X1-70, FRONT, YF+1, ZB+3, CHIN-1.8); bx(X1-64, CW/2+1, FRONT+1.6, YF+1, ZB+3, CHIN-1.8); bx(X0+3, -CW/2-2, FRONT, YF+1, ZB+3, TOP-3);
       cable_gap(); plug_opening(X1+9); plunger_hole();
     }
-    sensor_holder();
+    sensor_holder(); upright(-9.2, FRONT, 8) cable_holder(2.2);
     for (s=SCREWS) { ycyl(4.4, s[2], YF, s[0], s[1], n=64); if (s[0] < 0) bx(X0+1, s[0], s[2], YF, s[1]-3.4, s[1]+3.4); else bx(s[0], X1-1, s[2], YF, s[1]-3.4, s[1]+3.4);
       if (s[1] > 40) bx(s[0]-3.4, s[0]+3.4, s[2], YF, s[1], TOP-1); else bx(s[0]-3.4, s[0]+3.4, s[2], YF, ZB+1, s[1]); }
   }
@@ -50,6 +50,7 @@ module back() {
         }
         union() { shell(); bx(-CW/2+0.1, CW/2-0.1, 0, YF+1, CHIN+0.2, CHIN+CH-0.2); }
       }
+      hull() { bx(SX-2, SX+2, SY+0.6, YF, SZ-1, SZ+1); bx(SX-4, SX+4, YF-0.5, YF+0.5, SZ-3, SZ+3); }    // keeps the SHT45 in its slots
     }
     for (k=[0:8]) { slab(4+k*5, 6.4+k*5, ZC+2, ZC+18, 1.15, YB-4, YB+1); slab(4+k*5, 6.4+k*5, ZC-26, ZC-14, 1.15, YB-4, YB+1); }
     for (s=SCREWS) { ycyl(screw_hole/2, YF-5, YB+1, s[0], s[1], n=64); ycyl(screw_hole/2, YF+1.6, YF+1.6+(screw_head-screw_hole)/2, s[0], s[1], r2=screw_head/2, n=64); ycyl(screw_head/2, YF+1.5+(screw_head-screw_hole)/2, YB+1, s[0], s[1], n=64); }
@@ -61,11 +62,11 @@ module handle() {
     bx(-300, 300, -300, 300, TOP, TOP+60);
   }
   for (q=[-1, 1]) bx(XM+q*35, XM+q*40.5, 15, 25, TOP, TOP+3);                   // square feet cover the slots in the case
-  for (x=HX) side(x-1.95, x+1.95, [[17.05, TOP+0.1], [17.05, TOP], [19.65, TOP-2.6], [22.95, TOP-2.6], [22.95, TOP+0.1]]);    // 45 degrees below, prints without support
+  for (x=HX) side(x-1.95, x+1.95, [[17.05, TOP+0.1], [17.05, TOP], [19.65, TOP-2.6], [22.95, TOP-2.6], [22.95, TOP+0.1]]); for (x=HX, q=[-1, 1]) translate([x, 21.3, TOP]) rotate([180, 0, 0]) rotate(q > 0 ? 0 : 180) translate([1.95, 0, 0]) rib(0.35+press, 2.4);    // 45 degrees below, prints without support
 }
-module keys() { bx(X1-62, X1-38, 3.5, 5.1, ZK-5, ZK+5); for (x=KEYS) hull() { bx(x-2.9, x+2.9, -1.2, 4, ZK-2.9, ZK+2.9); bx(x-2.3, x+2.3, -1.8, 4, ZK-2.3, ZK+2.3); } }
-module knob(x) { difference() { hull() { ycyl(6.6, -5.2, 0, x, ZK, n=10); ycyl(5.8, -6, 0, x, ZK, n=10); } bx(x-0.7, x+0.7, -9, -5.2, ZK, ZK+9); } ycyl(2.45, -0.1, 3, x, ZK); }
-module foot(x) { hull() { bx(x-9, x+9, 3, 37, ZB-3, ZB); bx(x-8, x+8, 4, 36, ZB-5, ZB); } bx(x-3.95, x+3.95, 12.05, 19.95, ZB-0.1, ZB+2.6); }
+module keys() { bx(X1-62, X1-38, 3.5, 5.1, ZK-5, ZK+5); for (x=[KEYS[0], KEYS[2]], q=[-1, 1]) translate([x+q*1.5, 3.6, ZK]) rotate([90, 0, 0]) for (p=[-1, 1]) rotate(p*90) translate([2.9, 0, 0]) rib(0.3+press, 3); for (x=KEYS) hull() { bx(x-2.9, x+2.9, -1.2, 4, ZK-2.9, ZK+2.9); bx(x-2.3, x+2.3, -1.8, 4, ZK-2.3, ZK+2.3); } }
+module knob(x) { difference() { hull() { ycyl(6.6, -5.2, 0, x, ZK, n=10); ycyl(5.8, -6, 0, x, ZK, n=10); } bx(x-0.7, x+0.7, -9, -5.2, ZK, ZK+9); } ycyl(2.45, -0.1, 3, x, ZK); upright(x, 0, ZK) peg_ribs(2.45, 2.7, 3); }
+module foot(x) { hull() { bx(x-9, x+9, 3, 37, ZB-3, ZB); bx(x-8, x+8, 4, 36, ZB-5, ZB); } bx(x-3.95, x+3.95, 12.05, 19.95, ZB-0.1, ZB+2.6); translate([x, 16, ZB]) for (a=[0:90:270], k=[-2, 2]) rotate(a) translate([3.95, k, 0]) rib(FS-3.95+press, 2.6); }
 
 // Test pieces, cut out of the front. test_parts.scad uses them.
 module plunger_coupon() intersection() { front(); bx(KU-10, KU+12, -1, PY1+fit_gap+3, T0-5, TOP+1); }    // top wall around the plunger
@@ -77,7 +78,6 @@ module screen_frame() intersection() {             // walls around the display, 
 module sensor_corner() bx(X0-1, G1+4, -5, YB+1, ZB-1, CHIN+8);
 module sensor_corner_front() intersection() { front(); sensor_corner(); }
 module sensor_corner_back() intersection() { back(); sensor_corner(); }
-module sensor_clip() intersection() { front(); bx(SX-sensor_length/2-4.5, SX+sensor_length/2+4.5, -1, SY+2.2, 1, 17.4); }    // only the holder, low and quick to print
 function tv_depth() = YB;
 // for the fit card, outer face on the plate, the hole at the origin
 module knob_socket() { x = KNOBS[0]; translate([-x, ZK, 0]) face_down() intersection() { front(); bx(x-6, x+6, 0, FRONT+1.6, ZK-6, ZK+6); } }

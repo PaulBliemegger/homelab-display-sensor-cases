@@ -104,10 +104,12 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 |---|---|---|
 | 1. Screen frame, rails and plunger | open | |
 | 1. Depth check: measured frame height minus depth to the rails is at most `stack` + 3.5 | open | |
-| 2. Hole gauge | open | |
+| 2. Hole gauge | Holes fit almost perfectly. USB port fits left and right. The gap towards the bracket is no fault, the gauge doesn't test that direction | |
 | 3. Cartridge floor | open | |
 | 4. XIAO corner: wires, plug, paperclip | open | |
-| 5. TV clip alone, `test_tv_clip`: snaps in, holds upside down, comes out again | open | |
+| TV clip, `test_tv_clip` | **Failed:** broke when bent a little further, and it covered the edge where the wires go. Replaced by slots | |
+| Holders, `test_holders`: XIAO and SHT41 go in and out by hand, stay when turned over | open | |
+| Press fit, `test_press`: best of 1, 2 or 3 notches | open | |
 | 5. TV corner: SHT45, its wire and plug, screw | open | |
 | Fit card, 1 and 2: sensor holders | open | |
 
@@ -115,7 +117,7 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 
 - [ ] Run `sh update_models.sh tv cartridge controller`
 - [ ] Slice the retro parts again. Print the Controller's front and back first, because no test piece covers its inside
-- [ ] Try them with the electronics before anything is glued. The back must close by hand, don't force it and don't pull it shut with the screws
+- [ ] Try them with the electronics first. The back must close by hand, don't force it and don't pull it shut with the screws
 - [ ] Print the rest. Most of the TV's back has no test piece either, so try them with the same care
 - [ ] Melt in all six inserts **before** a battery goes into a case
 - [ ] Before the last screw, check that nothing touches the battery. No test piece checks its height
@@ -179,6 +181,11 @@ All of these are untested until someone has printed them.
 | 2026-12-29 | TV clip | New test piece, `test_tv_clip.stl`, only the holder of the SHT45 | The corner is 28 high, too much just to try the clip |
 | 2026-12-29 | TV front, TV corner, TV clip | Bases of 1.5 under the SHT45 holder that bridge the air slots, holder 1 higher | The clip stood over an air slot and started in mid-air. Seen in the slicer |
 | 2026-12-29 | Rails | Cutout in the back lip for both white sockets | The lip overlapped them by 0.2 |
+| 2026-12-29 | Cartridge floor, Controller front | Tray for the plugged battery connector (`plug_…`), holders for the cables. The Cartridge's dividing wall is only around the sensor now. The Controller is 4 wider, 96.5 | In the first Cartridge the cables were far too tight, and the plug had no place |
+| 2026-12-29 | Cartridge floor, Controller front | The XIAO slides under two fixed lips at the USB end and lies between two ribs. Nothing touches the pads that are used | The board was loose |
+| 2026-12-29 | Cartridge floor, Controller front, TV front, TV corner | SHT41 and SHT45 stand in two slots that hold only the short ends. A post on the back keeps them there in the Controller and the TV | The printed clip broke, and it was in the way of the wires |
+| 2026-12-29 | Small parts of all three cases | Ribs for a press fit, `press` = 0.2. The cat is pressed into the plate, the pills are held by a post on the back | No glue |
+| 2026-12-29 | Test pieces | New: `test_holders.stl`, `test_press.stl`. Gone: `test_tv_clip.stl` | Same |
 
 ## Sheets
 

@@ -12,6 +12,7 @@ ydiv = -dy+8.9+sensor_width;  b3 = dy-5.1;  b2 = b3-battery_width-BR;
 S = [-dx+9+sensor_length/2, -dy+6.2+sensor_width/2];                        // middle of the sensor
 cx = 20;  cy1 = dy-min(7, usb_sticks_out+PL-15.5);  cy0 = cy1-17.5;  cy = (cy0+cy1)/2;  zt = hz+38;
 KEYS = [dx-27.5, dx-16];                                                    // left of the boss, so that they can go in from the inside
+xr = S[0]+sensor_length/2+3.9;                                              // right side of the sensor's room
 SCREW = [dx-5.6, -dy+5.8];                                                  // front right corner, as far from the antenna as possible
 SWING = max(0, pow(zb+PT+usb_height, 2)/(2*(dx+bxc+usb_width/2))-0.25);      // the USB port moves a little to the right while the floor swings shut on its hook
 HOOK = [dy-23, dy-7];                                                       // hook on the left side of the floor, from front to back
@@ -24,7 +25,7 @@ module oct(g) { polygon([[dx-g, dy-g-c], [dx-g-c, dy-g], [-dx+g+c, dy-g], [-dx+g
 // Hook of the floor, and the ledge in the console that it reaches over. The faces that meet slope at 45 degrees, so both print without support.
 module hook() { a = -dx+w; translate([0, HOOK[1], 0]) rotate([90, 0, 0]) linear_extrude(HOOK[1]-HOOK[0]) polygon([[a+1.9, -0.1], [a+3.9, -0.1], [a+3.9, 4.6], [a+3.1, 5.4], [a+1.2, 5.4], [a+0.4, 4.6], [a+0.4, 3.55], [a+1.9, 2.05]]); }
 module ledge() { a = -dx+w; translate([0, HOOK[1], 0]) rotate([90, 0, 0]) linear_extrude(HOOK[1]-HOOK[0]) polygon([[a-0.5, 0.4], [a+1.1, 0.4], [a+1.5, 0.8], [a+1.5, 2.2], [a-0.5, 4.2]]); }
-module cartridge_floor() closable() floor_body();
+module cartridge_floor() closable() { floor_body(); translate([bxc, yb, 0]) xiao_holder(zb+PT); }
 module closable() difference() {                                            // adds the hook, the thicker spot and the screw hole to a floor
   union() { children(); hook(); intersection() { translate([SCREW[0], SCREW[1], -2]) seat_pad(); translate([0, 0, -2]) linear_extrude(9) oct(w+fit_gap); } }
   translate([SCREW[0], SCREW[1], -2]) screw_cut();
@@ -41,13 +42,18 @@ module floor_body() {
   bx(bxc-usb_width/2, bxc+usb_width/2, yb+0.25, dy, -0.1, zb+PT-0.25);     // closes the wall below the port
   for (q=[-1, 1]) {                                                       // board
     for (a=[[yb-PL+0.2, yb-PL+1.7], [yb-1.6, yb-0.15]]) bx(bxc+q*(PW-2.7), bxc+q*(PW-0.1), a[0], a[1], -0.1, zb);
-    for (a=[yb-PL+0.4, yb-PL+9.4]) bx(bxc+q*(PW+0.35), bxc+q*(PW+1.7), a, a+1.8, -0.1, zb+PT+1);
+    bx(bxc+q*(PW+0.35), bxc+q*(PW+1.7), yb-PL+9.4, yb-PL+11.2, -0.1, zb+PT+1);
     bx(bxc+q*(PW-2.9), bxc+q*(PW+1.7), yb-PL-0.4, yb-PL-1.8, -0.1, zb+PT+1);
   }
-  bx(b1, b1+1.2, b2+3.7, b2+7.7, -0.1, 5); bx(b1, b1+1.2, b3-5.9, b3-1.9, -0.1, 5); bx(b0-1.2, b0, b2+4.7, b3-5.9, -0.1, 5); bx(b0+4.9, b1-9.7, b3, b3+1.1, -0.1, 5);
-  difference() { bx(-dx+5, dx-5.4, ydiv, ydiv+1.3, -0.1, hz-2.7); bx(bxc-7, bxc, ydiv-1, ydiv+2.4, 5, 40); }   // keeps warm air away from the sensor
-  if (b2-ydiv > 1.6) for (x=[b0+5, b1-7]) bx(x, x+2, ydiv+1.2, b2-0.1, -0.1, 5);          // a narrow battery gets a stop in front
-  translate([S[0], S[1], 0]) difference() { cb(sensor_length+3.2, sensor_width+2.8, 2.2, -0.1); cb(sensor_length+1, sensor_width+0.9, 2, 1.3); cb(sensor_length-4, 40, 5, 0.6); cb(sensor_length+7, sensor_width-4, 5, 0.6); }
+  bx(b1, b1+1.2, b3-5.9, b3-1.9, -0.1, 5); bx(b0-1.2, b0, b2+4.7, b3-5.9, -0.1, 5); bx(b0+4.9, b1-9.7, b3, b3+1.1, -0.1, 5);
+  bx(-dx+5, xr, ydiv, ydiv+1.3, -0.1, hz-2.7);                              // room of the sensor, keeps warm air away. The rest is open for the wires
+  difference() { bx(xr-1.2, xr, -dy+4.6, ydiv+0.1, -0.1, hz-2.7); bx(xr-3, xr+3, ydiv-5, ydiv-1.4, 5, 40); }    // the wires of the sensor go through the notch
+  for (x=[b0+5, b1-7]) bx(x, x+2, b2-1.4, b2-0.1, -0.1, 5);                  // front of the battery
+  translate([xr+5.5+plug_length/2+1.5, -dy+5.9+plug_width/2+1.5, 0]) plug_tray();
+  translate([b1+1.5, b2-3, 0]) cable_holder();                              // wires to the left side of the XIAO, away from its antenna
+  translate([dx-7, b2-5, 0]) cable_holder();                                // wires to its right side
+  for (x=[KEYS[0]-4, KEYS[1]-4]) bx(x, x+3, -dy+w+1.75, -dy+w+3, -0.1, 9);    // hold the keys from behind, no glue
+  translate([S[0], S[1]-4.2, 0]) sensor_slot(0.7);                          // stands right behind the slots of the console, chip to the front
 }
 module console() difference() {
   union() {
@@ -105,19 +111,21 @@ module cartridge(squeeze=foot_squeeze) difference() {
   slab(-15.8, 15.8, hz+5.6, hz+33.2, 1.8, cy0-30, cy0+1.4);
   hull() { slab(-15.8, 15.8, hz+5.6, hz+33.2, 1.8, cy0+1.39, cy0+1.4); slab(-15.8, 15.8, hz+4.2, hz+33.2, 1.8, cy0-0.01, cy0); }    // 45 degrees, this edge prints as a ceiling
 }
+module label_ribs() for (q=[-1, 1], z=[hz+12, hz+27]) translate([q*15.5, cy0+1.4, z]) rotate([90, 0, 0]) rotate(q > 0 ? 0 : 180) rib(0.3+press, 1.15);    // press fit in the recess, no glue
 module label() {
+  label_ribs();
   slab(-15.5, 15.5, hz+5.9, hz+32.9, 1.6, cy0+0.2, cy0+1.4);
   slab(-15.5, 15.5, hz+7.6, hz+10.4, 0.4, cy0-0.8, cy0+0.3);
   for (j=[0:7], i=[0:8]) if (CAT[j][i] == "#") bx((i-4)*2.1-1.06, (i-4)*2.1+1.06, cy0-0.8, cy0+0.3, hz+22+(3.5-j)*2.1-1.06, hz+22+(3.5-j)*2.1+1.06);
 }
-// The same label in two parts, for two colours without changing the filament. The cat is glued into a shallow recess
-RECESS = 0.4;
+// The same label in two parts, for two colours without changing the filament. The cat is pressed into a recess
+RECESS = 0.8;
 module cat_shape(filled=false) for (j=[0:7], i=[0:8]) if (CAT[j][i] == "#" || (filled && j > 2 && j < 7)) translate([(i-4)*2.1, hz+22+(3.5-j)*2.1]) square(2.12, true);
 module label_plate() difference() {
-  union() { slab(-15.5, 15.5, hz+5.9, hz+32.9, 1.6, cy0+0.2, cy0+1.4); slab(-15.5, 15.5, hz+7.6, hz+10.4, 0.4, cy0-0.8, cy0+0.3); }
-  prism(cy0-3, cy0+0.2+RECESS) offset(delta=0.2) cat_shape(true);            // eyes and nose are filled here, so nothing thin stands up in the recess
+  union() { label_ribs(); slab(-15.5, 15.5, hz+5.9, hz+32.9, 1.6, cy0+0.2, cy0+1.4); slab(-15.5, 15.5, hz+7.6, hz+10.4, 0.4, cy0-0.8, cy0+0.3); }
+  prism(cy0-3, cy0+0.2+RECESS) offset(delta=0.06) cat_shape(true);            // eyes and nose are filled here, so nothing thin stands up in the recess
 }
-module label_cat() prism(cy0-0.8, cy0+0.2+RECESS) cat_shape();
+module label_cat() { prism(cy0-0.8, cy0+RECESS) cat_shape(); prism(cy0+RECESS-0.05, cy0+0.2+RECESS) offset(delta=-0.2) cat_shape(); }    // pressed into the recess. Smaller first layer, because it spreads on the plate
 module keys() {
   slab(KEYS[0]-5.9, KEYS[1]+5.4, 3.2, 10.6, 1, -dy+w+0.2, -dy+w+1.6);
   for (x=KEYS) hull() { slab(x-4.6, x+4.6, 4.5, 9.3, 1.3, -dy-0.8, -dy+w+0.4); slab(x-4.1, x+4.1, 5, 8.8, 1, -dy-1.3, -dy+w+0.4); }
@@ -131,6 +139,8 @@ module closure_box() difference() {                                         // t
   console();
   difference() { bx(-dx+7, dx-7, -dy+7, dy-5.6, -1, hz+1); bx(SCREW[0]-BOSS-2, dx, -dy, SCREW[1]+BOSS+2, -2, hz+2); }
 }
+module holder_test() { intersection() { cartridge_floor(); bx(bxc-PW-3, bxc+PW+3, yb-PL-2.2, dy+1, -3, 9); }    // only the holders of the XIAO and the sensor
+  translate([bxc, yb-PL-6.5, 0]) { bx(-PW-3, PW+3, -4.4, 4.4, -2, 0); sensor_slot(0.7); } }
 module xiao_wall_test() intersection() { console(); bx(bxc-PW-7.6, dx+1, yb-PL-1, dy+1, -1, hz+1); }    // the corner of the console over the XIAO: port, reset tube, both posts that hold the board down
 module out(p) {
   if (p == "floor") translate([0, 0, 2]) cartridge_floor();

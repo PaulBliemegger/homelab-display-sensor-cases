@@ -159,7 +159,7 @@ Measure **every battery** you'll use and enter the largest reading.
 
 | Value | How to measure it |
 |---|---|
-| ⚠ `under_board` | **With the wires soldered on, but without a battery on them.** Read the list below this table first. From the underside of the board to the lowest point of solder, wire or resistor, with the wires bent the way they'll lie. If it isn't soldered yet, leave 3.0 and measure again before you print tests 3 and 4 |
+| ⚠ `under_board` | **With the wires soldered on, but without a battery on them.** Read the list below this table first. From the underside of the board to the lowest point of solder, wire or wrapped resistor (both resistors lie under the board), with the wires bent the way they'll lie. If it isn't soldered yet, leave 3.0 and measure again before you print tests 3 and 4 |
 | `board_length`, `board_width` | The bare board, without the USB port |
 | `board_thickness` | The bare board at an edge |
 | `usb_sticks_out` | From the edge of the board to the front of the metal port |
@@ -206,6 +206,6 @@ The models use one size for all sensors, and the SHT45 is only assumed to match 
 
 Print the plunger (`test_plunger.stl`) again if `button_height`, `glass_height` or `display_board_height` has changed.
 
-**What no test piece checks:** `battery_height` and `sensor_thickness`, so measure them with extra care. Also the inside of the Controller, and most of the TV's back. Print the Controller's front and back first and try them with the electronics before anything is glued. Never force a lid shut or pull it shut with the screws.
+**What no test piece checks:** `battery_height` and `sensor_thickness`, so measure them with extra care. Also the inside of the Controller, and most of the TV's back. Print the Controller's front and back first and try them with the electronics. Never force a lid shut or pull it shut with the screws.
 
 How to try each piece is in section 5 of [`printing-agent-guide.md`](../printing-agent-guide.md).

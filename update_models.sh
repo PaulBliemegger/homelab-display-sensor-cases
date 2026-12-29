@@ -38,7 +38,8 @@ run() {
       make test_parts display_gauge   $t/test_display.stl
       make test_parts cartridge_floor $t/test_cartridge_floor.stl
       make test_parts xiao_wall_test  $t/test_xiao_wall.stl
-      make test_parts tv_clip         $t/test_tv_clip.stl
+      make test_parts holders         $t/test_holders.stl
+      make test_parts press_test      $t/test_press.stl
       make test_parts tv_corner_front $t/test_tv_corner_front.stl
       make test_parts tv_corner_back  $t/test_tv_corner_back.stl ;;
     tests) run inserts; run screws; run foot; run wave1; run wave2 ;;

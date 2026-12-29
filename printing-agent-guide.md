@@ -40,21 +40,21 @@ Files with `_print_2` in the name are needed twice, all others once. The retro s
 | `retro/tv/rail_print_2.stl` | 112.5 × 8.4 × 3.4 | black | flat |
 | `retro/tv/handle.stl` | 81 × 25.6 × 10 | black | flat |
 | `retro/tv/keys.stl` | 24 × 10 × 6.9 | white | keys up |
-| `retro/tv/plunger.stl` | 7.2 × 5.7 × 2.8 | white | on its flat side. The loose button on top |
+| `retro/tv/plunger.stl` | 7.2 × 5.4 × 2.8 | white | on its flat side. The loose button on top |
 | `retro/tv/knob_print_2.stl` | 13.2 × 12.6 × 9 | black | face down, peg up |
 | `retro/tv/foot_print_2.stl` | 18 × 34 × 7.6 | black | peg up |
-| `retro/cartridge/floor.stl` | 70.5 × 47.2 × 14.3 | black | flat |
+| `retro/cartridge/floor.stl` | 70.5 × 47.1 × 14.3 | black | flat |
 | `retro/cartridge/console.stl` | 70.5 × 47.2 × 15 | black | upside down, open side up |
 | `retro/cartridge/cartridge.stl` | 40 × 17.5 × 40.1 | bone | upside down, opening up |
-| `retro/cartridge/label.stl` | 31 × 27 × 2.2 | black | picture up. Or the two parts below instead |
-| `retro/cartridge/label_plate.stl` | 31 × 27 × 2.2 | black | recess up |
-| `retro/cartridge/label_cat.stl` | 18.9 × 16.8 × 1.4 | white or bone | flat. Glue it into the recess of the plate |
+| `retro/cartridge/label.stl` | 32 × 27 × 2.2 | black | picture up. Or the two parts below instead |
+| `retro/cartridge/label_plate.stl` | 32 × 27 × 2.2 | black | recess up |
+| `retro/cartridge/label_cat.stl` | 18.9 × 16.8 × 1.8 | white or bone | flat. Press it into the recess of the plate |
 | `retro/cartridge/keys.stl` | 22.8 × 7.4 × 5.3 | white | keys up |
-| `retro/controller/front.stl` | 92.5 × 50.7 × 15 | bone | face down |
-| `retro/controller/back.stl` | 92.5 × 50.7 × 10 | bone | ribs up |
+| `retro/controller/front.stl` | 96.5 × 50.7 × 15 | bone | face down |
+| `retro/controller/back.stl` | 96.5 × 50.7 × 13.1 | bone | ribs up |
 | `retro/controller/stand.stl` | 48 × 46 × 28 | black | upright |
-| `retro/controller/dpad.stl` | 24.8 × 24.8 × 4.7 | black | face down, pegs up |
-| `retro/controller/button_print_2.stl` | 12 × 12 × 4.6 | white | face down, peg up |
+| `retro/controller/dpad.stl` | 24.8 × 24.8 × 5.8 | black | face down, pegs up |
+| `retro/controller/button_print_2.stl` | 12 × 12 × 4.7 | white | face down, peg up |
 | `retro/controller/pills.stl` | 13.4 × 13.4 × 5.5 | black | pills up. Both sit on one bar |
 
 - The colours of small keys and buttons are a choice. White is the current one.
@@ -78,7 +78,7 @@ Files with `_print_2` in the name are needed twice, all others once. The retro s
 | Plate | `Textured PEI Plate` |
 
 - **Material:** ordinary PLA. The TV's and controller's fronts lie face down, so their faces take on the texture of the plate.
-- **Cat label:** plain black works, because the cat stands out by 1 mm. For a cat in another colour, print `label_plate.stl` and `label_cat.stl` instead and glue the cat into the recess, or pause `label.stl` at 1.2 mm and change the filament.
+- **Cat label:** plain black works, because the cat stands out by 1 mm. For a cat in another colour, print `label_plate.stl` and `label_cat.stl` instead and press the cat into the recess, or pause `label.stl` at 1.2 mm and change the filament.
 - **Longest bridges:** about 15 mm over the TV's plug opening, about 10 mm over the USB slots of the sensor cases. The lower edge of the Cartridge's label recess (32 mm wide) and of its grip grooves would print as a ceiling, so both slope at 45°.
 - **Watch the first layers**, because no case has been printed yet.
 
@@ -106,9 +106,10 @@ The variable names are from `openscad/measurements.scad`.
 |---|---|---|---|---|
 | Battery, type 902030, 500 mAh | 32.5 × 20.05 × 9 | `battery_length`, `_width`, `_height` | Measured on 29 December: 32.5 at the corners, 20.05, thickest spot 8.91 | Good for the measured battery. Measure every other one too |
 | Free room above the battery | 1.5 | `battery_top_gap` | Design choice, so that a thicker or swollen battery isn't squeezed. Cartridge and Controller only | Not smaller than 1.5 |
+| Plug and socket of the battery, plugged together | 14.6 × 6.04 × 4.77 | `plug_length`, `_width`, `_height` | Measured on 29 December | They stay on the cable, so that the battery can be exchanged. Tray in the Cartridge and the Controller |
 | XIAO ESP32C6, no pins | 21.07 × 17.8 × 1.25, USB port sticks out 1.94 | `board_length`, `_width`, `_thickness`, `usb_sticks_out` | Measured on 29 December | Good |
 | USB-C port of the XIAO | 9 × 3.25 | `usb_width`, `usb_height` | Measured on 29 December | Good |
-| Free height under the XIAO | 3 | `under_board` | Design choice, for solder and battery cable | The wires are soldered directly, no pins. Check that nothing sticks out further |
+| Free height under the XIAO | 3 | `under_board` | Design choice, for solder, battery cable and the two resistors | The wires are soldered directly, no pins. The resistors lie here, wrapped. Check that nothing sticks out further |
 | Reset button of the XIAO | 2.32 from the long edge, 1.08 from the USB edge | `reset_from_side`, `reset_from_usb` | Seeed's drawing | Good |
 | SHT41 and SHT45 sensor boards | 13 × 10.64 × 1.59 | `sensor_length`, `_width`, `_thickness` | SHT41 measured on 29 December | SHT45 assumed to be the same, not measured |
 | Display glass | 119.5 × 66.5, 0.8 thick | `glass_width`, `_height`, `_thickness` | Measured on 29 December. Glass and e-ink panel together are 1.85, but the panel is only 113.9 × 62.5 by its datasheet, so there is only glass where the rails touch | Good |
@@ -150,23 +151,32 @@ There are two waves. **Wave 1 needs no electronics,** print it at any time. **Pr
 
 **Optional: press fit instead of glue.** `test_cartridge_foot_press.stl` has the same foot three times, with small ribs that fill the gap and are 0.1, 0.2 and 0.3 too wide on each side. One notch in the long edge is the loosest, three are the tightest. Push each into the printed console's empty opening by hand, without force. The best one goes in firmly, sits flat and doesn't fall out when turned over. Enter its value as `foot_squeeze` in `openscad/cartridge.scad` and export the cartridge again. The console stays the same. At 0 the cartridge has no ribs and is glued. On 29 December, 0.2 (two notches) fitted best, and the cartridge has it now.
 
+**Holders without the case, print this first.** `test_holders.stl` has only the holder of the XIAO and the slots of the SHT41 (about 10 min, 3 g). Export it with `sh update_models.sh tests`.
+
+| Part | How to try it | Good fit | If not, look at |
+|---|---|---|---|
+| **XIAO** | Tilt it, slide the USB end under the two small lips, lay the other end down between the two ribs | Goes in by hand and nothing bends. Stays when turned over. Comes out when you lift the end opposite the port with a fingernail | Too tight or too loose: `board_grip` in `openscad/sensor_common.scad` (0.1), then `board_width` |
+| **SHT41** | Stand it on a long edge and slide it into the two slots from above | Slides in by hand, both long edges are free for wires, comes out by pulling | `sensor_length`, `sensor_thickness`. A solder joint in the way: `SLOT_OVER` in `openscad/tools.scad` (1.3), how much of each short end is held |
+
+**Press fit of the small parts.** `test_press.stl` has three pegs like the ones of the TV's knobs, with ribs 0.1, 0.2 and 0.3 too wide (one to three notches), and a plate with three holes (about 11 min, 3 g). Enter the best one as `press` in `measurements.scad`. It applies to the keys, knobs, buttons, cross, handle, feet, and the cat. Until then it is 0.2, the value that fitted best on the cartridge's foot.
+
 **Wave 1: printer, inserts, screws and moving parts.** You need at least two inserts and one M3 × 10 screw beyond the ones for the cases, or take the screw from those.
 
 | Test | How to try it | Good fit | If not, look at |
 |---|---|---|---|
 | **A. Fit card, bottom row** `test_fit_card.stl` | Done on 29 December with `test_inserts.stl`, best hole 4.2. Again only with another filament: melt one insert into the post marked 4.2, from above. Try another post only if it is too loose or too tight | Goes in straight, sits flush, doesn't turn when the screw is tightened | Set `insert_hole` to the number that fits |
 | **A. Fit card, S** | Push the screw through from the smooth side, the side that lay on the plate | The head sits level with the surface or slightly below | `screw_head` for the head, `screw_hole` for the shaft |
-| **A. Fit card, K, B, F** | From the smooth side, push in the TV's knob (K), the Controller's square button (B) and the TV's foot (F). They are the real parts from `retro/`. Don't glue | Go in by hand and lie flat. B is closed at the bottom, as in the case | First layer spread too far, or too much flow. These holes have a fixed gap, no measurement changes them |
+| **A. Fit card, K, B, F** | From the smooth side, push in the TV's knob (K), the Controller's square button (B) and the TV's foot (F). They are the real parts from `retro/`, with small ribs for the press fit | Go in with firm pressure of a thumb, lie flat and stay in. B is closed at the bottom, as in the case | All too tight or too loose: `press` in `measurements.scad`. Otherwise the first layer spread too far, or too much flow |
 | **B. Closure** `test_closure_box.stl`, `test_closure_lid.stl` | Melt an insert into the boss of the box and let it cool. Hold the lid tilted, put its hook over the ledge in the box, swing it shut and put in the screw. Open and close it a few times | The rim goes in without force, the hook holds, the seam closes all around. Look at the corner beside the USB opening, which is far from screw and hook | Rim too tight: raise `fit_gap` in steps of 0.05, to 0.5 at most. Hook breaks or a corner stays open: tell the owner, that is a change of shape |
 | **C. Plunger** `test_plunger_coupon.stl`, `test_plunger.stl` | Push the plunger through the hole from the inside, the end with the sloped edges first. The inside is the side with the wider pocket | Slides freely, falls back by its own weight or a light touch, and can't pass through to the outside. The upper edge of the hole doesn't sag | Remove stringing first, then `fit_gap` |
 
 - The closure pieces are the Cartridge's console and floor, without the holders for the electronics and without the middle of the console's top. The box is therefore a little softer than the real console.
 - In the TV, the slot for the foot is in a wall that prints upright. On the card it lies flat on the plate and has a widened mouth. So F tests the size of peg and slot, not how the TV's wall prints.
-- Holder 1 on the card is for the SHT45, as in the plain display frame. The TV has its own holder with a clip, see test 5. Holder 2 is for the SHT41, as in the Cartridge. Try each with its own sensor when the sensors are there, it should lie flat. Else look at the `sensor_…` values.
+- Holder 1 on the card is for the SHT45, as in the plain display frame. Holder 2 is a flat one for the SHT41. The TV, the Cartridge and the Controller use slots instead, see `test_holders.stl` and test 5. Try each with its own sensor when the sensors are there, it should lie flat. Else look at the `sensor_…` values.
 - The length of the plunger depends on `button_height`, `glass_height` and `display_board_height`, not on `stack` or any width. Wave 1 only tests how it slides.
 - **The click closures of the plain set have no test piece any more.** `tile.scad` and `minimal_frame.scad` still close with clicks. If the owner wants the plain set, print a tile's front and back first and try them empty.
 
-- **No test piece covers the inside of the Controller.** Only one of its button holes is on the fit card. Its holders for board, battery and sensor, its rim, bosses, back and stand aren't shared with the Cartridge. Print its front and back first, and try them with the electronics before anything is glued. Don't force the back on, and don't tighten the screws if it doesn't close by hand.
+- **No test piece covers the inside of the Controller.** Only one of its button holes is on the fit card. The holder of the XIAO and the slots of the sensor have the same shape as in `test_holders.stl`, but its battery ribs, rim, bosses, back and stand aren't shared with the Cartridge. Print its front and back first, and try them with the electronics. Don't force the back on, and don't tighten the screws if it doesn't close by hand.
 - **Also without a test piece:** the TV's back outside its lower left corner, and the height of the battery in every case. Try these with care on the finished parts.
 
 **Wave 2: fit of the electronics, after measuring**
@@ -175,9 +185,9 @@ There are two waves. **Wave 1 needs no electronics,** print it at any time. **Pr
 |---|---|---|---|
 | **1. Screen frame and two rails** `test_screen_frame.stl`, `test_rail_print_2.stl`, plunger | Put the plunger into the top wall first. One rail onto each long edge of the board, flat side towards the glass. Hold the plunger outwards and lay glass, board and rails into the frame, glass first. Plug in USB | Rails go on without force, glass lies flat, the rails don't sit too high (see the check below), picture fully visible, plug goes in all the way through the full wall. With the frame held upright, the plunger sticks out by about 1 mm. The button clicks and pushes it back | See the list below |
 | **2. Hole gauge** `test_display.stl` | Hold it against the back of the board, three pegs over the three holes | All pegs drop in, the USB port sits between the two small walls | The `hole…` value of the peg that misses. Port off: `display_usb_from_top`. Left and right pegs too close together or too far apart: also check `display_board_width` |
-| **3. Cartridge floor** `test_cartridge_floor.stl` | Lay in battery, XIAO (port to the back edge) and SHT41 | Battery flat between its ribs, board on its four posts, sensor in its tray | Battery: `battery_length`, `battery_width`, or a bit more `battery_room`. Board: `board_width`, `board_length`. Sensor: `sensor_length`, `sensor_width`. This test doesn't check `sensor_thickness`, because the part above the sensor belongs to the console |
+| **3. Cartridge floor** `test_cartridge_floor.stl` | Lay in the battery, put the XIAO (port to the back edge) and the SHT41 into their holders, the plugged battery connector into its tray, and the cables into the two cable holders | Battery flat between its ribs, board held by lips and ribs, sensor upright in its slots, no cable on the battery | Battery: `battery_length`, `battery_width`, or a bit more `battery_room`. Board: `board_width`, `board_length`. Sensor: `sensor_length`, `sensor_thickness`. Plug: `plug_…` |
 | **4. XIAO corner** `test_xiao_wall.stl` | Lay the XIAO with its soldered wires into the floor from test 3. If the battery is already soldered on, lay it loosely in its place, nothing may press on it. Otherwise leave it out. Then put the corner over the board by hand and hold it. Plug in the real USB-C cable. Push a paperclip gently into the reset hole | The corner sits flat on the floor, the wires have room under the board, the plug goes in all the way, the paperclip finds the button | Corner stays up or board sits high: `under_board`, `board_thickness`. Plug: `usb_sticks_out`, `usb_width`, `usb_height`. Paperclip: `reset_from_side`, `reset_from_usb` |
-| **5. TV corner** `test_tv_corner_front.stl`, `test_tv_corner_back.stl` | Print `test_tv_clip.stl` first, only the holder, and try the sensor in it. Then the lower left corner of the TV, seen from the front. Melt in one insert and close it empty once. Tuck one end of the SHT45, with its wires soldered on, under the fixed lip, chip towards the slots, and press the other end down until the clip snaps. Pull gently on the wire. Then lead it with its plug up through the opening. Put on the back by hand, then the screw | The sensor stays in its holder with the case open, also upside down. The back closes by hand without pinching the wire | Clip breaks, doesn't snap, or a solder joint is in the way: tell the owner. Sensor too tight or loose: `sensor_…` values. Wire: `cable_gap_from_left`, `cable_gap_width` |
+| **5. TV corner** `test_tv_corner_front.stl`, `test_tv_corner_back.stl` | The lower left corner of the TV, seen from the front. Melt in one insert and close it empty once. Slide the SHT45, with its wire, into the two slots from behind. Then lead it with its plug up through the opening. Put on the back by hand, then the screw | The sensor goes in and out by hand, and a post on the back keeps it there. The back closes by hand without pinching the wire | A solder joint or socket is in the way: tell the owner. Sensor too tight or loose: `sensor_…` values. Wire: `cable_gap_from_left`, `cable_gap_width` |
 
 **Test 1 in detail**
 
@@ -210,7 +220,7 @@ The models are OpenSCAD files in `openscad/`. With the default values, they give
 | `controller.scad` | Controller | `front`, `back`, `stand`, `dpad`, `button`, `pills` |
 | `tile.scad` | Both tiles | `front_fade` (tile A), `front_rows` (tile B), `back`, `dot` |
 | `minimal_frame.scad` | Plain display frame | `front`, `back`, `rail`, `foot_left`, `foot_right`, `dot`, `plunger` |
-| `test_parts.scad` | Test pieces | `fit_card`, `insert_test`, `screw_test`, `cartridge_foot`, `cartridge_foot_press`, `closure_box`, `closure_lid`, `plunger_coupon`, `plunger`, `screen_frame`, `rail`, `display_gauge`, `cartridge_floor`, `xiao_wall_test`, `tv_clip`, `tv_corner_front`, `tv_corner_back` |
+| `test_parts.scad` | Test pieces | `fit_card`, `insert_test`, `screw_test`, `cartridge_foot`, `cartridge_foot_press`, `closure_box`, `closure_lid`, `plunger_coupon`, `plunger`, `screen_frame`, `rail`, `display_gauge`, `cartridge_floor`, `xiao_wall_test`, `holders`, `press_test`, `tv_corner_front`, `tv_corner_back` |
 | `tools.scad`, `sensor_common.scad`, `display_common.scad` | Shared code | |
 
 **Steps**
@@ -230,6 +240,8 @@ The models are OpenSCAD files in `openscad/`. With the default values, they give
 | Battery, XIAO or SHT41 values | Cartridge, Controller, and the tiles if used. `cartridge_floor` and `xiao_wall_test` as the tests |
 | `sensor_…` values | Also the TV's front, because it holds the optional SHT45. `tv_corner_front` and `tv_corner_back` as the tests |
 | `rail_play` | The rails of the TV and of the plain frame. `rail` as the test |
+| `plug_…` | Cartridge floor, Controller front |
+| `press` | All small press-fit parts: TV keys, knob, foot, handle. Cartridge keys, both labels. Controller cross, button, pills. `press_test` as the test |
 | `button_height` | TV: plunger only. `plunger` in the `screen_frame` as the test |
 | `cable_gap_…` | TV front and back |
 | Glass, display board, `stack`, holes, buttons, card slot, USB port, plug | TV: front, back, plunger and both rails. `screen_frame`, `rail`, `plunger` and `display_gauge` as tests |
@@ -241,7 +253,7 @@ The models are OpenSCAD files in `openscad/`. With the default values, they give
 - The number in `[ ]` behind a value is the range that was checked, at both ends and on the computer only. Outside it, look closely at the assembled view. The glass and board values also have to fit each other: OpenSCAD stops with a message if the board would stick out past the glass on the left. Then check `glass_width`, `display_board_width` and `board_right_gap`.
 - Larger values make a case grow. Smaller values don't make the sensor cases smaller than they are now.
 - `stack` and `glass_thickness` must never be smaller than measured, or the case presses on the glass: the screws clamp a thicker glass between the front and the rails. OpenSCAD stops with a message if `stack`, glass and board can't fit together.
-- `fit_gap` covers the rims of lids, the TV's plunger and the posts that keep the display's rails in place. Small plug-in parts (knobs, handle, feet, label, the cartridge in its console) have their own fixed gap.
+- `fit_gap` covers the rims of lids, the TV's plunger and the posts that keep the display's rails in place. Small plug-in parts (knobs, keys, buttons, handle, feet, label) are held by ribs, see `press`. The cartridge in its console has its own value, `foot_squeeze`.
 - `tallest_part` only affects the plain display frame.
 - `button_height`: a value that is up to 0.5 too small does no harm, because the plunger rests loosely on the button and can move up by at least 0.5. More than that would keep the button pressed. A value that is too large makes the plunger too short. In an upright TV it sticks out by about 1, so at 1 too large it is flush and a finger can't press the button any more, and even less already leaves little to press. OpenSCAD stops with a message if the button is too tall for the room above the board.
 - Fixed: the position of the spacers behind the rails (only the one at the top left makes room for the card slot), decoration, wall thickness and cable paths. Changing those means editing the case's own file.
@@ -259,9 +271,11 @@ Keep these properties when you change a shape.
 | Paperclip hole above the reset button | Needed for updates without opening the case |
 | Nothing but plastic around the board's end opposite the USB port, and no cables there | The antenna sits there |
 | 3 mm under the XIAO in the Cartridge | Battery wires are soldered to pads on the underside |
-| Room for two parts of about 8 × 3 × 3 beside battery or board | Two resistors on short wires |
+| Tray for the plugged battery connector, open at both ends, and cable holders between board, tray and sensor | The battery can be exchanged, and no cable lies on it. In the first print there was no room for the plug, and a dividing wall was in the way of the cables |
+| The two resistors lie wrapped under the XIAO, in the 3 mm there | Beside the board they were in the way of the cables |
+| Boards slide into fixed holders, nothing bends. The SHT41 and SHT45 are held only at their short ends, the XIAO only beside D0, 5V, D6 and D7 | They come out again. Printed clips broke. The holes for the wires stay free |
 | Battery lies loosely between ribs, never pressed. Wide pads with sloped edges stay 1.5 mm above it | Pressure or sharp points can damage it, and a battery can swell |
-| Controller: the holes for the cross and the square buttons are 1.4 mm deep and closed at the bottom | Glue or a tool can't get through to the battery |
+| Controller: the holes for the cross and the square buttons are 1.4 mm deep and closed at the bottom | A peg or a tool can't get through to the battery |
 | Cartridge: a tube guides the paperclip from the reset hole down to just above the USB port | A tilted paperclip can't reach the battery |
 | Controller and Cartridge: the screws end in closed bosses, at least 11 mm from the battery. The inserts are at least 15 mm from the antenna end of the XIAO with the default sizes | A screw must never reach a battery, and metal near the antenna weakens WiFi |
 | Cartridge: one screw at the front right, and a hook on the left side of the floor | There is room for only one boss without a larger case |
@@ -277,7 +291,7 @@ Keep these properties when you change a shape.
 - Plain set only: click closures with bumps of 1 mm radius that snap into slightly larger hollows.
 - No supports: visible faces lie on the plate, and overhangs are chamfered.
 - Holes for decoration in a face that lies on the plate widen by 0.4 mm at the mouth, because the first layer spreads a little.
-- Loose decoration (keys, knobs, buttons, label, dot) is glued, never clicked.
+- Loose decoration of the retro set (keys, knobs, buttons, label, feet, handle) is pressed in. Small ribs fill the gap (`press`). The dot and feet of the plain set are glued.
 
 ## 8. After printing
 
@@ -288,9 +302,10 @@ Keep these properties when you change a shape.
 - **Closing the Cartridge:** hold the floor tilted and put its left side in first (seen from the front, the side opposite the screw), so that its hook goes over the ledge inside the console. Then swing the right side shut and put in the screw from below. To open it, take out the screw, swing the right side down by about 20 mm, and unhook the left side. Don't pull the floor straight off, or the hook breaks.
 - **Cartridge keys:** they go in from the inside, to the left of the screw boss.
 - **The plain display frame** takes two inserts and two of the same screws.
-- **Don't glue anything yet.** The owner lets the electronics run outside the cases for a day first. Then use little glue, and keep it away from ports, seams, screws and reset holes.
-- **TV handle:** decoration only. **Never lift or carry the TV by it.** It is glued on with two small pegs. Hold the case itself.
-- **Controller pills:** glue the bar in from behind, before the battery goes in. Put the glue on the bar's rim, not into the openings. The cross and the square buttons are glued in from the front.
+- **No glue needed for the retro set.** If a small part is loose, print it again with a larger `press`, or use a tiny drop of glue, away from ports, seams, screws and reset holes. Still let the electronics run outside the cases for a day before closing them.
+- **TV handle:** decoration only. **Never lift or carry the TV by it.** It is pressed in with two small pegs. Hold the case itself.
+- **Controller pills:** lay the bar in from behind, before the battery goes in. A post on the back holds it when the case is closed. The cross and the square buttons are pressed in from the front.
+- **Cables:** first the board, then the sensor, then plug the battery in, lay the connector into its tray, and press the cables into the cable holders. The battery goes in last, loosely, with no cable under or on it. The antenna end of the XIAO stays free of cables as far as possible.
 - **Reset holes:** Cartridge, in the console's top behind the cartridge. A tube inside leads the paperclip to the button. Push it in straight and gently. Controller, top left of the front. The one at the top right is decoration. Check that the real ones are open.
 - **Hand over:** all parts, the test pieces, and a note of every measurement that was changed.
 
