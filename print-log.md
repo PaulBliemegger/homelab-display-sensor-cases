@@ -197,4 +197,4 @@ The reference sheets of the TV, Cartridge, Controller and plain display frame we
 |---|---|---|---|
 | 2026-12-29 | `test_inserts` and `test_screws` | not noted yet | First prints of this project. Insert: 4.2 fits well. Screw: HEAD 6.4 and HOLE 3.2 |
 | 2026-12-29 | `test_cartridge_foot_press` | not noted yet | 0.2, two notches, fits best in the printed console |
-| 2026-12-29 | `retro/cartridge/cartridge` and `console` | not noted yet | **Done, final parts.** Don't print them again. Still missing for the Cartridge: the new `floor`, `label_plate`, `label_cat`, `keys` |
+| 2026-12-29 | Cartridge, whole case | not noted yet | **Done, in the earlier version** (floor before the plug tray and the new holders). The new `floor` and label are only needed if it is ever rebuilt. Next: Controller and TV |
