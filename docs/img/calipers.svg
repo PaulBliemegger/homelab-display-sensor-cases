@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" role="img" aria-label="Three ways to measure with calipers">
+  <title>Three ways to measure with calipers</title>
+  <desc>Outside jaws, centre of a hole, depth rod</desc>
+  <style>
+    text { font-family: "DejaVu Sans", Verdana, Arial, sans-serif; font-size: 16px; fill: #222; }
+    .h { font-size: 22px; font-weight: bold; }
+    .v { font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 17px; font-weight: bold; }
+    .s { font-size: 14px; fill: #444; }
+    .n { fill: #0b4f8a; }
+    .d { fill: #b00020; }
+    .ln { stroke: #0b4f8a; stroke-width: 2; fill: none; }
+    .ld { stroke: #b00020; stroke-width: 3; fill: none; }
+    .x { stroke: #777; stroke-width: 1; stroke-dasharray: 5 3; fill: none; }
+  </style>
+  <rect width="1000" height="400" fill="#fff"/>
+  <text x="30" y="40" class="h">Width and thickness</text>
+  <text x="370" y="40" class="h">Centre of a hole</text>
+  <text x="735" y="40" class="h">Depth or height</text>
+  <rect x="110" y="190" width="120" height="90" rx="0" fill="#dfe6ea" stroke="#333" stroke-width="1.5"/>
+  <path d="M60 90H290V120H60Z" stroke="#333" stroke-width="1.5" fill="#c9ced3"/>
+  <path d="M70 120H110V265L92 265L70 180Z" stroke="#333" stroke-width="1.5" fill="#aeb6bd"/>
+  <path d="M230 120H275V180L248 265H230Z" stroke="#333" stroke-width="1.5" fill="#aeb6bd"/>
+  <text x="170" y="240" text-anchor="middle">part</text>
+  <text x="30" y="318" class="s">Use the wide, flat part of the</text>
+  <text x="30" y="337" class="s">jaws. Close them until they</text>
+  <text x="30" y="356" class="s">touch, and no further.</text>
+  <rect x="400" y="110" width="270" height="140" rx="0" fill="#cfe3d4" stroke="#333" stroke-width="1.5"/>
+  <circle cx="530" cy="180" r="34" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <path d="M522 180H538M530 172V188" stroke="#333" stroke-width="1.5" fill="none"/>
+  <path class="x" d="M496 180L496 290"/>
+  <path class="x" d="M564 180L564 290"/>
+  <path class="x" d="M400 250L400 290"/>
+  <path class="ln" d="M408 275L488 275"/>
+  <path d="M400 275L411 270.5L411 279.5Z" fill="#0b4f8a"/>
+  <path d="M496 275L485 279.5L485 270.5Z" fill="#0b4f8a"/>
+  <path class="ln" d="M504 275L556 275"/>
+  <path d="M496 275L507 270.5L507 279.5Z" fill="#0b4f8a"/>
+  <path d="M564 275L553 279.5L553 270.5Z" fill="#0b4f8a"/>
+  <text x="448" y="299" class="v n" text-anchor="middle">A</text>
+  <text x="530" y="299" class="v n" text-anchor="middle">B</text>
+  <text x="370" y="328" class="s">A: edge to the near side of the hole</text>
+  <text x="370" y="347" class="s">B: width of the hole</text>
+  <text x="370" y="373" class="v n">Enter A + B ÷ 2</text>
+  <rect x="735" y="230" width="220" height="26" rx="0" fill="#cfe3d4" stroke="#333" stroke-width="1.5"/>
+  <rect x="765" y="170" width="60" height="60" rx="0" fill="#c9ced3" stroke="#333" stroke-width="1.5"/>
+  <path d="M775 80H868V170H775Z" stroke="#333" stroke-width="1.5" fill="#aeb6bd"/>
+  <rect x="850" y="170" width="9" height="60" rx="0" fill="#8d979f" stroke="#333" stroke-width="1.5"/>
+  <path class="x" d="M860 170L915 170"/>
+  <path class="ln" d="M900 178L900 222"/>
+  <path d="M900 170L895.5 181L904.5 181Z" fill="#0b4f8a"/>
+  <path d="M900 230L904.5 219L895.5 219Z" fill="#0b4f8a"/>
+  <text x="795" y="205" class="s" text-anchor="middle">part</text>
+  <text x="735" y="287" class="s">Rest the end of the calipers on</text>
+  <text x="735" y="306" class="s">the part and slide the rod down.</text>
+  <text x="735" y="325" class="s">Only touch bare board, never a</text>
+  <text x="735" y="344" class="s">chip or the flat cable.</text>
+</svg>

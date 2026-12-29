@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 840" width="1000" height="840" role="img" aria-label="Display from the back: buttons, card slot, USB port and sensor wire">
+  <title>Display from the back: buttons, card slot, USB port and sensor wire</title>
+  <desc>Positions along the edges of the board</desc>
+  <style>
+    text { font-family: "DejaVu Sans", Verdana, Arial, sans-serif; font-size: 16px; fill: #222; }
+    .h { font-size: 22px; font-weight: bold; }
+    .v { font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 17px; font-weight: bold; }
+    .s { font-size: 14px; fill: #444; }
+    .n { fill: #0b4f8a; }
+    .d { fill: #b00020; }
+    .ln { stroke: #0b4f8a; stroke-width: 2; fill: none; }
+    .ld { stroke: #b00020; stroke-width: 3; fill: none; }
+    .x { stroke: #777; stroke-width: 1; stroke-dasharray: 5 3; fill: none; }
+  </style>
+  <rect width="1000" height="840" fill="#fff"/>
+  <text x="30" y="38" class="h">Display from the BACK: buttons, card slot, USB, sensor wire</text>
+  <text x="30" y="62" class="s">Same view: buttons on top, USB port on the LEFT.</text>
+  <rect x="156" y="346" width="695.36" height="381.36" rx="4" fill="#33383d" stroke="#333" stroke-width="1.5"/>
+  <rect x="180" y="360" width="661.36" height="353.36" rx="0" fill="#cfe3d4" stroke="#333" stroke-width="1.5"/>
+  <rect x="30" y="78" width="940" height="56" rx="6" fill="#fff4d6" stroke="#c98a00" stroke-width="1.5"/>
+  <text x="46" y="101">You are looking at the BACK, so left and right are swapped. The names follow the FRONT:</text>
+  <text x="46" y="123">“from_right” = from the edge with the USB port.  “from_left” = from the opposite edge.</text>
+  <rect x="170" y="470.64" width="46" height="52" rx="6" fill="#bbb" stroke="#333" stroke-width="1.5"/>
+  <path d="M156 496.64H226" stroke="#333" stroke-width="1.2" fill="none" stroke-dasharray="8 3 2 3"/>
+  <text x="232" y="502.64" class="s">USB port</text>
+  <rect x="349.08" y="351" width="18" height="24" rx="0" fill="#bbb" stroke="#333" stroke-width="1.5"/>
+  <text x="358.08" y="394" class="s" text-anchor="middle">reset</text>
+  <rect x="403.96" y="351" width="18" height="24" rx="0" fill="#bbb" stroke="#333" stroke-width="1.5"/>
+  <text x="412.96" y="394" class="s" text-anchor="middle">boot</text>
+  <rect x="451" y="351" width="18" height="24" rx="0" fill="#bbb" stroke="#333" stroke-width="1.5"/>
+  <text x="460" y="394" class="s" text-anchor="middle">user</text>
+  <rect x="484.8" y="361" width="95.6" height="82" rx="0" fill="#e8e8e8" stroke="#333" stroke-width="1.5"/>
+  <text x="532.6" y="408" class="s" text-anchor="middle">card slot</text>
+  <path class="x" d="M358.08 351L358.08 312"/>
+  <path class="ln" d="M188 320L350.08 320"/>
+  <path d="M180 320L191 315.5L191 324.5Z" fill="#0b4f8a"/>
+  <path d="M358.08 320L347.08 324.5L347.08 315.5Z" fill="#0b4f8a"/>
+  <text x="594.4" y="320" class="v n">reset_button_from_right</text>
+  <text x="594.4" y="338" class="s">model 31.8</text>
+  <path d="M364.08 320H588.4" stroke="#bbb" stroke-width="1" fill="none"/>
+  <path class="x" d="M412.96 351L412.96 266"/>
+  <path class="ln" d="M188 274L404.96 274"/>
+  <path d="M180 274L191 269.5L191 278.5Z" fill="#0b4f8a"/>
+  <path d="M412.96 274L401.96 278.5L401.96 269.5Z" fill="#0b4f8a"/>
+  <text x="594.4" y="274" class="v n">boot_button_from_right</text>
+  <text x="594.4" y="292" class="s">model 41.6</text>
+  <path d="M418.96 274H588.4" stroke="#bbb" stroke-width="1" fill="none"/>
+  <path class="x" d="M460 351L460 220"/>
+  <path class="ln" d="M188 228L452 228"/>
+  <path d="M180 228L191 223.5L191 232.5Z" fill="#0b4f8a"/>
+  <path d="M460 228L449 232.5L449 223.5Z" fill="#0b4f8a"/>
+  <text x="594.4" y="228" class="v n">user_button_from_right</text>
+  <text x="594.4" y="246" class="s">model 50.0</text>
+  <path d="M466 228H588.4" stroke="#bbb" stroke-width="1" fill="none"/>
+  <path class="x" d="M180 360L180 162"/>
+  <path class="x" d="M484.8 360L484.8 162"/>
+  <path class="x" d="M580.4 360L580.4 162"/>
+  <path class="ln" d="M188 172L476.8 172"/>
+  <path d="M180 172L191 167.5L191 176.5Z" fill="#0b4f8a"/>
+  <path d="M484.8 172L473.8 176.5L473.8 167.5Z" fill="#0b4f8a"/>
+  <path class="ln" d="M492.8 172L572.4 172"/>
+  <path d="M484.8 172L495.8 167.5L495.8 176.5Z" fill="#0b4f8a"/>
+  <path d="M580.4 172L569.4 176.5L569.4 167.5Z" fill="#0b4f8a"/>
+  <text x="332.4" y="194" class="v n" text-anchor="middle">sd_slot_from_right</text>
+  <text x="332.4" y="212" class="s" text-anchor="middle">to the near side, model 53</text>
+  <text x="594.4" y="176" class="v n">sd_slot_width</text>
+  <text x="594.4" y="194" class="s">with a card in the slot, model 18.5</text>
+  <path class="x" d="M156 360L110 360"/>
+  <path class="x" d="M156 496.64L110 496.64"/>
+  <path class="ln" d="M125 368L125 488.64"/>
+  <path d="M125 360L120.5 371L129.5 371Z" fill="#0b4f8a"/>
+  <path d="M125 496.64L129.5 485.64L120.5 485.64Z" fill="#0b4f8a"/>
+  <text x="112" y="410" class="v n" text-anchor="end">display_</text>
+  <text x="112" y="429" class="v n" text-anchor="end">usb_from</text>
+  <text x="112" y="448" class="v n" text-anchor="end">_top</text>
+  <text x="112" y="466" class="s" text-anchor="end">model 24.4</text>
+  <path d="M675.6 713.36V727.36H742.8V713.36Z" stroke="#333" stroke-width="1.5" fill="#ffd9a8"/>
+  <path d="M709.2 653.36V743.36" stroke="#6b3fa0" stroke-width="5" fill="none"/>
+  <rect x="689.2" y="629.36" width="40" height="26" rx="0" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="681.2" y="647.36" class="s" text-anchor="end">socket for the SHT45’s wire</text>
+  <path class="x" d="M742.8 713.36L742.8 771.36"/>
+  <path class="x" d="M675.6 713.36L675.6 771.36"/>
+  <path class="x" d="M841.36 713.36L841.36 771.36"/>
+  <path class="ln" d="M750.8 759.36L833.36 759.36"/>
+  <path d="M742.8 759.36L753.8 754.86L753.8 763.86Z" fill="#0b4f8a"/>
+  <path d="M841.36 759.36L830.36 763.86L830.36 754.86Z" fill="#0b4f8a"/>
+  <path class="ln" d="M683.6 759.36L734.8 759.36"/>
+  <path d="M675.6 759.36L686.6 754.86L686.6 763.86Z" fill="#0b4f8a"/>
+  <path d="M742.8 759.36L731.8 763.86L731.8 754.86Z" fill="#0b4f8a"/>
+  <text x="746.8" y="783.36" class="v n">cable_gap_from_left</text>
+  <text x="746.8" y="801.36" class="s">near side, model 17.6</text>
+  <text x="663.6" y="763.36" class="v n" text-anchor="end">cable_gap_width</text>
+  <text x="663.6" y="781.36" class="s" text-anchor="end">model 12</text>
+</svg>

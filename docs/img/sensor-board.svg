@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" role="img" aria-label="SHT41 and SHT45 sensor boards">
+  <title>SHT41 and SHT45 sensor boards</title>
+  <desc>Length, width and thickness of the bare board</desc>
+  <style>
+    text { font-family: "DejaVu Sans", Verdana, Arial, sans-serif; font-size: 16px; fill: #222; }
+    .h { font-size: 22px; font-weight: bold; }
+    .v { font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 17px; font-weight: bold; }
+    .s { font-size: 14px; fill: #444; }
+    .n { fill: #0b4f8a; }
+    .d { fill: #b00020; }
+    .ln { stroke: #0b4f8a; stroke-width: 2; fill: none; }
+    .ld { stroke: #b00020; stroke-width: 3; fill: none; }
+    .x { stroke: #777; stroke-width: 1; stroke-dasharray: 5 3; fill: none; }
+  </style>
+  <rect width="1000" height="430" fill="#fff"/>
+  <text x="30" y="38" class="h">SHT41 and SHT45 sensor boards</text>
+  <text x="30" y="62" class="s">Measure all of them, and hold them by the edges. Don’t touch the small sensor chip.</text>
+  <rect x="200" y="120" width="260" height="200" rx="4" fill="#d8cdea" stroke="#333" stroke-width="1.5"/>
+  <rect x="310" y="200" width="36" height="36" rx="0" fill="#444" stroke="#333" stroke-width="1.5"/>
+  <text x="330" y="260" class="s" text-anchor="middle">sensor chip</text>
+  <path class="x" d="M200 320L200 365"/>
+  <path class="x" d="M460 320L460 365"/>
+  <path class="ln" d="M208 350L452 350"/>
+  <path d="M200 350L211 345.5L211 354.5Z" fill="#0b4f8a"/>
+  <path d="M460 350L449 354.5L449 345.5Z" fill="#0b4f8a"/>
+  <text x="330" y="374" class="v n" text-anchor="middle">sensor_length</text>
+  <text x="330" y="392" class="s" text-anchor="middle">longer side, model 13</text>
+  <path class="x" d="M200 120L155 120"/>
+  <path class="x" d="M200 320L155 320"/>
+  <path class="ln" d="M168 128L168 312"/>
+  <path d="M168 120L163.5 131L172.5 131Z" fill="#0b4f8a"/>
+  <path d="M168 320L172.5 309L163.5 309Z" fill="#0b4f8a"/>
+  <text x="156" y="220" class="v n" text-anchor="end">sensor_width</text>
+  <text x="156" y="238" class="s" text-anchor="end">model 10.64</text>
+  <text x="690" y="150" text-anchor="middle">from the side</text>
+  <rect x="560" y="210" width="260" height="20" rx="0" fill="#d8cdea" stroke="#333" stroke-width="1.5"/>
+  <rect x="670" y="196" width="36" height="14" rx="0" fill="#444" stroke="#333" stroke-width="1.5"/>
+  <path class="x" d="M820 210L870 210"/>
+  <path class="x" d="M820 230L870 230"/>
+  <path class="ln" d="M855 184L855 202M855 238L855 256"/>
+  <path d="M855 210L859.5 199L850.5 199Z" fill="#0b4f8a"/>
+  <path d="M855 230L850.5 241L859.5 241Z" fill="#0b4f8a"/>
+  <text x="855" y="282" class="v n" text-anchor="middle">sensor_thickness</text>
+  <text x="855" y="300" class="s" text-anchor="middle">bare board only, model 1.59</text>
+</svg>

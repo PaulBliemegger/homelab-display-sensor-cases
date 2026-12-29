@@ -6,15 +6,17 @@ Read `printing-agent-guide.md` before you change anything. It has the settings, 
 
 ## Correcting a fit
 
+`docs/measurement-guide.html` has fields for the readings and is made by `docs/build_measurement_page.py`. Run that again after changing `docs/measurement-guide.md` or `openscad/measurements.scad`. `docs/build_sheets.py` makes the reference sheets from the current models. The person may paste readings copied from that page.
+
 1. **Ask** which part is off, on which side, by how much, and for the caliper reading. Section 5 of the guide shows which value a problem points to. Don't guess a reading.
 2. **Change** that value in `openscad/measurements.scad`. Enter the plain reading, because the clearance is added automatically. Stay inside the range in `[ ]`. Change one cause at a time.
-3. **Export the test pieces** with `sh update_models.sh tests`. It overwrites the STL files and says which exports failed.
+3. **Export the test pieces** with `sh update_models.sh tests`, or only `wave1` (needs no electronics) or `wave2` (print only after measuring). It overwrites the STL files and says which exports failed.
 4. **Check** that nothing failed, then look at the whole case:
    `openscad --viewall --autocenter --imgsize=900,700 -o preview.png -D 'part="assembled"' openscad/tv.scad`
 5. **Log** the old value, new value and reason in `print-log.md`.
 6. **Let the person print the matching test piece** and wait for the result.
 7. **When it fits,** export the cases that use the value: `sh update_models.sh tv`, `cartridge`, `controller`, or several at once. The table "Which parts to export again" in section 6 of the guide shows which.
-8. **Slice again.** Plates in `sliced/` don't update themselves. Name the outdated ones in `print-log.md`, and slice the new STL files with the settings in section 3 of the guide before anyone prints them.
+8. **Slice again.** There are no sliced plates in this repository, and plates that the person has saved don't update themselves. Slice the new STL files with the settings in section 3 of the guide before anyone prints them.
 
 On a Mac, the command-line program is `/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD`. The script finds it there. On Windows, run the script in Git Bash and set `OPENSCAD` to the path of `openscad.exe` if it isn't found. That hasn't been tried.
 
