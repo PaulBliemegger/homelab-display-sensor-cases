@@ -25,7 +25,7 @@ Go from top to bottom. Tick a box with `[x]`, and fill in the empty cells.
 
 ### 2. Caliper readings, on 29 December
 
-The [measurement guide](docs/measurement-guide.md) has a drawing for each reading. "Range" is what the models were checked for. If a reading is outside it, ask the owner and don't enter a smaller number.
+The [measurement guide](docs/measurement-guide.md) has a drawing for each reading. `docs/measurement-guide.html` is the same guide with fields to type into. "Range" is what the models were checked for. If a reading is outside it, ask the owner and don't enter a smaller number.
 
 - [ ] USB cable unplugged, and the battery too if it has a plug. Calipers read zero when closed
 - [ ] Is a battery soldered to the XIAO's wires, or are you not sure? Then **no metal near the solder joints**, and don't measure `under_board` with calipers. Section 5 of the measurement guide says what to do instead
