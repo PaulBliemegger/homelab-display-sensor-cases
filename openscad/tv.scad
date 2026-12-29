@@ -77,6 +77,7 @@ module screen_frame() intersection() {             // walls around the display, 
 module sensor_corner() bx(X0-1, G1+4, -5, YB+1, ZB-1, CHIN+8);
 module sensor_corner_front() intersection() { front(); sensor_corner(); }
 module sensor_corner_back() intersection() { back(); sensor_corner(); }
+module sensor_clip() intersection() { front(); bx(SX-sensor_length/2-4.5, SX+sensor_length/2+4.5, -1, SY+2.2, 1, 17.4); }    // only the holder, low and quick to print
 function tv_depth() = YB;
 // for the fit card, outer face on the plate, the hole at the origin
 module knob_socket() { x = KNOBS[0]; translate([-x, ZK, 0]) face_down() intersection() { front(); bx(x-6, x+6, 0, FRONT+1.6, ZK-6, ZK+6); } }

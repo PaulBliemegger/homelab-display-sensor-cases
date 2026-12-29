@@ -107,6 +107,7 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 | 2. Hole gauge | open | |
 | 3. Cartridge floor | open | |
 | 4. XIAO corner: wires, plug, paperclip | open | |
+| 5. TV clip alone, `test_tv_clip`: snaps in, holds upside down, comes out again | open | |
 | 5. TV corner: SHT45, its wire and plug, screw | open | |
 | Fit card, 1 and 2: sensor holders | open | |
 
@@ -171,6 +172,7 @@ All of these are untested until someone has printed them.
 | 2026-12-29 | Rails of the TV and the plain frame | New value `rail_play` = 0.35, was fixed at 0.2 | Slot was only 0.2 wider than the board, likely too tight once printed |
 | 2026-12-29 | TV front | New holder for the SHT45: one end goes under a fixed lip, a clip snaps over the other, stops above and below | In the printed Cartridge the board was loose. Here nothing held the sensor at all, it could slide down or fall out |
 | 2026-12-29 | TV corner | New test piece, `test_tv_corner_front.stl` and `test_tv_corner_back.stl` | The SHT45, its wire and the TV's back had no test piece |
+| 2026-12-29 | TV clip | New test piece, `test_tv_clip.stl`, only the holder of the SHT45 | The corner is 28 high, too much just to try the clip |
 
 ## Sheets
 
