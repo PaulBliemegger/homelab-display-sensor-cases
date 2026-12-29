@@ -173,6 +173,7 @@ All of these are untested until someone has printed them.
 | 2026-12-29 | TV front | New holder for the SHT45: one end goes under a fixed lip, a clip snaps over the other, stops above and below | In the printed Cartridge the board was loose. Here nothing held the sensor at all, it could slide down or fall out |
 | 2026-12-29 | TV corner | New test piece, `test_tv_corner_front.stl` and `test_tv_corner_back.stl` | The SHT45, its wire and the TV's back had no test piece |
 | 2026-12-29 | TV clip | New test piece, `test_tv_clip.stl`, only the holder of the SHT45 | The corner is 28 high, too much just to try the clip |
+| 2026-12-29 | TV front, TV corner, TV clip | Bases of 1.5 under the SHT45 holder that bridge the air slots, holder 1 higher | The clip stood over an air slot and started in mid-air. Seen in the slicer |
 
 ## Sheets
 

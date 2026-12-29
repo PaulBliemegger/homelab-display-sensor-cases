@@ -13,6 +13,7 @@ Read `printing-agent-guide.md` before you change anything. It has the settings, 
 3. **Export the test pieces** with `sh update_models.sh tests`, or only `wave1` (needs no electronics) or `wave2` (print only after measuring). It overwrites the STL files and says which exports failed.
 4. **Check** that nothing failed, then look at the whole case:
    `openscad --viewall --autocenter --imgsize=900,700 -o preview.png -D 'part="assembled"' openscad/tv.scad`
+   After a change of shape, also run `python3 docs/check_floating.py <part>.stl 0.2`. The slicer's command line doesn't warn about parts that start in mid-air.
 5. **Log** the old value, new value and reason in `print-log.md`.
 6. **Let the person print the matching test piece** and wait for the result.
 7. **When it fits,** export the cases that use the value: `sh update_models.sh tv`, `cartridge`, `controller`, or several at once. The table "Which parts to export again" in section 6 of the guide shows which.
