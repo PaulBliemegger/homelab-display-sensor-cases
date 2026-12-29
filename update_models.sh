@@ -1,7 +1,7 @@
 #!/bin/sh
 # Exports parts from openscad/ straight over the STL files in this repository.
-# Usage: sh update_models.sh inserts|wave1|wave2|tests|tv|cartridge|controller|minimal|tiles|all
-# tests = both waves of test pieces and the insert test
+# Usage: sh update_models.sh inserts|screws|wave1|wave2|tests|tv|cartridge|controller|minimal|tiles|all
+# tests = both waves of test pieces, the insert test and the screw test
 cd "$(dirname "$0")" || exit 1
 OPENSCAD=${OPENSCAD:-openscad}
 [ -x /Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD ] && OPENSCAD=/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD
@@ -21,6 +21,8 @@ run() {
   case $1 in
     inserts)  # only the posts for the heat-set inserts, optional
       make test_parts insert_test     $t/test_inserts.stl ;;
+    screws)   # only holes and seats for the screws, optional
+      make test_parts screw_test      $t/test_screws.stl ;;
     wave1)    # needs no electronics
       make test_parts fit_card        $t/test_fit_card.stl
       make test_parts closure_box     $t/test_closure_box.stl
@@ -33,7 +35,7 @@ run() {
       make test_parts display_gauge   $t/test_display.stl
       make test_parts cartridge_floor $t/test_cartridge_floor.stl
       make test_parts xiao_wall_test  $t/test_xiao_wall.stl ;;
-    tests) run inserts; run wave1; run wave2 ;;
+    tests) run inserts; run screws; run wave1; run wave2 ;;
     tv)
       for p in front back handle keys plunger; do make tv $p retro/tv/$p.stl; done
       for p in rail knob foot; do make tv $p retro/tv/${p}_print_2.stl; done ;;
@@ -50,7 +52,7 @@ run() {
       make tile front_rows minimal/tile_b/front.stl
       for p in back dot; do for x in a b; do make tile $p minimal/tile_$x/$p.stl; done; done ;;
     all) for c in tests tv cartridge controller minimal tiles; do run $c; done ;;
-    *) echo "Usage: sh update_models.sh inserts|wave1|wave2|tests|tv|cartridge|controller|minimal|tiles|all"; exit 2 ;;
+    *) echo "Usage: sh update_models.sh inserts|screws|wave1|wave2|tests|tv|cartridge|controller|minimal|tiles|all"; exit 2 ;;
   esac
 }
 

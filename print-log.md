@@ -10,6 +10,7 @@ Go from top to bottom. Tick a box with `[x]`, and fill in the empty cells.
 
 - [ ] Get 6 heat-set inserts M3 × 5.7 × 4.6 and 6 countersunk screws M3 × 10 (DIN 7991) for the cases, and at least 2 more inserts for the tests
 - [ ] Optional: print `test_inserts` first, only the insert posts, to find the right hole or to practise
+- [ ] Optional: print `test_screws` too, to find the right seat and hole for the screws
 - [ ] Slice and print `test_fit_card`, `test_closure_box`, `test_closure_lid`, `test_plunger_coupon` and `test_plunger` from `test_parts_first/`
 - [ ] Print one each of `retro/tv/knob_print_2`, `retro/tv/foot_print_2` and `retro/controller/button_print_2`. They are real parts, keep them
 - [ ] Try them. Section 5 of the [guide](printing-agent-guide.md) says how
@@ -143,6 +144,7 @@ All of these are untested until someone has printed them.
 | 2026-12-27 | Screen frame, hole gauge | The frame is cut out of the TV's front: 17.2 tall, was 10.8, with the hole for the plunger and the full wall around the plug. The gauge has the pegs of the TV's back with their wider root | Same |
 | 2026-12-29 | Sliced plates, `test-guide.pdf` | All six old plates in `sliced/` are removed. The test guide is new and shows both waves | The plates had old parts, and the guide showed old test pieces |
 | 2026-12-29 | Insert test | New, optional: `test_inserts.stl`, the five insert posts of the fit card on a small plate | Quick to print, and good for practising |
+| 2026-12-29 | Screw test | New, optional: `test_screws.stl`, seats for heads of 6.2 to 7.0 and holes of 3.0 to 3.8 | The fit card has only one seat, in the size of the cases |
 
 ## Out of date
 

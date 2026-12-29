@@ -85,6 +85,7 @@ Files with `_print_2` in the name are needed twice, all others once. The retro s
 | Plate | Time | Filament |
 |---|---|---|
 | Insert test, optional: `test_inserts.stl` | 15 min | 6 g |
+| Screw test, optional: `test_screws.stl` | 16 min | 8 g |
 | Wave 1: five test pieces, one knob, button and foot | 1 h 15 min | 39 g |
 | Wave 2: five test pieces, the rail twice | about 1 h 25 min | about 44 g |
 | Sensor shells, bone | about 1 h 16 min | about 40 g |
@@ -93,7 +94,7 @@ Files with `_print_2` in the name are needed twice, all others once. The retro s
 | TV shells, bone | about 3 h 32 min | about 128 g |
 | Dark TV parts, black | about 33 min | about 16 g |
 
-The figures for the insert test and the two waves are from OrcaSlicer 2.5.3 with the settings above, everything on one plate and in one colour. For wave 2, a rough estimate was added, because the screen frame has become 2.7 taller since. The other five are from plates sliced before the changes of 27 December, so they are only a rough guide. Those old plates have been removed. Slice wave 2 only after measuring, and the cases only when the tests fit. After any change to a model, slice it again.
+The figures for the insert test, the screw test and the two waves are from OrcaSlicer 2.5.3 with the settings above, everything on one plate and in one colour. For wave 2, a rough estimate was added, because the screen frame has become 2.7 taller since. The other five are from plates sliced before the changes of 27 December, so they are only a rough guide. Those old plates have been removed. Slice wave 2 only after measuring, and the cases only when the tests fit. After any change to a model, slice it again.
 
 ## 4. Real parts and how sure each size is
 
@@ -135,6 +136,13 @@ All in `test_parts_first/`. They are cut out of the real cases, so a piece that 
 There are two waves. **Wave 1 needs no electronics,** print it at any time. **Print wave 2 only after measuring,** because its sizes come from the readings. Export the pieces with `sh update_models.sh wave1`, `wave2`, or `tests` for both.
 
 **Optional: inserts only.** `test_inserts.stl` has the same five posts as the bottom row of the fit card, on a plate of 72 × 21 mm. Print it to find the right hole before wave 1, or to practise. Try it like test A below. Export it with `sh update_models.sh inserts`, it is also part of `tests`.
+
+**Optional: screws only.** `test_screws.stl` is a plate of 89 × 36 mm, as thick as the lids under the screw heads (2.5). Push the screw in from the smooth side. Export it with `sh update_models.sh screws`, it is also part of `tests`.
+
+| Row | What changes | Good fit | Then set |
+|---|---|---|---|
+| **HEAD** | Width of the seat, 6.2 to 7.0. The hole is `screw_hole` | The smallest one where the head sits level or slightly below | `screw_head` |
+| **HOLE** | Hole for the shaft, 3.0 to 3.8. The seat is `screw_head` | The smallest one where the screw drops through without turning it | `screw_hole` |
 
 **Wave 1: printer, inserts, screws and moving parts.** You need at least two inserts and one M3 × 10 screw beyond the ones for the cases, or take the screw from those.
 
@@ -195,7 +203,7 @@ The models are OpenSCAD files in `openscad/`. With the default values, they give
 | `controller.scad` | Controller | `front`, `back`, `stand`, `dpad`, `button`, `pills` |
 | `tile.scad` | Both tiles | `front_fade` (tile A), `front_rows` (tile B), `back`, `dot` |
 | `minimal_frame.scad` | Plain display frame | `front`, `back`, `rail`, `foot_left`, `foot_right`, `dot`, `plunger` |
-| `test_parts.scad` | Test pieces | `fit_card`, `insert_test`, `closure_box`, `closure_lid`, `plunger_coupon`, `plunger`, `screen_frame`, `rail`, `display_gauge`, `cartridge_floor`, `xiao_wall_test` |
+| `test_parts.scad` | Test pieces | `fit_card`, `insert_test`, `screw_test`, `closure_box`, `closure_lid`, `plunger_coupon`, `plunger`, `screen_frame`, `rail`, `display_gauge`, `cartridge_floor`, `xiao_wall_test` |
 | `tools.scad`, `sensor_common.scad`, `display_common.scad` | Shared code | |
 
 **Steps**

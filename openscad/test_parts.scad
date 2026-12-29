@@ -1,10 +1,10 @@
 // TEST PIECES, print these first. Measurements are in measurements.scad.
 // Choose a part, press F6 (render), then F7 (export STL). Print rail twice.
-// insert_test is optional: only the posts for the heat-set inserts, to try them before wave 1 or to practise
+// Optional, before wave 1: insert_test, only the posts for the heat-set inserts. screw_test, only holes and seats for the screws
 // Wave 1 needs no electronics: fit_card, closure_box, closure_lid, plunger_coupon, plunger
 // Wave 2 only after measuring: screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test
 // Except for the card and the bars of the gauge, everything is cut out of the real cases, so it changes with them.
-part = "fit_card";   // [fit_card, insert_test, closure_box, closure_lid, plunger_coupon, plunger, screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test]
+part = "fit_card";   // [fit_card, insert_test, screw_test, closure_box, closure_lid, plunger_coupon, plunger, screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test]
 include <display_common.scad>
 include <sensor_common.scad>
 use <cartridge.scad>
@@ -57,8 +57,23 @@ module insert_test() {
   }
   for (i=[0:4]) txt(str(INSERT_HOLES[i], INSERT_HOLES[i] == 4 ? ".0" : ""), 3.8+i*14, 5, 4.4);
 }
+// Screws from below, as in the lids. Upper row: width of the seat for the head. Lower row: hole for the shaft. The other size is the one in measurements.scad
+SCREW_HEADS = [6.2, 6.4, 6.6, 6.8, 7.0];
+SCREW_HOLES = [3.0, 3.2, 3.4, 3.6, 3.8];
+module screw_test() {
+  function name(v) = str(v, v == floor(v) ? ".0" : "");
+  difference() {
+    linear_extrude(SEAT) offset(r=3, $fn=48) translate([3, 3]) square([83, 30]);
+    for (i=[0:4]) { translate([25+i*14, 24, 0]) screw_cut(head=SCREW_HEADS[i]); translate([25+i*14, 12, 0]) screw_cut(hole=SCREW_HOLES[i]); }
+  }
+  translate([0, 0, 0.1]) {
+    txt("HEAD", 2, 24, 4.4); txt("HOLE", 2, 12, 4.4);
+    for (i=[0:4]) { txt(name(SCREW_HEADS[i]), 20.8+i*14, 31.5, 4.4); txt(name(SCREW_HOLES[i]), 20.8+i*14, 4.5, 4.4); }
+  }
+}
 if (part == "fit_card") fit_card();
 if (part == "insert_test") insert_test();
+if (part == "screw_test") screw_test();
 if (part == "closure_box") top_down(console_height()) closure_box();
 if (part == "closure_lid") translate([0, 0, 2]) closure_lid();
 if (part == "plunger_coupon") translate([-KU, T0, 0]) face_down() plunger_coupon();
