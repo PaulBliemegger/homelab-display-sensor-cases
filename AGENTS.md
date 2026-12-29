@@ -14,7 +14,7 @@ Read `printing-agent-guide.md` before you change anything. It has the settings, 
 5. **Log** the old value, new value and reason in `print-log.md`.
 6. **Let the person print the matching test piece** and wait for the result.
 7. **When it fits,** export the cases that use the value: `sh update_models.sh tv`, `cartridge`, `controller`, or several at once. The table "Which parts to export again" in section 6 of the guide shows which.
-8. **Slice again.** Plates in `sliced/` don't update themselves. Name the outdated ones in `print-log.md`, and slice the new STL files with the settings in section 3 of the guide before anyone prints them.
+8. **Slice again.** There are no sliced plates in this repository, and plates that the person has saved don't update themselves. Slice the new STL files with the settings in section 3 of the guide before anyone prints them.
 
 On a Mac, the command-line program is `/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD`. The script finds it there. On Windows, run the script in Git Bash and set `OPENSCAD` to the path of `openscad.exe` if it isn't found. That hasn't been tried.
 

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- Source of test_parts_first/test-guide.pdf. Build it from the top folder with:
+     weasyprint docs/test-guide.html test_parts_first/test-guide.pdf
+     The text follows section 5 of printing-agent-guide.md. Change both together. -->
+<html lang="en"><head><meta charset="utf-8"><title>Test prints</title>
+<style>
+@page { size: A4; margin: 15mm 14mm 14mm; background: #f0b558;
+  @bottom-right { content: counter(page) " / " counter(pages); font: 9pt Barlow, sans-serif; color: #171d25 } }
+@page two { background: #7fb3b8 }
+body { font: 11.3pt/1.42 Barlow, "Helvetica Neue", Arial, sans-serif; color: #171d25; margin: 0 }
+.two { page: two; break-before: page }
+.new { break-before: page }
+h1 { font-size: 25pt; line-height: 1.1; margin: 0 0 3mm }
+h2 { font-size: 16pt; line-height: 1.2; margin: 0 0 1.5mm }
+p { margin: 0 0 2mm }
+ul { margin: 0 0 2mm; padding-left: 5mm }
+.test { display: flex; gap: 8mm; margin-top: 8mm; break-inside: avoid }
+.pic { width: 66mm; flex: none }
+.pic img { display: block; max-width: 66mm; max-height: 48mm; margin: 0 auto 4mm }
+.txt { flex: 1 }
+.box { border: 0.5mm solid #171d25; border-radius: 2mm; padding: 3mm 4mm 1.5mm; margin-top: 5mm; break-inside: avoid }
+.wide { display: block; max-width: 105mm; max-height: 58mm; margin: 4mm auto }
+</style></head><body>
+
+<section>
+<h1>Test prints, wave 1</h1>
+<p>Print these now. They need no electronics and no measurements. Together they take about 1 h 15 min and 39 g of filament.</p>
+<img class="wide" src="img/test-guide/wave1-overview.png" alt="">
+<p><b>Print one of each,</b> also of the files with “print_2” in the name:</p>
+<ul>
+<li>from <b>test_parts_first/</b>: test_fit_card, test_closure_box, test_closure_lid, test_plunger_coupon, test_plunger</li>
+<li>from <b>retro/tv/</b>: knob_print_2, foot_print_2</li>
+<li>from <b>retro/controller/</b>: button_print_2</li>
+</ul>
+<p>The knob, foot and button are real parts, so keep them.</p>
+<p><b>Settings:</b> PLA, 0.2 mm layers, 3 walls, 15% infill, no supports, scale 100%. Leave the parts lying as they are in the files.</p>
+<p><b>You also need</b> at least two M3 heat-set inserts (5.7 long, 4.6 wide) and one countersunk M3 × 10 screw.</p>
+<div class="box"><p><b>If something doesn’t fit,</b> write down the test, the side and roughly how many mm. Never scale a part. If everything is too tight, check the first layer, stringing and flow of the printer first.</p></div>
+</section>
+
+<section class="new">
+<div class="test" style="margin-top:0"><div class="pic"><img src="img/test-guide/fit-card.png" alt=""><img src="img/test-guide/fit-card-underside.png" alt=""></div>
+<div class="txt"><h2>A. Fit card</h2>
+<p><b>Print test_fit_card.stl</b></p>
+<p><b>Insert.</b> Melt one insert into the post marked 4.0, from above. It should go in straight, sit flush and not turn when you tighten a screw. Try another post only if it is too loose or too tight.</p>
+<p><b>S, K, B and F.</b> Turn the card over (lower picture) and work from the smooth side. Push the screw through S, and press the TV’s knob into K, the controller’s button into B and the TV’s foot into F. No glue.</p>
+<p><b>Good fit.</b> The screw’s head is level with the surface or slightly below. Knob, button and foot go in by hand and lie flat.</p>
+<p><b>If not.</b> Note which number suits the insert, and which letter is too tight or too loose.</p>
+<p><b>Later:</b> holder 1 is for the SHT45 and holder 2 for the SHT41. Each sensor should lie flat.</p></div></div>
+
+<div class="test"><div class="pic"><img src="img/test-guide/closure-box-and-lid.png" alt=""><img src="img/test-guide/closure-section-screw.png" alt=""></div>
+<div class="txt"><h2>B. Closure</h2>
+<p><b>Print test_closure_box.stl and test_closure_lid.stl</b></p>
+<p><b>Try this.</b> Melt an insert into the round post of the box and let it cool. Hold the lid tilted, put its hook over the ledge in the box, swing it shut and put in the screw. Open and close it a few times.</p>
+<p><b>Good fit.</b> The rim goes in without force, the hook holds, and the seam closes all around, also at the corner beside the USB opening.</p>
+<p><b>If not.</b> Note whether the rim is tight, the hook breaks or a corner stays open.</p></div></div>
+
+<div class="test"><div class="pic"><img src="img/test-guide/plunger-coupon.png" alt="" style="max-height:40mm"><img src="img/test-guide/plunger-coupon-section.png" alt=""></div>
+<div class="txt"><h2>C. Plunger</h2>
+<p><b>Print test_plunger_coupon.stl and test_plunger.stl</b></p>
+<p><b>Try this.</b> Push the plunger through the hole from the inside, the end with the sloped edges first. The inside is the side with the wider pocket.</p>
+<p><b>Good fit.</b> It slides freely, falls back by its own weight or a light touch, and can’t pass through to the outside.</p>
+<p><b>If not.</b> Remove any stringing and try again. Then note where it sticks.</p></div></div>
+</section>
+
+<section class="two">
+<h1>Test prints, wave 2</h1>
+<div class="box" style="margin-top:0"><p><b>Stop: measure first.</b> The sizes of these parts come from the caliper readings. Enter the readings in openscad/measurements.scad, run “sh update_models.sh tests”, and only then slice and print. docs/measurement-guide.md shows how to measure.</p></div>
+<img class="wide" src="img/test-guide/wave2-overview.png" alt="">
+<p><b>Print from test_parts_first/:</b> test_screen_frame, test_rail_print_2 <b>(twice)</b>, test_display, test_cartridge_floor and test_xiao_wall. Print test_plunger again if button_height, glass_height or display_board_height has changed. About 1 h 25 min and 44 g, with the same settings as wave 1.</p>
+<p><b>Be careful with the electronics.</b> The display’s glass and board are two loose pieces on a thin flat cable, so never pull on it. Never press, bend or clamp a battery.</p>
+<p>The two rails and the cartridge floor are real parts. Keep them if they fit.</p>
+</section>
+
+<section class="two">
+<div class="test" style="margin-top:0"><div class="pic"><img src="img/test-guide/screen-frame.png" alt=""></div>
+<div class="txt"><h2>1. Screen frame</h2>
+<p><b>Print test_screen_frame.stl once, test_rail_print_2.stl twice.</b> Use the plunger from test C, or the new one.</p>
+<p><b>Try this.</b> Unplug the display and keep the flat cable folded as it is. Put the plunger into the frame’s top wall from the inside. Slide one rail onto each long edge of the board, flat side towards the glass. Hold the plunger outwards and lay everything into the frame, glass first. Plug in the USB cable.</p>
+<p><b>Good fit.</b> The rails go on without force. The glass lies flat and nothing covers the picture. The plug goes in all the way. With the frame upright, the plunger sticks out by about 1 mm, and the button clicks and pushes it back.</p>
+<p><b>If not.</b> Stop if the flat cable pulls tight. Note where it is tight, or which side rubs.</p></div></div>
+<div class="box"><p><b>Check the glass before you screw a TV together.</b> With everything in the frame, measure with the depth rod from the frame’s rim down to the back of the rails, at both ends of both rails. Stay off the two shallow notches in the rim. Beside each spot, also measure the height of the printed frame. Height minus depth must not be more than <b>stack + 3.5</b>, so 10.5 mm with a stack of 7.0. If it is more, don’t screw the TV together with these values.</p></div>
+<div class="test"><div class="pic"><img src="img/test-guide/display-gauge.png" alt=""></div>
+<div class="txt"><h2>2. Hole gauge</h2>
+<p><b>Print test_display.stl</b></p>
+<p><b>Try this.</b> Hold it against the back of the board, with the three pegs over the three holes.</p>
+<p><b>Good fit.</b> All pegs drop in, and the USB port sits between the two small walls.</p>
+<p><b>If not.</b> Note which peg misses, in which direction, and by roughly how much.</p></div></div>
+</section>
+
+<section class="two">
+<div class="test" style="margin-top:0"><div class="pic"><img src="img/test-guide/cartridge-floor.png" alt=""></div>
+<div class="txt"><h2>3. Cartridge floor</h2>
+<p><b>Print test_cartridge_floor.stl</b></p>
+<p><b>Try this.</b> Lay the battery, the XIAO and the SHT41 in their places. The XIAO’s USB port points to the back edge.</p>
+<p><b>Good fit.</b> The battery lies flat between its ribs, the board rests on its four posts, and the sensor sits in its tray.</p>
+<p><b>If not.</b> Never press on the battery. Note which part is too tight or too loose.</p></div></div>
+<div class="test"><div class="pic"><img src="img/test-guide/xiao-wall-test.png" alt=""><img src="img/test-guide/xiao-wall-test-on-floor.png" alt=""></div>
+<div class="txt"><h2>4. XIAO corner</h2>
+<p><b>Print test_xiao_wall.stl.</b> It sits on the floor from test 3.</p>
+<p><b>Try this.</b> Lay the XIAO with its soldered wires into the floor. If the battery is already soldered on, lay it loosely in its place, and let nothing press on it. Otherwise leave it out. Put the corner over the board and hold it by hand. Plug in the real USB-C cable, and push a paperclip gently into the reset hole.</p>
+<p><b>Good fit.</b> The corner sits flat on the floor, the wires have room under the board, the plug goes in all the way, and the paperclip finds the button.</p>
+<p><b>If not.</b> Note whether the corner stays up, the plug stops early or the paperclip misses.</p></div></div>
+<div class="box"><p><b>Which value to correct</b> for each problem is in section 5 of printing-agent-guide.md. Write the results into print-log.md.</p>
+<p><b>Not covered by any test:</b> the inside of the controller, the TV’s back, the place of the SHT45 in the TV, and the height of the battery. Try those with care on the finished parts, and don’t force them shut.</p></div>
+</section>
+</body></html>

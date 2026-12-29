@@ -140,22 +140,14 @@ All of these are untested until someone has printed them.
 | 2026-12-27 | Test pieces | Two waves. New: closure box and lid, plunger with a piece of the TV's wall, XIAO corner. Click box and lid are gone, so the clicks of the plain set have no test piece | The tests should match the screws and the plunger |
 | 2026-12-27 | Fit card | Insert holes 3.6, 3.8, 4.0, 4.2, 4.4, were 3.2, 3.6, 4.0, 4.2, 4.4. New: S, K, B, F for screw head, knob, button and foot. Openings A and B are gone | Same |
 | 2026-12-27 | Screen frame, hole gauge | The frame is cut out of the TV's front: 17.2 tall, was 10.8, with the hole for the plunger and the full wall around the plug. The gauge has the pegs of the TV's back with their wider root | Same |
+| 2026-12-29 | Sliced plates, `test-guide.pdf` | All six old plates in `sliced/` are removed. The test guide is new and shows both waves | The plates had old parts, and the guide showed old test pieces |
 
 ## Out of date
 
-None of these files match the models any more. Don't print the plates. Slice them again, and make the sheets again, only when all tests fit, because the readings change the parts once more.
+None of these sheets match the models any more. Make them again only when all tests fit, because the readings change the parts once more. The old sliced plates have been removed.
 
 | File | What is wrong with it | Replace with |
 |---|---|---|
-| **Sliced plates** | | |
-| `sliced/print_first/1_test_parts_black.3mf` | Old test pieces, all of it except the rails. The floor has no screw hole and no hook | Two plates, wave 1 now and wave 2 after measuring |
-| `sliced/after_the_tests/2_sensor_shells_bone.3mf` | Cartridge, controller front and back. Old shells have no holes for inserts and screws | Same parts, new STL files |
-| `sliced/after_the_tests/3_sensor_dark_parts_black.3mf` | Console, cross, and the single pills. The floor isn't on it | New STL files, `pills.stl` once instead of the two single pills. The floor from test 3 can be kept if it fits |
-| `sliced/after_the_tests/4_accents_white.3mf` | The controller buttons' pegs are too long for the new holes. The cartridge's keys are old. The TV's plunger is missing | New STL files, plus `retro/tv/plunger.stl` |
-| `sliced/after_the_tests/5_tv_shells_bone_PROVISIONAL.3mf` | TV front and back: screws instead of clicks, plunger, pegs, air slots | Same parts, new STL files |
-| `sliced/after_the_tests/6_tv_dark_parts_black_PROVISIONAL.3mf` | The handle's pegs are too wide for the new slots | Same parts, new STL files |
-| **Sheets** | | |
-| `test_parts_first/test-guide.pdf` | Old test pieces on one plate. The two waves, closure, plunger and XIAO corner are missing | New sheet. Until then, section 5 of `printing-agent-guide.md` |
 | `retro/tv/reference-sheet.pdf` | Handle, pegs in the back, button on top and its assembly, air slots in the floor. Says that the back clicks on and screws are optional | New sheet. Until then, section 8 of the guide |
 | `retro/cartridge/reference-sheet.pdf` | Label recess, grooves, reset tube, battery pads, place of the keys, screw and hook instead of clicks | The same |
 | `retro/controller/reference-sheet.pdf` | Pills on a bar, closed holes, battery pads, screws instead of clicks | The same |

@@ -4,13 +4,13 @@ A small TV for an e-paper display, and a game cartridge and a controller for two
 
 ## Start here
 
-The test parts come in two waves. Slice them yourself with the settings in section 3 of the [guide](printing-agent-guide.md). The old plate `sliced/print_first/1_test_parts_black.3mf` is out of date, don't print it.
+The test parts come in two waves. Slice them yourself with the settings in section 3 of the [guide](printing-agent-guide.md). [`test-guide.pdf`](test_parts_first/test-guide.pdf) shows every test with pictures.
 
 1. **Wave 1, now, without any electronics** (about 1 h 15 min, 39 g): from `test_parts_first/` the files `test_fit_card`, `test_closure_box`, `test_closure_lid`, `test_plunger_coupon` and `test_plunger`. Also one each of `retro/tv/knob_print_2`, `retro/tv/foot_print_2` and `retro/controller/button_print_2`, which are real parts you can keep. You need at least two heat-set inserts and one screw.
 2. **Measure** the real electronics. The [measurement guide](docs/measurement-guide.md) shows where to put the calipers. Write the readings into the checklist in [`print-log.md`](print-log.md). Correct `openscad/measurements.scad` and run `sh update_models.sh tests`. Your AI agent can do that, see below.
 3. **Wave 2, only after measuring** (about 1 h 25 min, 44 g): `test_screen_frame`, `test_rail_print_2` (twice), `test_display`, `test_cartridge_floor` and `test_xiao_wall`. Print `test_plunger` again if its measurements have changed.
-4. Try the parts as described in section 5 of the guide. If something doesn't fit, correct the measurement, not the scale.
-5. Slice the STL files in `retro/` again and print them. The plates in `sliced/after_the_tests/` are out of date, see [`print-log.md`](print-log.md). The owner does the gluing.
+4. Try the parts as shown in `test-guide.pdf`. Section 5 of the guide has more detail. If something doesn't fit, correct the measurement, not the scale.
+5. When all tests fit, slice the STL files in `retro/` and print them. The owner does the gluing.
 
 The TV's handle is decoration. Don't carry the TV by it.
 
@@ -24,8 +24,7 @@ The TV's button on top is a loose part, `plunger.stl`. It goes in from the insid
 |---|---|
 | `retro/` | The chosen cases as STL files. Print files with `_print_2` in the name twice, all others once |
 | `minimal/` | A plainer alternative. Only print it if the owner asks |
-| `test_parts_first/` | Test pieces for both waves. `test-guide.pdf` in there still shows the old ones |
-| `sliced/` | Plates, one colour each. The file name says which. All are out of date |
+| `test_parts_first/` | Test pieces for both waves, and `test-guide.pdf` with pictures |
 | `openscad/` | The models with variables. All sizes are in `measurements.scad` |
 | `update_models.sh` | Exports the STL files again after a change |
 | `docs/measurement-guide.md` | What to measure and how, with drawings |

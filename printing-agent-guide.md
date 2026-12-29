@@ -80,20 +80,19 @@ Files with `_print_2` in the name are needed twice, all others once. The retro s
 - **Longest bridges:** about 15 mm over the TV's plug opening, about 10 mm over the USB slots of the sensor cases. The lower edge of the Cartridge's label recess (32 mm wide) and of its grip grooves would print as a ceiling, so both slope at 45°.
 - **Watch the first layers**, because nothing has been printed yet.
 
-**Plates and estimates,** by OrcaSlicer. The sliced files are in `sliced/`.
+**Plates and estimates,** by OrcaSlicer. There are no sliced files in this repository. Slice the STL files yourself, one plate per colour.
 
 | Plate | Time | Filament |
 |---|---|---|
-| 1 Test parts, black (old pieces) | 1 h 42 min | 56 g |
-| Wave 1, not in `sliced/`: five test pieces, one knob, button and foot | 1 h 15 min | 39 g |
-| Wave 2, not in `sliced/`: five test pieces, the rail twice | about 1 h 25 min | about 44 g |
-| 2 Sensor shells, bone | 1 h 16 min | 40 g |
-| 3 Dark sensor parts, black, without the floor | 59 min | 32 g |
-| 4 Accents, white | 10 min | 3 g |
-| 5 TV shells, bone | 3 h 32 min | 128 g |
-| 6 Dark TV parts, black | 33 min | 16 g |
+| Wave 1: five test pieces, one knob, button and foot | 1 h 15 min | 39 g |
+| Wave 2: five test pieces, the rail twice | about 1 h 25 min | about 44 g |
+| Sensor shells, bone | about 1 h 16 min | about 40 g |
+| Dark sensor parts, black, without the floor | about 59 min | about 32 g |
+| Accents, white | about 10 min | about 3 g |
+| TV shells, bone | about 3 h 32 min | about 128 g |
+| Dark TV parts, black | about 33 min | about 16 g |
 
-**All plates are out of date.** The models have changed since they were sliced, so slice the new STL files before printing them, see `print-log.md`. Times and filament of plates 1 to 6 are from the old plates. Don't print plate 1: it has the old test pieces. Slice the two waves in section 5 instead. Their figures are from OrcaSlicer 2.5.3 with the settings above, everything on one plate and in one colour. For wave 2, a rough estimate was added, because the screen frame has become 2.7 taller since. Plates 5 and 6 are also provisional until tests 1 and 2 of wave 2 fit. After any change to a model, the matching sliced files are out of date.
+The figures for the two waves are from OrcaSlicer 2.5.3 with the settings above, everything on one plate and in one colour. For wave 2, a rough estimate was added, because the screen frame has become 2.7 taller since. The other five are from plates sliced before the changes of 27 December, so they are only a rough guide. Those old plates have been removed. Slice wave 2 only after measuring, and the cases only when the tests fit. After any change to a model, slice it again.
 
 ## 4. Real parts and how sure each size is
 
@@ -130,7 +129,7 @@ The variable names are from `openscad/measurements.scad`.
 
 ## 5. Test pieces and what each result means
 
-All in `test_parts_first/`. They are cut out of the real cases, so a piece that fits says something about the case. Only the plate of the fit card, its insert posts and sensor holders, and the bars and port walls of the hole gauge are drawn separately. `test-guide.pdf` still shows the old pieces, so use the tables here.
+All in `test_parts_first/`. They are cut out of the real cases, so a piece that fits says something about the case. Only the plate of the fit card, its insert posts and sensor holders, and the bars and port walls of the hole gauge are drawn separately. `test-guide.pdf` shows the same tests with pictures. The tables here also say which value to correct. The PDF is made from `docs/test-guide.html`, so change both together.
 
 There are two waves. **Wave 1 needs no electronics,** print it at any time. **Print wave 2 only after measuring,** because its sizes come from the readings. Export the pieces with `sh update_models.sh wave1`, `wave2`, or `tests` for both.
 
