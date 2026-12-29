@@ -5,7 +5,8 @@ For the person holding the calipers. It shows what to measure, where to put the 
 - **All sizes are in millimetres.** Write down one decimal place, two if your calipers show them.
 - **Write down what the calipers show.** The files add the room around each part. The only exceptions are the two values for the [USB plug](#the-plug-of-the-usb-cable).
 - **"Model"** in the drawings is the value the files use now. Many of them come from photos, so a different reading is normal.
-- **What needs measuring first:** the test pieces of wave 2 and all cases. Wave 1 needs no electronics, so print it before.
+- **Already measured on 29 December:** battery, XIAO and SHT41 (sections 4 to 6). Their drawings show the readings. **Still open:** the whole display (sections 1 to 3) and the SHT45.
+- **What needs measuring first:** the TV and the test pieces of wave 2.
 - **The drawings aren't to scale.** Never measure in them.
 
 ## Don't break anything

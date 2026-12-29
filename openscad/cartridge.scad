@@ -126,5 +126,5 @@ module out(p) {
   if (p == "label_cat") translate([0, 0, cy0+0.2+RECESS]) back_down(0) label_cat();
   if (p == "keys") back_down(-dy+w+1.6) keys();
 }
-if (part == "assembled") { color("dimgray") { cartridge_floor(); console(); label(); } color("wheat") cartridge(); color("tomato") keys(); }
+if (part == "assembled") { color("dimgray") { cartridge_floor(); console(); label_plate(); } color("wheat") cartridge(); color("white") { keys(); label_cat(); } }
 else out(part);

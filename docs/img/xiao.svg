@@ -41,13 +41,13 @@
   <path d="M520 170L515.5 181L524.5 181Z" fill="#0b4f8a"/>
   <path d="M520 464L524.5 453L515.5 453Z" fill="#0b4f8a"/>
   <text x="535" y="317" class="v n">board_length</text>
-  <text x="535" y="335" class="s">without the USB port, model 21.0</text>
+  <text x="535" y="335" class="s">without the USB port, model 21.07</text>
   <path class="x" d="M417.6 149L560 149"/>
   <path class="ln" d="M548 123L548 141M548 178L548 196"/>
   <path d="M548 149L552.5 138L543.5 138Z" fill="#0b4f8a"/>
   <path d="M548 170L543.5 181L552.5 181Z" fill="#0b4f8a"/>
   <text x="568" y="156" class="v n">usb_sticks_out</text>
-  <text x="568" y="174" class="s">board edge to the front of the port, model 1.5</text>
+  <text x="568" y="174" class="s">board edge to the front of the port, model 1.94</text>
   <path class="x" d="M291.6 149L291.6 100"/>
   <path class="x" d="M417.6 149L417.6 100"/>
   <path class="ln" d="M299.6 112L409.6 112"/>
@@ -70,7 +70,7 @@
   <path d="M182 616L177.5 627L186.5 627Z" fill="#0b4f8a"/>
   <path d="M182 680L186.5 669L177.5 669Z" fill="#0b4f8a"/>
   <text x="168" y="646" class="v n" text-anchor="end">usb_height</text>
-  <text x="168" y="664" class="s" text-anchor="end">model 3.2</text>
+  <text x="168" y="664" class="s" text-anchor="end">model 3.25</text>
   <path class="x" d="M650 680L715 680"/>
   <path class="x" d="M650 704L715 704"/>
   <path class="x" d="M620 753L715 753"/>
@@ -78,7 +78,7 @@
   <path d="M700 680L704.5 669L695.5 669Z" fill="#0b4f8a"/>
   <path d="M700 704L695.5 715L704.5 715Z" fill="#0b4f8a"/>
   <text x="720" y="670" class="v n">board_thickness</text>
-  <text x="720" y="688" class="s">bare board, model 1.2</text>
+  <text x="720" y="688" class="s">bare board, model 1.25</text>
   <path class="ld" d="M670 712L670 745"/>
   <path d="M670 704L665.5 715L674.5 715Z" fill="#b00020"/>
   <path d="M670 753L674.5 742L665.5 742Z" fill="#b00020"/>

@@ -6,7 +6,7 @@ Read `printing-agent-guide.md` before you change anything. It has the settings, 
 
 ## Correcting a fit
 
-`docs/measurement-guide.html` has fields for the readings and is made by `docs/build_measurement_page.py`. Run that again after changing `docs/measurement-guide.md` or `openscad/measurements.scad`. The person may paste readings copied from that page.
+`docs/measurement-guide.html` has fields for the readings and is made by `docs/build_measurement_page.py`. Run that again after changing `docs/measurement-guide.md` or `openscad/measurements.scad`. `docs/build_sheets.py` makes the reference sheets from the current models. The person may paste readings copied from that page.
 
 1. **Ask** which part is off, on which side, by how much, and for the caliper reading. Section 5 of the guide shows which value a problem points to. Don't guess a reading.
 2. **Change** that value in `openscad/measurements.scad`. Enter the plain reading, because the clearance is added automatically. Stay inside the range in `[ ]`. Change one cause at a time.

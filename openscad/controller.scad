@@ -110,5 +110,5 @@ module out(p) {
   if (p == "button") translate([0, 0, 3.5]) face_down() button(0, 0);
   if (p == "pills") back_down(t+1.6) pills();
 }
-if (part == "assembled") { lean() { color("wheat") { front(); back(); } color("tomato") for (p=BQ) button(p[0], p[1]); color("dimgray") { dpad(); pills(); } } color("dimgray") stand(); }
+if (part == "assembled") { lean() { color("wheat") { front(); back(); } color("white") for (p=BQ) button(p[0], p[1]); color("dimgray") { dpad(); pills(); } } color("dimgray") stand(); }
 else out(part);

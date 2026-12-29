@@ -1,6 +1,6 @@
 # Print log
 
-The first two test pieces were printed on 29 December, `test_inserts` and `test_screws`. No case part has been printed yet.
+The first two test pieces were printed on 29 December, `test_inserts` and `test_screws`. No case part has been printed yet. The Cartridge comes first.
 
 ## Checklist for 29 December
 
@@ -9,16 +9,16 @@ Go from top to bottom. Tick a box with `[x]`, and fill in the empty cells.
 ### 1. Wave 1, before 29 December, no electronics needed
 
 - [ ] Get 6 heat-set inserts M3 × 5.7 × 4.6 and 6 countersunk screws M3 × 10 (DIN 7991) for the cases, and at least 2 more inserts for the tests
-- [ ] Optional: print `test_inserts` first, only the insert posts, to find the right hole or to practise
-- [ ] Optional: print `test_screws` too, to find the right seat and hole for the screws
+- [x] Optional: print `test_inserts` first, only the insert posts, to find the right hole or to practise
+- [x] Optional: print `test_screws` too, to find the right seat and hole for the screws
 - [ ] Slice and print `test_fit_card`, `test_closure_box`, `test_closure_lid`, `test_plunger_coupon` and `test_plunger` from `test_parts_first/`
 - [ ] Print one each of `retro/tv/knob_print_2`, `retro/tv/foot_print_2` and `retro/controller/button_print_2`. They are real parts, keep them
 - [ ] Try them. Section 5 of the [guide](printing-agent-guide.md) says how
 
 | Test | Result | What was off: side and mm |
 |---|---|---|
-| A. Fit card: insert, which number fits | open | |
-| A. Fit card, S: screw head level | open | |
+| A. Fit card: insert, which number fits | **4.2**, tried on `test_inserts` | |
+| A. Fit card, S: screw head level | **6.4**, hole **3.2**, tried on `test_screws` | |
 | A. Fit card, K, B, F: knob, button, foot | open | |
 | B. Closure box and lid: rim, hook, screw | open | |
 | C. Plunger in its piece of wall | open | |
@@ -109,7 +109,7 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 ### 5. When all tests fit
 
 - [ ] Run `sh update_models.sh tv cartridge controller`
-- [ ] Slice the retro parts again, see "Out of date" below. Print the Controller's front and back first, because no test piece covers its inside
+- [ ] Slice the retro parts again. Print the Controller's front and back first, because no test piece covers its inside
 - [ ] Try them with the electronics before anything is glued. The back must close by hand, don't force it and don't pull it shut with the screws
 - [ ] Print the rest. The TV's back with its screws, and the holder and opening for the SHT45, have no test piece either, so try them with the same care
 - [ ] Melt in all six inserts **before** a battery goes into a case
@@ -159,16 +159,9 @@ All of these are untested until someone has printed them.
 | 2026-12-29 | Cartridge label | Also in two parts, `label_plate.stl` and `label_cat.stl`. `label.stl` stays | Two colours without changing the filament |
 | 2026-12-29 | Foot test | New, optional: `test_cartridge_foot.stl`, the lowest part of the cartridge | Shows whether the cartridge goes into the console before it is printed in its own colour |
 
-## Out of date
+## Sheets
 
-None of these sheets match the models any more. Make them again only when all tests fit, because the readings change the parts once more. The old sliced plates have been removed.
-
-| File | What is wrong with it | Replace with |
-|---|---|---|
-| `retro/tv/reference-sheet.pdf` | Handle, pegs in the back, button on top and its assembly, air slots in the floor. Says that the back clicks on and screws are optional | New sheet. Until then, section 8 of the guide |
-| `retro/cartridge/reference-sheet.pdf` | Label recess, grooves, reset tube, battery pads, place of the keys, screw and hook instead of clicks | The same |
-| `retro/controller/reference-sheet.pdf` | Pills on a bar, closed holes, battery pads, screws instead of clicks | The same |
-| `minimal/display_minimal/reference-sheet.pdf` | Button on top and its assembly. Root of the pegs in the back, a small detail | New sheet, only if the plain set is printed |
+The reference sheets of the TV, Cartridge, Controller and plain display frame were made new on 29 December with `python3 docs/build_sheets.py`. Run it again after a change of shape or size. The test guide comes from `docs/test-guide.html`, the measurement page from `docs/build_measurement_page.py`. The sheets of tile A and B are the old ones: the tiles are now 50.5 wide instead of 50, the rest still applies.
 
 ## Prints
 

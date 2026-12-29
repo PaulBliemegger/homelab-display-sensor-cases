@@ -2,7 +2,7 @@
 
 For the AI assistant of the person who prints, measures and adjusts these parts. It covers the models, the slicer settings, the test pieces and how to correct a bad fit. The electronics' firmware and home network are the owner's part and aren't needed here.
 
-- **As of:** 27 December 2026. **Nothing has been printed yet.** All fits are checked on the computer only.
+- **As of:** 29 December 2026. **No case has been printed yet.** Two test pieces have, `test_inserts` and `test_screws`: insert hole 4.2, screw head 6.4, screw hole 3.2. Battery, XIAO and SHT41 are measured, the display and the SHT45 aren't. **The Cartridge is printed first.** All other fits are checked on the computer only.
 - **File paths** are relative to the folder this file is in.
 - **All sizes are in millimetres.** Answer in the language of the person you're helping. The comments in `openscad/measurements.scad` are in English and German.
 
@@ -24,8 +24,8 @@ One display and two room sensors for temperature and humidity.
 | Case | Contents | Finished size | Folder |
 |---|---|---|---|
 | **TV** | LilyGo T5 4.7" Plus e-paper display, V2.4 with touch glass. Runs on USB | 142 wide, 123 tall with handle and feet | `retro/tv` |
-| **Cartridge** on a small console | XIAO ESP32C6 board, 500 mAh battery, SHT41 sensor | 70 × 46 × 55 | `retro/cartridge` |
-| **Controller** on a stand | The same electronics as the Cartridge | 92 × 50 × 17, 57 tall on its stand | `retro/controller` |
+| **Cartridge** on a small console | XIAO ESP32C6 board, 500 mAh battery, SHT41 sensor | 70.5 × 47.2 × 55 | `retro/cartridge` |
+| **Controller** on a stand | The same electronics as the Cartridge | 92.5 × 50.7 × 17, 57 tall on its stand | `retro/controller` |
 
 `minimal/` holds a plainer alternative for the same electronics: `tile_a` and `tile_b` (50 × 50 × 16 each) and `display_minimal` (127 × 85). The retro set is the chosen one, so print the plain set only if asked.
 
@@ -43,21 +43,21 @@ Files with `_print_2` in the name are needed twice, all others once. The retro s
 | `retro/tv/plunger.stl` | 7.2 × 5.7 × 2.8 | white | on its flat side. The loose button on top |
 | `retro/tv/knob_print_2.stl` | 13.2 × 12.6 × 9 | black | face down, peg up |
 | `retro/tv/foot_print_2.stl` | 18 × 34 × 7.6 | black | peg up |
-| `retro/cartridge/floor.stl` | 70 × 46 × 14.3 | black | flat |
-| `retro/cartridge/console.stl` | 70 × 46 × 15 | black | upside down, open side up |
+| `retro/cartridge/floor.stl` | 70.5 × 47.2 × 14.3 | black | flat |
+| `retro/cartridge/console.stl` | 70.5 × 47.2 × 15 | black | upside down, open side up |
 | `retro/cartridge/cartridge.stl` | 40 × 17.5 × 40.1 | bone | upside down, opening up |
 | `retro/cartridge/label.stl` | 31 × 27 × 2.2 | black | picture up. Or the two parts below instead |
 | `retro/cartridge/label_plate.stl` | 31 × 27 × 2.2 | black | recess up |
 | `retro/cartridge/label_cat.stl` | 18.9 × 16.8 × 1.4 | white or bone | flat. Glue it into the recess of the plate |
 | `retro/cartridge/keys.stl` | 22.8 × 7.4 × 5.3 | white | keys up |
-| `retro/controller/front.stl` | 92 × 50 × 15 | bone | face down |
-| `retro/controller/back.stl` | 92 × 50 × 10.6 | bone | ribs up |
+| `retro/controller/front.stl` | 92.5 × 50.7 × 15 | bone | face down |
+| `retro/controller/back.stl` | 92.5 × 50.7 × 10 | bone | ribs up |
 | `retro/controller/stand.stl` | 48 × 46 × 28 | black | upright |
 | `retro/controller/dpad.stl` | 24.8 × 24.8 × 4.7 | black | face down, pegs up |
 | `retro/controller/button_print_2.stl` | 12 × 12 × 4.6 | white | face down, peg up |
 | `retro/controller/pills.stl` | 13.4 × 13.4 × 5.5 | black | pills up. Both sit on one bar |
 
-- The reference sheets still show the small keys and buttons in red. White is the current choice. The controller's sheet also still shows two single pills with pegs, and holes that go through the front. `print-log.md` lists what else is out of date.
+- The colours of small keys and buttons are a choice. White is the current one.
 - `test_cartridge_floor.stl` is the same part as `floor.stl`, and `test_rail_print_2.stl` the same as the TV's rail. If the test prints fit, keep them and don't print those parts again.
 - Each folder has a `reference-sheet.pdf` with pictures and assembly steps.
 
@@ -80,7 +80,7 @@ Files with `_print_2` in the name are needed twice, all others once. The retro s
 - **Material:** ordinary PLA. The TV's and controller's fronts lie face down, so their faces take on the texture of the plate.
 - **Cat label:** plain black works, because the cat stands out by 1 mm. For a cat in another colour, print `label_plate.stl` and `label_cat.stl` instead and glue the cat into the recess, or pause `label.stl` at 1.2 mm and change the filament.
 - **Longest bridges:** about 15 mm over the TV's plug opening, about 10 mm over the USB slots of the sensor cases. The lower edge of the Cartridge's label recess (32 mm wide) and of its grip grooves would print as a ceiling, so both slope at 45°.
-- **Watch the first layers**, because nothing has been printed yet.
+- **Watch the first layers**, because no case has been printed yet.
 
 **Plates and estimates,** by OrcaSlicer. There are no sliced files in this repository. Slice the STL files yourself, one plate per colour.
 
@@ -104,13 +104,13 @@ The variable names are from `openscad/measurements.scad`.
 
 | Part | Size in the models | Variables | Source | Certainty |
 |---|---|---|---|---|
-| Battery, type 902030, 500 mAh | 32 × 20 × 9 | `battery_length`, `_width`, `_height` | Owner's figures. The shop lists 30 × 20 × 9 | Good. Measure the thickest spot, and the length including the taped end |
+| Battery, type 902030, 500 mAh | 32.5 × 20.05 × 9 | `battery_length`, `_width`, `_height` | Measured on 29 December: 32.5 at the corners, 20.05, thickest spot 8.91 | Good for the measured battery. Measure every other one too |
 | Free room above the battery | 1.5 | `battery_top_gap` | Design choice, so that a thicker or swollen battery isn't squeezed. Cartridge and Controller only | Not smaller than 1.5 |
-| XIAO ESP32C6, no pins | 21 × 17.8 × 1.2, USB port sticks out 1.5 | `board_length`, `_width`, `_thickness`, `usb_sticks_out` | Seeed's board files | Good |
-| USB-C port of the XIAO | 9 × 3.2 | `usb_width`, `usb_height` | Seeed's board files | Good |
-| Free height under the XIAO | 3 | `under_board` | Design choice, for solder and battery cable | Depends on the soldering |
+| XIAO ESP32C6, no pins | 21.07 × 17.8 × 1.25, USB port sticks out 1.94 | `board_length`, `_width`, `_thickness`, `usb_sticks_out` | Measured on 29 December | Good |
+| USB-C port of the XIAO | 9 × 3.25 | `usb_width`, `usb_height` | Measured on 29 December | Good |
+| Free height under the XIAO | 3 | `under_board` | Design choice, for solder and battery cable | The wires are soldered directly, no pins. Check that nothing sticks out further |
 | Reset button of the XIAO | 2.32 from the long edge, 1.08 from the USB edge | `reset_from_side`, `reset_from_usb` | Seeed's drawing | Good |
-| SHT41 and SHT45 sensor boards | 13 × 10 × 1 | `sensor_length`, `_width`, `_thickness` | Owner's figures for the SHT41 | SHT45 assumed to be the same |
+| SHT41 and SHT45 sensor boards | 13 × 10.64 × 1.59 | `sensor_length`, `_width`, `_thickness` | SHT41 measured on 29 December | SHT45 assumed to be the same, not measured |
 | Display glass | 120 × 67, 1.1 thick | `glass_width`, `_height`, `_thickness` | Published size, thickness estimated | Outline good, thickness unsure |
 | Display board | 118.1 × 63.1 × 1.6 | `display_board_width`, `_height`, `_thickness` | Published size, thickness estimated | Outline good |
 | Glass edge to board edge, USB side | 1.5 | `board_right_gap` | Photos | **Unsure** |
@@ -152,7 +152,7 @@ There are two waves. **Wave 1 needs no electronics,** print it at any time. **Pr
 
 | Test | How to try it | Good fit | If not, look at |
 |---|---|---|---|
-| **A. Fit card, bottom row** `test_fit_card.stl` | Melt one insert into the post marked 4.0, from above. Try another post only if it is too loose or too tight | Goes in straight, sits flush, doesn't turn when the screw is tightened | Set `insert_hole` to the number that fits |
+| **A. Fit card, bottom row** `test_fit_card.stl` | Done on 29 December with `test_inserts.stl`, best hole 4.2. Again only with another filament: melt one insert into the post marked 4.2, from above. Try another post only if it is too loose or too tight | Goes in straight, sits flush, doesn't turn when the screw is tightened | Set `insert_hole` to the number that fits |
 | **A. Fit card, S** | Push the screw through from the smooth side, the side that lay on the plate | The head sits level with the surface or slightly below | `screw_head` for the head, `screw_hole` for the shaft |
 | **A. Fit card, K, B, F** | From the smooth side, push in the TV's knob (K), the Controller's square button (B) and the TV's foot (F). They are the real parts from `retro/`. Don't glue | Go in by hand and lie flat. B is closed at the bottom, as in the case | First layer spread too far, or too much flow. These holes have a fixed gap, no measurement changes them |
 | **B. Closure** `test_closure_box.stl`, `test_closure_lid.stl` | Melt an insert into the boss of the box and let it cool. Hold the lid tilted, put its hook over the ledge in the box, swing it shut and put in the screw. Open and close it a few times | The rim goes in without force, the hook holds, the seam closes all around. Look at the corner beside the USB opening, which is far from screw and hook | Rim too tight: raise `fit_gap` in steps of 0.05, to 0.5 at most. Hook breaks or a corner stays open: tell the owner, that is a change of shape |
@@ -279,7 +279,7 @@ Keep these properties when you change a shape.
 
 - **TV, plunger on top:** no knife and no glue. Lay the front face down and push `plunger.stl` through the hole in the top wall from the inside, the wide end with the sloped edges outwards, until its collar sits in the pocket. It must slide freely. If not, remove stringing first. **Then** put in glass, board and rails, and hold the plunger pushed outwards meanwhile, so that the rail passes under it. At the end it rests on the board's user button. When the TV stands upright, it sticks out by about 1 mm. Press it: the button should click, and the plunger should come back up.
 - **The plain display frame** has the same plunger, `minimal/display_minimal/plunger.stl`.
-- **Inserts, needed for all three retro cases:** they no longer click shut. Melt the M3 inserts (5.7 long, 4.6 wide) into the 4.0 holes, straight and flush: three in the TV's front, two in the Controller's front, one in the Cartridge's console. That makes six. One that sticks out keeps the case from closing. **Do this before any battery or electronics are in the case,** and let the plastic cool down.
+- **Inserts, needed for all three retro cases:** they no longer click shut. Melt the M3 inserts (5.7 long, 4.6 wide) into the 4.2 holes, straight and flush: three in the TV's front, two in the Controller's front, one in the Cartridge's console. That makes six. One that sticks out keeps the case from closing. **Do this before any battery or electronics are in the case,** and let the plastic cool down.
 - **Screws:** six countersunk M3 × 10, DIN 7991, 2 mm hex key. Never longer ones. Tighten them only until the seam is closed, because PLA cracks.
 - **Closing the Cartridge:** hold the floor tilted and put its left side in first (seen from the front, the side opposite the screw), so that its hook goes over the ledge inside the console. Then swing the right side shut and put in the screw from below. To open it, take out the screw, swing the right side down by about 20 mm, and unhook the left side. Don't pull the floor straight off, or the hook breaks.
 - **Cartridge keys:** they go in from the inside, to the left of the screw boss.
@@ -294,7 +294,7 @@ Keep these properties when you change a shape.
 
 | Checked on the computer | Not checked |
 |---|---|
-| All STL files are closed, printable solids | Any real print |
+| All STL files are closed, printable solids | A real print of any case |
 | Parts don't overlap, and electronics of the listed sizes fit inside | Real sizes of the display's holes, ports and stack |
 | Parts changed on 27 December (closed button holes, pills on a bar, reset tube, battery pads, handle pegs, root of the TV's pegs) don't overlap each other, the battery or the boards | How these new shapes print and fit |
 | The TV's plunger slides freely, can't fall out, and stays clear of glass and rail while the display goes in, with `button_height` from 0.5 to 2.2 | Real height of the buttons, and how the plunger feels |
@@ -303,6 +303,6 @@ Keep these properties when you change a shape.
 | The clicks of the plain display's back were corrected and checked again on 27 December, because their bumps were too short to catch | |
 | All parts sliced before the changes of 27 December, and no layer started in mid-air. Not all changed parts have been sliced since. The TV's and the plain frame's fronts, the TV's back, the plunger, the Controller's front and back, and the Cartridge's floor, console and keys were sliced again with OrcaSlicer 2.5.3, without warnings | Bridges |
 | The test pieces of 27 December are closed, single bodies, also with the largest and smallest values. At the default values, box and lid, corner and floor, and frame, rails, plunger, glass and board don't overlap. Both waves were sliced without warnings | How the new test pieces print and fit |
-| | Inserts in the 4.0 holes. The new bosses, hook and thicker spots under the screws |
+| Printed on 29 December: an insert holds well in a 4.2 hole, the screw fits a 6.4 seat and a 3.2 hole | The bosses, the hook and the thicker spots under the screws |
 
 **What helps the owner most after the test print:** for each test in section 5, "fits" or what is off, on which side, by how many millimetres. Add the caliper readings from the checklist in `print-log.md` and the filament used.

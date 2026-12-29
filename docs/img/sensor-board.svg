@@ -31,7 +31,7 @@
   <path d="M168 120L163.5 131L172.5 131Z" fill="#0b4f8a"/>
   <path d="M168 320L172.5 309L163.5 309Z" fill="#0b4f8a"/>
   <text x="156" y="220" class="v n" text-anchor="end">sensor_width</text>
-  <text x="156" y="238" class="s" text-anchor="end">model 10</text>
+  <text x="156" y="238" class="s" text-anchor="end">model 10.64</text>
   <text x="690" y="150" text-anchor="middle">from the side</text>
   <rect x="560" y="210" width="260" height="20" rx="0" fill="#d8cdea" stroke="#333" stroke-width="1.5"/>
   <rect x="670" y="196" width="36" height="14" rx="0" fill="#444" stroke="#333" stroke-width="1.5"/>
@@ -41,5 +41,5 @@
   <path d="M855 210L859.5 199L850.5 199Z" fill="#0b4f8a"/>
   <path d="M855 230L850.5 241L859.5 241Z" fill="#0b4f8a"/>
   <text x="855" y="282" class="v n" text-anchor="middle">sensor_thickness</text>
-  <text x="855" y="300" class="s" text-anchor="middle">bare board only, model 1.0</text>
+  <text x="855" y="300" class="s" text-anchor="middle">bare board only, model 1.59</text>
 </svg>

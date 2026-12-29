@@ -89,5 +89,5 @@ module out(p) {
   if (p == "knob") translate([-KNOBS[0], 0, 6]) face_down() knob(KNOBS[0]);
   if (p == "foot") translate([-FX[0], 0, 5-ZB]) foot(FX[0]);
 }
-if (part == "assembled") { color("wheat") { front(); back(); } color("steelblue") { rail(); rail(true); } color("dimgray") { handle(); for (x=KNOBS) knob(x); for (x=FX) foot(x); } color("tomato") { keys(); plunger(); } }
+if (part == "assembled") { color("wheat") { front(); back(); } color("steelblue") { rail(); rail(true); } color("dimgray") { handle(); for (x=KNOBS) knob(x); for (x=FX) foot(x); } color("white") { keys(); plunger(); } }
 else out(part);
