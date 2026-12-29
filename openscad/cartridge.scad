@@ -110,6 +110,7 @@ module keys() {
 }
 // Test pieces, cut out of the parts above. test_parts.scad uses them.
 function console_height() = hz;
+module cartridge_foot() top_down(hz+3) intersection() { cartridge(); translate([-100, -100, hz-5]) cube([200, 200, 8]); }    // the lowest 3 of the cartridge with the foot that goes into the console, as printed
 module closure_lid() closable() floor_shell();                              // the floor without the holders for the electronics
 module closure_box() difference() {                                         // the console without the middle of its top and everything that hangs from it
   console();

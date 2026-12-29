@@ -146,6 +146,8 @@ There are two waves. **Wave 1 needs no electronics,** print it at any time. **Pr
 | **HEAD** | Width of the seat, 6.2 to 7.0. The hole is `screw_hole` | The smallest one where the head sits level or slightly below | `screw_head` |
 | **HOLE** | Hole for the shaft, 3.0 to 3.8. The seat is `screw_head` | The smallest one where the screw drops through without turning it | `screw_hole` |
 
+**Optional: foot of the cartridge.** `test_cartridge_foot.stl` is the lowest part of the cartridge with the foot. Print it with the console and push the foot into the console's opening. It should go in by hand and sit flat. The gap is fixed at 0.4 on each side, so if it is too tight, look at the printer first. Export it with `sh update_models.sh foot`.
+
 **Wave 1: printer, inserts, screws and moving parts.** You need at least two inserts and one M3 × 10 screw beyond the ones for the cases, or take the screw from those.
 
 | Test | How to try it | Good fit | If not, look at |
@@ -205,7 +207,7 @@ The models are OpenSCAD files in `openscad/`. With the default values, they give
 | `controller.scad` | Controller | `front`, `back`, `stand`, `dpad`, `button`, `pills` |
 | `tile.scad` | Both tiles | `front_fade` (tile A), `front_rows` (tile B), `back`, `dot` |
 | `minimal_frame.scad` | Plain display frame | `front`, `back`, `rail`, `foot_left`, `foot_right`, `dot`, `plunger` |
-| `test_parts.scad` | Test pieces | `fit_card`, `insert_test`, `screw_test`, `closure_box`, `closure_lid`, `plunger_coupon`, `plunger`, `screen_frame`, `rail`, `display_gauge`, `cartridge_floor`, `xiao_wall_test` |
+| `test_parts.scad` | Test pieces | `fit_card`, `insert_test`, `screw_test`, `cartridge_foot`, `closure_box`, `closure_lid`, `plunger_coupon`, `plunger`, `screen_frame`, `rail`, `display_gauge`, `cartridge_floor`, `xiao_wall_test` |
 | `tools.scad`, `sensor_common.scad`, `display_common.scad` | Shared code | |
 
 **Steps**

@@ -52,7 +52,7 @@ Everything at once: `export_all.bat` (Windows) or `sh export_all.sh` (Mac, Linux
 
 | File | Parts | Print twice |
 |---|---|---|
-| `test_parts.scad` | Optional: insert_test, screw_test. Wave 1: fit_card, closure_box, closure_lid, plunger_coupon, plunger. Wave 2: screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test | rail |
+| `test_parts.scad` | Optional: insert_test, screw_test, cartridge_foot. Wave 1: fit_card, closure_box, closure_lid, plunger_coupon, plunger. Wave 2: screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test | rail |
 | `tv.scad` | front, back, rail, handle, keys, plunger, knob, foot | rail, knob, foot |
 | `cartridge.scad` | floor, console, cartridge, label, or label_plate and label_cat, keys | |
 | `controller.scad` | front, back, stand, dpad, button, pills | button |
