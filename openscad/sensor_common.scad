@@ -4,6 +4,8 @@ include <tools.scad>
 PL = board_length;  PW = board_width/2;  PT = board_thickness;
 BR = battery_room;
 USB_W = usb_width+0.7;                             // hole for the port itself
+USB_GAP = 0.25;                                    // room around the port in its rounded opening, per side
+module usb_shape(g=USB_GAP) offset(r=1.4, $fn=48) square([usb_width+2*g-2.8, usb_height+2*g-2.8], center=true);    // the port seen from outside, centred
 RX = PW-reset_from_side;                           // reset button, from the middle of the board
 // Screw closure of the cartridge and the controller: heat-set insert in a boss, countersunk screw from outside.
 // All of it is drawn along z, z = 0 is the outer face with the screw head, the inside is up.

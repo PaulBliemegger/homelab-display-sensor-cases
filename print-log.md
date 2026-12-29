@@ -186,6 +186,11 @@ All of these are untested until someone has printed them.
 | 2026-12-29 | Cartridge floor, Controller front, TV front, TV corner | SHT41 and SHT45 stand on a long edge: a slot at the short end without solder holes, two low cheeks below, a post beyond the holes. A post on the back keeps them there in the Controller and the TV | The printed clip broke, and it was in the way of the wires |
 | 2026-12-29 | Small parts of all three cases | Ribs for a press fit, `press` = 0.2. The cat is pressed into the plate, the pills are held by a post on the back | No glue |
 | 2026-12-29 | Test pieces | New: `test_holders.stl`, `test_press.stl`. Gone: `test_tv_clip.stl`, and `test_cartridge_foot.stl`, which is the same as the piece with two notches in `test_cartridge_foot_press.stl` | Same |
+| 2026-12-29 | Cartridge floor and console, Controller front | Rounded opening for the USB port, 0.25 of room per side. In the Cartridge the floor closes it from below, up to the middle of the port. **New floor and old console don't fit together, and the other way round** | The opening was square, with wide gaps to look through |
+| 2026-12-29 | SHT41 and SHT45 holders | Room across 0.3 per side (was 0.15), at the ends 0.6 (was 0.25). Post for the pull of the wires 3 thick (was 1.65) | Too tight in the test print. The post was weak across the layers |
+| 2026-12-29 | Cartridge floor, Controller front | End stops of the XIAO lower than the board, side posts gone. Posts behind the Cartridge's keys 2.55 thick (was 1.25) | Review: the board went in with only 0.1 to 0.3 of room, a post stood beside D4, and the key posts could break |
+| 2026-12-29 | Small parts of all three cases | `press` = 0.1 (was 0.2) | One notch fits in `test_press`, two are very tight, three don't go in |
+| 2026-12-29 | `test_holders.stl` | Now cut from the Controller, with the USB opening | The Controller is printed next, and nothing tested its opening |
 
 ## Sheets
 
@@ -198,3 +203,4 @@ The reference sheets of the TV, Cartridge, Controller and plain display frame we
 | 2026-12-29 | `test_inserts` and `test_screws` | not noted yet | First prints of this project. Insert: 4.2 fits well. Screw: HEAD 6.4 and HOLE 3.2 |
 | 2026-12-29 | `test_cartridge_foot_press` | not noted yet | 0.2, two notches, fits best in the printed console |
 | 2026-12-29 | Cartridge, whole case | not noted yet | **Done, in the earlier version** (floor before the plug tray and the new holders). The new `floor` and label are only needed if it is ever rebuilt. Next: Controller and TV |
+| 2026-12-29 | `test_holders`, `test_press`, two TV rails, Controller stand | not noted yet | SHT41 too tight along and across, didn't slide in. USB opening should be more snug and rounded. Press fit: one notch (0.1) fits. The rails fit onto the display board. The stand is printed |

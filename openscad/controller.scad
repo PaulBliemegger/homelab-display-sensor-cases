@@ -24,14 +24,13 @@ module front() difference() {
       ol(t, t, 80);
       difference() { slab(-W+4, W-4, 4, H-4.6, 7.5, -5, 0.8); slab(-W+5.1, W-5.1, 5.1, H-5.7, 6.4, -6, 2); }
       bx(xb-PW-0.4, xb+PW+0.4, s-usb_height-0.8, 80, H-t-1, ze+0.15);
-      bx(xb-USB_W/2, xb+USB_W/2, s-usb_height-0.3, s+0.25, H-9, H+9);
+      hull() for (d=[0, 0.1]) translate([xb, s-usb_height/2+d, H-9]) linear_extrude(18) usb_shape();    // 0.1 more at the top, it prints as a bridge
     }
     intersection() {
       union() {
         for (q=[-1, 1]) {
           bx(xb+q*(PW-2.4), xb+q*(PW-0.2), t-0.1, s, zf+0.2, zf+1.6);
-          bx(xb+q*(PW-2.9), xb+q*(PW+0.1), t-0.1, s+PT+1.2, zf-1.9, zf-0.5);
-          bx(xb+q*(PW+0.4), xb+q*(PW+1.7), t-0.1, s+PT+1.2, zf+8, zf+11);
+          bx(xb+q*(PW-2.9), xb+q*(PW+0.1), t-0.1, s+PT-0.45, zf-1.9, zf-0.5);    // lower than the board, so that it needs little tilt to go in
         }
         bx(xb-3.5, xb+3.5, t-0.1, s-usb_height-0.05, ze-6, ze-2.5);           // carries the USB end, below the port
         upright(xb, t, ze) xiao_holder(s+PT-t);
@@ -77,7 +76,6 @@ module back() difference() {
     for (q=[-1, 1]) bx(xb+q*(PW-2.6), xb+q*(PW-0.3), y, D-1.9, zf+0.2, zf+1.6);
     bx(xb-3, xb+3, y, D-1.9, ze-1.6, ze-0.3);
     for (x=[b0+5.8, b1-11.8]) back_pad(x, x+6, t+battery_height+battery_top_gap, D-1.9, z0+3, z0+battery_width-3);    // wide pads over the battery
-    bx(sx-2, sx+2, t+1.6+sensor_width+0.5, D-1.9, sz-0.7, sz+0.7);          // keeps the sensor in its holder
     let (x=(PQ[0][0]+PQ[1][0])/2) bx(x-1.4, x+1.4, t+1.75, D-1.9, PQ[0][1]-3, PQ[0][1]+3);    // holds the pills from behind, no glue
   }
   for (x=[3, 7, 11.6, 16, 20]) slab(x0+x-1.1, x0+x+1.1, zr+4, zr+3+sensor_width, 1, D-3, D+1);
@@ -105,6 +103,9 @@ module stand() {
     lean() slab(-W-9, W+9, -fit_gap, H+9, 9, -fit_gap, D+fit_gap);
   }
 }
+// Test piece: the holder of the XIAO with the wall and its opening for the port, and the holder of the sensor beside it. Front face on the plate
+module holder_test() { face_down() intersection() { front(); bx(xb-PW-3, xb+PW+3, -1, s+PT+4, zf-3, H+1); }
+  translate([xb, 3-zf+4.6, 0]) { bx(-PW-3, PW+3, -4.7, 4.7, 0, 1.2); translate([0, 0, 1.2]) sensor_slot(1.6); } }
 // Test piece for the fit card: the wall around one button hole, face down, the hole at the origin
 module button_socket() { p = BQ[0]; translate([-p[0], p[1], 0]) face_down() intersection() { front(); bx(p[0]-6, p[0]+6, 0, t, p[1]-6, p[1]+6); } }
 module out(p) {

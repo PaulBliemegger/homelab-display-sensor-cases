@@ -8,7 +8,7 @@
 /* ---------- Room between parts / Spiel ---------- */
 fit_gap         = 0.4;    // gap on each side between parts that slide together / Spalt pro Seite bei Steckteilen [0.2 - 0.6]
 rail_play       = 0.35;   // how much wider the slot of the display's rails is than the board, in total / Spiel im Schlitz der Display-Schienen, insgesamt [0.2 - 0.5]
-press           = 0.2;    // press fit without glue: how far small ribs are too wide, per side. 0.2 fitted best on the cartridge / Presssitz ohne Kleber [0.05 - 0.3]
+press           = 0.1;    // press fit without glue: how far small ribs are too wide, per side. 0.1 fitted best in test_press, 0.2 was very tight, 0.3 didn't go in / Presssitz ohne Kleber [0.05 - 0.3]
 battery_room    = 0.6;    // extra length and width around the battery / Luft um den Akku [0.4 - 2]
 
 /* ---------- Battery / Akku ---------- */
@@ -36,7 +36,7 @@ reset_from_usb  = 1.08;   // reset button: centre to the edge with the USB port 
 
 /* ---------- SHT41 / SHT45 sensor board ---------- */
 sensor_length   = 13;     // [10 - 18]
-sensor_width    = 10.64;     // [8 - 13]
+sensor_width    = 10.64;     // [8 - 11]
 sensor_thickness = 1.59;   // circuit board only / nur Platine [0.8 - 1.7]
 
 /* ---------- LilyGo display: glass / Glas ---------- */

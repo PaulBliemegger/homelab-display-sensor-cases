@@ -151,14 +151,14 @@ There are two waves. **Wave 1 needs no electronics,** print it at any time. **Pr
 
 **Done: press fit of the cartridge.** `test_cartridge_foot_press.stl` (`sh update_models.sh foot`) has the lowest part of the cartridge three times, with small ribs that fill the gap and are 0.1, 0.2 and 0.3 too wide on each side. One notch in the long edge is the loosest, three are the tightest. Push each into the printed console's empty opening by hand, without force. The best one goes in firmly, sits flat and doesn't fall out when turned over. Enter its value as `foot_squeeze` in `openscad/cartridge.scad` and export the cartridge again. The console stays the same. At 0 the cartridge has no ribs and is glued. On 29 December, 0.2 (two notches) fitted best, and the cartridge has it now.
 
-**Holders without the case, print this first.** `test_holders.stl` has only the holder of the XIAO and the slots of the SHT41 (about 10 min, 3 g). Export it with `sh update_models.sh tests`.
+**Holders without the case, print this first.** `test_holders.stl` is the corner of the Controller with the XIAO's holder and its USB opening, and the holder of the SHT41 beside it. In the first version the SHT41 was too tight along and across, and the USB opening was square with wide gaps. Export it with `sh update_models.sh tests`.
 
 | Part | How to try it | Good fit | If not, look at |
 |---|---|---|---|
-| **XIAO** | Tilt it, slide the USB end under the two small lips, lay the other end down between the two ribs | Goes in by hand and nothing bends. Stays when turned over. Comes out when you lift the end opposite the port with a fingernail | Too tight or too loose: `board_grip` in `openscad/sensor_common.scad` (0.1), then `board_width` |
-| **SHT41** | Stand it on a long edge and push it in from above. The short end **without** solder holes goes into the tall slot, the end with the holes to the side with the single post | Goes in and out by hand, the four holes are free on both sides, and a light pull on the wires doesn't move it | `sensor_length`, `sensor_thickness`. A solder joint in the way: `HOLES_FREE` in `openscad/tools.scad` (3), how much stays free beside the holes |
+| **XIAO** | Tilt it, slide the USB end under the two small lips, lay the other end down between the two ribs | Goes in by hand and nothing bends. The port sits in its rounded opening with a small, even gap, and a real USB-C cable goes in all the way. Stays when turned over. Comes out when you lift the end opposite the port with a fingernail | Too tight or too loose: `board_grip` in `openscad/sensor_common.scad` (0.1), then `board_width`. Opening for the port: `USB_GAP` in the same file (0.25 per side), `usb_width`, `usb_height` |
+| **SHT41** | Stand it on a long edge and push it in from above. The short end **without** solder holes goes into the tall slot, the end with the holes to the side with the single post | Goes in and out by hand, the four holes are free on both sides, and a light pull on the wires doesn't move it | Too tight or loose: `SLOT_ROOM` (0.3, across) and `SLOT_END` (0.6, along) in `openscad/tools.scad`. A solder joint in the way: `HOLES_FREE` in `openscad/tools.scad` (3), how much stays free beside the holes |
 
-**Press fit of the small parts.** `test_press.stl` has three pegs like the ones of the TV's knobs, with ribs 0.1, 0.2 and 0.3 too wide (one to three notches), and a plate with three holes (about 11 min, 3 g). Enter the best one as `press` in `measurements.scad`. It applies to the keys, knobs, buttons, cross, handle, feet, and the cat. Until then it is 0.2, the value that fitted best on the cartridge's foot.
+**Press fit of the small parts.** `test_press.stl` has three pegs like the ones of the TV's knobs, with ribs 0.1, 0.2 and 0.3 too wide (one to three notches), and a plate with three holes (about 11 min, 3 g). Enter the best one as `press` in `measurements.scad`. It applies to the keys, knobs, buttons, cross, handle, feet, and the cat. Result on 29 December: **0.1**, one notch. 0.2 was very tight and 0.3 didn't go in. The cartridge's foot keeps its own 0.2 (`foot_squeeze`).
 
 **Wave 1: printer, inserts, screws and moving parts.** You need at least two inserts and one M3 × 10 screw beyond the ones for the cases, or take the screw from those.
 
@@ -176,7 +176,7 @@ There are two waves. **Wave 1 needs no electronics,** print it at any time. **Pr
 - The length of the plunger depends on `button_height`, `glass_height` and `display_board_height`, not on `stack` or any width. Wave 1 only tests how it slides.
 - **The click closures of the plain set have no test piece any more.** `tile.scad` and `minimal_frame.scad` still close with clicks. If the owner wants the plain set, print a tile's front and back first and try them empty.
 
-- **No test piece covers the inside of the Controller.** Only one of its button holes is on the fit card. The holder of the XIAO and the slots of the sensor have the same shape as in `test_holders.stl`, but its battery ribs, rim, bosses, back and stand aren't shared with the Cartridge. Print its front and back first, and try them with the electronics. Don't force the back on, and don't tighten the screws if it doesn't close by hand.
+- **No test piece covers the inside of the Controller.** Only one of its button holes is on the fit card. The holder of the XIAO with its USB opening and the slots of the sensor are in `test_holders.stl`, but its battery ribs, rim, bosses, back and stand aren't shared with the Cartridge. Print its front and back first, and try them with the electronics. Don't force the back on, and don't tighten the screws if it doesn't close by hand.
 - **Also without a test piece:** the TV's back outside its lower left corner, and the height of the battery in every case. Try these with care on the finished parts.
 
 **Wave 2: fit of the electronics, after measuring**
@@ -267,6 +267,8 @@ Keep these properties when you change a shape.
 |---|---|
 | Sensor in its own space, with a wall to the board and battery and its own slots | Warmth from the electronics would falsify the temperature |
 | Openings low at the sensor and high at the warm parts. The Cartridge is hollow and works as a chimney | Warm air should leave without passing the sensor |
+| Cartridge: the floor closes the wall up to the middle of the USB port, the console above it | A snug, rounded opening, although the floor swings shut. Floor and console must be from the same version |
+| The end stops of the XIAO are lower than the board | It needs only about 2° of tilt to go in. With higher stops it got stuck if a lip printed 0.3 low |
 | USB port reaches through the wall | Any USB-C plug fits, and the battery is charged through it, so the opening must stay clear |
 | Paperclip hole above the reset button | Needed for updates without opening the case |
 | Nothing but plastic around the board's end opposite the USB port, and no cables there | The antenna sits there |

@@ -14,7 +14,10 @@ cx = 20;  cy1 = dy-min(7, usb_sticks_out+PL-15.5);  cy0 = cy1-17.5;  cy = (cy0+c
 KEYS = [dx-27.5, dx-16];                                                    // left of the boss, so that they can go in from the inside
 xr = S[0]+sensor_length/2+3.9;                                              // right side of the sensor's room
 SCREW = [dx-5.6, -dy+5.8];                                                  // front right corner, as far from the antenna as possible
-SWING = max(0, pow(zb+PT+usb_height, 2)/(2*(dx+bxc+usb_width/2))-0.25);      // the USB port moves a little to the right while the floor swings shut on its hook
+UZ = zb+PT+usb_height/2;                                                     // middle of the USB port. Below it the floor closes the wall, above it the console
+UT = usb_width/2+USB_GAP+1.4;                                                // half width of the floor's piece of that wall
+SWING = max(0, pow(UZ, 2)/(2*(dx+bxc+UT))-0.1);                              // it moves a little to the right while the floor swings shut on its hook
+module port_cut() translate([bxc, dy+9, UZ]) rotate([90, 0, 0]) linear_extrude(9+usb_sticks_out+3) usb_shape();
 HOOK = [dy-23, dy-7];                                                       // hook on the left side of the floor, from front to back
 CAT = ["#.......#", "##.....##", "#########", "#########", "##.###.##", "#########", "####.####", ".#######."];
 
@@ -39,18 +42,18 @@ module floor_shell() {                                                      // p
 }
 module floor_body() {
   floor_shell();
-  bx(bxc-usb_width/2, bxc+usb_width/2, yb+0.25, dy, -0.1, zb+PT-0.25);     // closes the wall below the port
+  difference() { bx(bxc-UT, bxc+UT, yb+0.25, dy, -0.1, UZ); port_cut(); }   // closes the wall below the port, up to its middle
+  bx(bxc-UT-1.5, bxc+UT+1.5, yb-0.9, yb+0.05, -0.1, zb-1);                  // behind the seam, so that nobody can look in
   for (q=[-1, 1]) {                                                       // board
     for (a=[[yb-PL+0.2, yb-PL+1.7], [yb-1.6, yb-0.15]]) bx(bxc+q*(PW-2.7), bxc+q*(PW-0.1), a[0], a[1], -0.1, zb);
-    bx(bxc+q*(PW+0.35), bxc+q*(PW+1.7), yb-PL+9.4, yb-PL+11.2, -0.1, zb+PT+1);
-    bx(bxc+q*(PW-2.9), bxc+q*(PW+1.7), yb-PL-0.4, yb-PL-1.8, -0.1, zb+PT+1);
+    bx(bxc+q*(PW-2.9), bxc+q*(PW+1.7), yb-PL-0.4, yb-PL-1.8, -0.1, zb+PT-0.45);    // lower than the board, so that it needs little tilt to go in
   }
   bx(b1, b1+1.2, b3-5.9, b3-1.9, -0.1, 5); bx(b0-1.2, b0, b2+4.7, b3-5.9, -0.1, 5); bx(b0+4.9, b1-9.7, b3, b3+1.1, -0.1, 5);
   bx(-dx+5, xr, ydiv, ydiv+1.3, -0.1, hz-2.7);                              // room of the sensor, keeps warm air away. The rest is open for the wires
   difference() { bx(xr-1.2, xr, -dy+4.6, ydiv+0.1, -0.1, hz-2.7); bx(xr-3, xr+3, ydiv-5, ydiv-1.4, 5, 40); }    // the wires of the sensor go through the notch
   for (x=[b0+5, b1-7]) bx(x, x+2, b2-1.4, b2-0.1, -0.1, 5);                  // front of the battery
   translate([xr+5.5+plug_length/2+1.5, -dy+5.9+plug_width/2+1.5, 0]) plug_tray();
-  for (x=[KEYS[0]-4, KEYS[1]-4]) bx(x, x+3, -dy+w+1.75, -dy+w+3, -0.1, 9);    // hold the keys from behind, no glue
+  for (x=[KEYS[0]-4, KEYS[1]-4]) bx(x, x+3, -dy+w+1.75, -dy+w+4.3, -0.1, 9);    // hold the keys from behind, no glue
   translate([S[0], S[1]-4.2, 0]) sensor_slot(0.7);                          // right behind the slots of the console, chip to the front, solder holes to the right
 }
 module console() difference() {
@@ -59,7 +62,7 @@ module console() difference() {
       chbox(-dx, dx, -dy, dy, -9, hz, c);
       chbox(-dx+w, dx-w, -dy+w, dy-w, -11.4, hz-2.2, c-0.9);
       bx(bxc-PW-0.4, bxc+PW+0.4, dy-w-1, yb+0.15, -1, zb+PT+2.8);
-      bx(bxc-USB_W/2, bxc+USB_W/2+SWING, dy-9, dy+9, -1, zb+PT+usb_height+0.35);
+      bx(bxc-UT-0.25, bxc+UT+0.25+SWING, dy-9, dy+9, -1, UZ+0.2);  port_cut();    // the floor fills the lower part
       for (k=[0:4]) bx(-dx+5.3+k*4.4, -dx+7.7+k*4.4, -dy-37, -dy+w+0.5, 3.6, 10.6);
       for (k=[0:floor((battery_length-5.5)/6.6)]) bx(b0+0.7+k*6.6, b0+3.1+k*6.6, dy-w-0.5, dy+37, 4, 10.4);
       for (x=KEYS) slab(x-4.9, x+4.9, 4.2, 9.6, 1.5, -dy-37, -dy+w+0.5);
@@ -67,11 +70,10 @@ module console() difference() {
       hull() { bx(-cx+2.6, cx-2.6, cy0+4, cy1-2.6, hz-0.4, hz-0.39); bx(-cx+2.2, cx-2.2, cy0+3.6, cy1-2.2, hz, hz+0.01); }    // the top lies on the plate
     }
     intersection() {
-      union() {                                                            // these hold board, battery and sensor down
+      union() {                                                            // these hold board and battery down
         for (q=[-1, 1]) bx(bxc+q*(PW-2.4), bxc+q*(PW-0.3), yb-PL+0.2, yb-PL+1.6, zb+PT+0.4, hz-2);
         pad(b0+2, b0+8, b2+2.7, b3-0.6, battery_height+battery_top_gap, hz-2); pad(b0+2, b1-3.7, b3-3.6, b3-0.6, battery_height+battery_top_gap, hz-2);    // wide pads, beside the opening for the cartridge
         translate([bxc-RX, yb-reset_from_usb, zb+PT+usb_height+0.35]) cylinder(h=hz-2-(zb+PT+usb_height+0.35), r=1.8, $fn=48);    // guides the paperclip to the reset button, ends just above the USB port
-        bx(S[0]-6.5, S[0]+4.1, S[1]-0.6, S[1]+0.6, 3.6+sensor_thickness, hz-2);
         translate([SCREW[0], SCREW[1], SEAT-1.9]) { cylinder(h=hz-SEAT, r=BOSS, $fn=64); translate([0, -BOSS, 0]) cube([9, BOSS*2, hz-SEAT]); translate([-BOSS, -9, 0]) cube([BOSS*2, 9, hz-SEAT]); }    // boss for the insert, filled up to the corner
         ledge();
       }
@@ -137,8 +139,6 @@ module closure_box() difference() {                                         // t
   console();
   difference() { bx(-dx+7, dx-7, -dy+7, dy-5.6, -1, hz+1); bx(SCREW[0]-BOSS-2, dx, -dy, SCREW[1]+BOSS+2, -2, hz+2); }
 }
-module holder_test() { intersection() { cartridge_floor(); bx(bxc-PW-3, bxc+PW+3, yb-PL-2.2, dy+1, -3, 9); }    // only the holders of the XIAO and the sensor
-  translate([bxc, yb-PL-6.5, 0]) { bx(-PW-3, PW+3, -4.4, 4.4, -2, 0); sensor_slot(0.7); } }
 module xiao_wall_test() intersection() { console(); bx(bxc-PW-7.6, dx+1, yb-PL-1, dy+1, -1, hz+1); }    // the corner of the console over the XIAO: port, reset tube, both posts that hold the board down
 module out(p) {
   if (p == "floor") translate([0, 0, 2]) cartridge_floor();

@@ -27,19 +27,21 @@ module at_edge(x, q, y0, y1) { translate([x, y1, 0]) rotate([90, 0, 0]) linear_e
 // Sensor board, standing on a long edge. Slide it in from above, pull it out again. The solder holes are along one short end, so nothing covers that end:
 // a slot holds the other short end, two low cheeks hold the lower edge, and a post beyond the holes keeps the wires from pulling the board out.
 // x = its length, y = across it. lift = height of its lower edge. holes = 1: solder holes at the +x end, -1: at the -x end
-SLOT_OVER = 1.3;                                   // how much of the short end without holes is in the slot
+SLOT_OVER = 1.8;                                   // how much of the short end without holes is in the slot
+SLOT_ROOM = 0.3;                                   // room beside the board, per side. 0.15 was too tight in the test print
+SLOT_END = 0.6;                                    // room at each short end. 0.25 was too tight in the test print
 HOLES_FREE = 3;                                    // this much next to the holes stays free
 module sensor_slot(lift=0.8, base=0, holes=1) scale([holes, 1, 1]) {
-  l = sensor_length/2;  g = sensor_thickness/2+0.15;  h = lift+8;
+  l = sensor_length/2;  g = sensor_thickness/2+SLOT_ROOM;  e = SLOT_END;  h = lift+8;
   if (base > 0) { bx(-l-4.4, -l+3, -g-1.6, g+1.6, -0.1, base); bx(l-HOLES_FREE-1.8, l+4.4, -g-1.6, g+1.6, -0.1, base); }    // bridges the air slots, so that nothing starts in mid-air
   difference() {
-    union() { bx(-l-1.9, -l+SLOT_OVER, -g-1.6, g+1.6, -0.1, h); bx(l-HOLES_FREE-1.8, l-HOLES_FREE, -g-1.6, g+1.6, -0.1, lift+1.5); }
-    bx(-l-0.25, l, -g, g, lift, h+1);
-    hull() { bx(-l-0.25, l-9, -g, g, h-0.6, h-0.59); bx(-l-0.25, l-9, -g-0.6, g+0.6, h, h+0.01); }
+    union() { bx(-l-e-1.6, -l+SLOT_OVER, -g-1.6, g+1.6, -0.1, h); bx(l-HOLES_FREE-1.8, l-HOLES_FREE, -g-1.6, g+1.6, -0.1, lift+1.5); }
+    bx(-l-e, l, -g, g, lift, h+1);
+    hull() { bx(-l-e, l-9, -g, g, h-0.6, h-0.59); bx(-l-e, l-9, -g-0.6, g+0.6, h, h+0.01); }
     hull() { bx(l-5, l, -g, g, lift+0.9, lift+0.91); bx(l-5, l, -g-0.6, g+0.6, lift+1.5, lift+1.51); }
   }
-  bx(l+0.25, l+1.9, -1.3, 1.3, -0.1, h);
-  hull() { bx(-l+0.3, -l+0.9, -g-0.1, -g+0.25, lift, h-2); bx(-l+0.3, -l+0.9, -g-0.1, -g+0.01, lift, h-1); }    // light friction, so that it stays while the case is open
+  bx(l+e, l+e+3, -1.3, 1.3, -0.1, h);               // 3 thick, because the wires pull on it across the layers
+  hull() { bx(-l+0.8, -l+1.4, -g-0.1, -g+0.35, lift, h-2); bx(-l+0.8, -l+1.4, -g-0.1, -g+0.01, lift, h-1); }    // light friction, so that it stays while the case is open
 }
 // Open tray for the plug and socket of the battery, along x. The wires leave at both ends
 module plug_tray() {

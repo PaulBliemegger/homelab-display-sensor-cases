@@ -6,15 +6,15 @@ A small TV for an e-paper display, and a game cartridge and a controller for two
 
 | Case | Status |
 |---|---|
-| **Cartridge** | **Done, printed in the earlier version.** Nothing left to print. The files here are a newer version, for a rebuild. New floor and label since the first try: more room for cables, a tray for the battery plug, boards slide into holders. Console and cartridge stay as they were. Print `test_holders` first. Battery, XIAO and SHT41 are measured. Insert hole 4.2, screw head 6.4 and screw hole 3.2 come from printed tests |
-| **Controller** | New inside with the same changes, and 4 mm wider. **Comes next.** Try `test_holders` and `test_press` first, then front and back |
+| **Cartridge** | **Done, printed in the earlier version.** Nothing left to print. The files here are a newer version, for a rebuild. New floor and label since the first try: more room for cables, a tray for the battery plug, boards slide into holders. The USB opening is rounded and closes around the port, so **`floor` and `console` only fit together in the same version**. `cartridge` stays as it was. Battery, XIAO and SHT41 are measured. Insert hole 4.2, screw head 6.4 and screw hole 3.2 come from printed tests |
+| **Controller** | New inside with the same changes, and 4 mm wider. **Comes next.** Print the new `test_holders` first, then front and back |
 | **TV** | The display is measured, and the hole gauge fits. **Don't print yet:** first the screen frame, the rails and the corner |
 
-**First two small test pieces,** about 10 min each: `test_parts_first/test_holders` (do XIAO and SHT41 slide in and out?) and `test_parts_first/test_press` (which press fit holds best?).
+**Print next:** the new `test_parts_first/test_holders`, about 11 min: the XIAO's corner of the Controller with the rounded USB opening, and a looser holder for the SHT41. The press fit test is done, 0.1 fits.
 
 **Only for a rebuild: The Cartridge, one plate per colour** (all in `retro/cartridge/`):
 
-1. Black, about 30 min: `floor`, `label_plate`. `console` is already printed.
+1. Black, about 30 min: `floor`, `label_plate`, and also `console`, because the printed one has the old USB opening.
 2. The cartridge's own colour, `cartridge`: already printed.
 3. White, about 6 min: `keys` and `label_cat`.
 
