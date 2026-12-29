@@ -17,7 +17,7 @@ SWING = max(0, pow(zb+PT+usb_height, 2)/(2*(dx+bxc+usb_width/2))-0.25);      // 
 HOOK = [dy-23, dy-7];                                                       // hook on the left side of the floor, from front to back
 CAT = ["#.......#", "##.....##", "#########", "#########", "##.###.##", "#########", "####.####", ".#######."];
 
-foot_squeeze = 0;                                                           // press fit of the cartridge in the console: how far the ribs on its foot are too wide, per side. 0 = no ribs, glue it. Try test_cartridge_foot_press.stl first
+foot_squeeze = 0.2;                                                         // press fit of the cartridge in the console: how far the ribs on its foot are too wide, per side. 0 = no ribs, glue it. 0.2 fitted best in test_cartridge_foot_press.stl
 FOOT_GAP = 0.4;                                                             // gap per side between the foot and the opening
 
 module oct(g) { polygon([[dx-g, dy-g-c], [dx-g-c, dy-g], [-dx+g+c, dy-g], [-dx+g, dy-g-c], [-dx+g, -dy+g+c], [-dx+g+c, -dy+g], [dx-g-c, -dy+g], [dx-g, -dy+g+c]]); }
