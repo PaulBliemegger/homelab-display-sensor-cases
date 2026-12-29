@@ -156,6 +156,7 @@ All of these are untested until someone has printed them.
 | 2026-12-29 | Sliced plates, `test-guide.pdf` | All six old plates in `sliced/` are removed. The test guide is new and shows both waves | The plates had old parts, and the guide showed old test pieces |
 | 2026-12-29 | Insert test | New, optional: `test_inserts.stl`, the five insert posts of the fit card on a small plate | Quick to print, and good for practising |
 | 2026-12-29 | Screw test | New, optional: `test_screws.stl`, seats for heads of 6.2 to 7.0 and holes of 3.0 to 3.8 | The fit card has only one seat, in the size of the cases |
+| 2026-12-29 | Cartridge label | Also in two parts, `label_plate.stl` and `label_cat.stl`. `label.stl` stays | Two colours without changing the filament |
 
 ## Out of date
 

@@ -40,7 +40,7 @@ run() {
       for p in front back handle keys plunger; do make tv $p retro/tv/$p.stl; done
       for p in rail knob foot; do make tv $p retro/tv/${p}_print_2.stl; done ;;
     cartridge)
-      for p in floor console cartridge label keys; do make cartridge $p retro/cartridge/$p.stl; done ;;
+      for p in floor console cartridge label label_plate label_cat keys; do make cartridge $p retro/cartridge/$p.stl; done ;;
     controller)
       for p in front back stand dpad pills; do make controller $p retro/controller/$p.stl; done
       make controller button retro/controller/button_print_2.stl ;;

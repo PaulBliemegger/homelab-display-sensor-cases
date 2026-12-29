@@ -54,7 +54,7 @@ Everything at once: `export_all.bat` (Windows) or `sh export_all.sh` (Mac, Linux
 |---|---|---|
 | `test_parts.scad` | Optional: insert_test, screw_test. Wave 1: fit_card, closure_box, closure_lid, plunger_coupon, plunger. Wave 2: screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test | rail |
 | `tv.scad` | front, back, rail, handle, keys, plunger, knob, foot | rail, knob, foot |
-| `cartridge.scad` | floor, console, cartridge, label, keys | |
+| `cartridge.scad` | floor, console, cartridge, label, or label_plate and label_cat, keys | |
 | `controller.scad` | front, back, stand, dpad, button, pills | button |
 | `minimal_frame.scad` | front, back, rail, foot_left, foot_right, dot, plunger | rail |
 | `tile.scad` | front_fade (Tile A), front_rows (Tile B), back, dot | back and dot, if you print both tiles |

@@ -1,6 +1,6 @@
 // CARTRIDGE on a small console, for XIAO ESP32C6, battery and SHT41. Measurements are in measurements.scad.
 // Choose a part, press F6 (render), then F7 (export STL).
-part = "assembled";   // [assembled, floor, console, cartridge, label, keys]
+part = "assembled";   // [assembled, floor, console, cartridge, label, label_plate, label_cat, keys]
 include <sensor_common.scad>
 w = 2.4;  c = 3;  zb = under_board;
 hz = max(15, battery_height+6, zb+PT+usb_height+4.6);                       // height of the console
@@ -96,6 +96,14 @@ module label() {
   slab(-15.5, 15.5, hz+7.6, hz+10.4, 0.4, cy0-0.8, cy0+0.3);
   for (j=[0:7], i=[0:8]) if (CAT[j][i] == "#") bx((i-4)*2.1-1.06, (i-4)*2.1+1.06, cy0-0.8, cy0+0.3, hz+22+(3.5-j)*2.1-1.06, hz+22+(3.5-j)*2.1+1.06);
 }
+// The same label in two parts, for two colours without changing the filament. The cat is glued into a shallow recess
+RECESS = 0.4;
+module cat_shape(filled=false) for (j=[0:7], i=[0:8]) if (CAT[j][i] == "#" || (filled && j > 2 && j < 7)) translate([(i-4)*2.1, hz+22+(3.5-j)*2.1]) square(2.12, true);
+module label_plate() difference() {
+  union() { slab(-15.5, 15.5, hz+5.9, hz+32.9, 1.6, cy0+0.2, cy0+1.4); slab(-15.5, 15.5, hz+7.6, hz+10.4, 0.4, cy0-0.8, cy0+0.3); }
+  prism(cy0-3, cy0+0.2+RECESS) offset(delta=0.2) cat_shape(true);            // eyes and nose are filled here, so nothing thin stands up in the recess
+}
+module label_cat() prism(cy0-0.8, cy0+0.2+RECESS) cat_shape();
 module keys() {
   slab(KEYS[0]-5.9, KEYS[1]+5.4, 3.2, 10.6, 1, -dy+w+0.2, -dy+w+1.6);
   for (x=KEYS) hull() { slab(x-4.6, x+4.6, 4.5, 9.3, 1.3, -dy-0.8, -dy+w+0.4); slab(x-4.1, x+4.1, 5, 8.8, 1, -dy-1.3, -dy+w+0.4); }
@@ -113,6 +121,8 @@ module out(p) {
   if (p == "console") top_down(hz) console();
   if (p == "cartridge") top_down(zt) cartridge();
   if (p == "label") translate([0, 0, cy0+1.4]) back_down(0) label();
+  if (p == "label_plate") translate([0, 0, cy0+1.4]) back_down(0) label_plate();
+  if (p == "label_cat") translate([0, 0, cy0+0.2+RECESS]) back_down(0) label_cat();
   if (p == "keys") back_down(-dy+w+1.6) keys();
 }
 if (part == "assembled") { color("dimgray") { cartridge_floor(); console(); label(); } color("wheat") cartridge(); color("tomato") keys(); }

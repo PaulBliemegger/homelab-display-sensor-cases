@@ -23,7 +23,7 @@ The TV's button on top is a loose part, `plunger.stl`. It goes in from the insid
 
 | Path | What it is |
 |---|---|
-| `retro/` | The chosen cases as STL files. Print files with `_print_2` in the name twice, all others once |
+| `retro/` | The chosen cases as STL files. Print files with `_print_2` in the name twice, all others once. For the cartridge, print either `label` or `label_plate` and `label_cat` |
 | `minimal/` | A plainer alternative. Only print it if the owner asks |
 | `test_parts_first/` | Test pieces for both waves, and `test-guide.pdf` with pictures |
 | `openscad/` | The models with variables. All sizes are in `measurements.scad` |

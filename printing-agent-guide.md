@@ -46,7 +46,9 @@ Files with `_print_2` in the name are needed twice, all others once. The retro s
 | `retro/cartridge/floor.stl` | 70 × 46 × 14.3 | black | flat |
 | `retro/cartridge/console.stl` | 70 × 46 × 15 | black | upside down, open side up |
 | `retro/cartridge/cartridge.stl` | 40 × 17.5 × 40.1 | bone | upside down, opening up |
-| `retro/cartridge/label.stl` | 31 × 27 × 2.2 | black | picture up |
+| `retro/cartridge/label.stl` | 31 × 27 × 2.2 | black | picture up. Or the two parts below instead |
+| `retro/cartridge/label_plate.stl` | 31 × 27 × 2.2 | black | recess up |
+| `retro/cartridge/label_cat.stl` | 18.9 × 16.8 × 1.4 | white or bone | flat. Glue it into the recess of the plate |
 | `retro/cartridge/keys.stl` | 22.8 × 7.4 × 5.3 | white | keys up |
 | `retro/controller/front.stl` | 92 × 50 × 15 | bone | face down |
 | `retro/controller/back.stl` | 92 × 50 × 10.6 | bone | ribs up |
@@ -76,7 +78,7 @@ Files with `_print_2` in the name are needed twice, all others once. The retro s
 | Plate | `Textured PEI Plate` |
 
 - **Material:** ordinary PLA. The TV's and controller's fronts lie face down, so their faces take on the texture of the plate.
-- **Cat label:** plain black works, because the cat stands out by 1 mm. For a cat in another colour, pause at 1.2 mm and change the filament.
+- **Cat label:** plain black works, because the cat stands out by 1 mm. For a cat in another colour, print `label_plate.stl` and `label_cat.stl` instead and glue the cat into the recess, or pause `label.stl` at 1.2 mm and change the filament.
 - **Longest bridges:** about 15 mm over the TV's plug opening, about 10 mm over the USB slots of the sensor cases. The lower edge of the Cartridge's label recess (32 mm wide) and of its grip grooves would print as a ceiling, so both slope at 45°.
 - **Watch the first layers**, because nothing has been printed yet.
 
@@ -199,7 +201,7 @@ The models are OpenSCAD files in `openscad/`. With the default values, they give
 |---|---|---|
 | `measurements.scad` | Nothing by itself. **All measurements are here, the only file to edit** | |
 | `tv.scad` | TV | `front`, `back`, `rail`, `handle`, `keys`, `plunger`, `knob`, `foot` |
-| `cartridge.scad` | Cartridge | `floor`, `console`, `cartridge`, `label`, `keys` |
+| `cartridge.scad` | Cartridge | `floor`, `console`, `cartridge`, `label`, `label_plate`, `label_cat`, `keys` |
 | `controller.scad` | Controller | `front`, `back`, `stand`, `dpad`, `button`, `pills` |
 | `tile.scad` | Both tiles | `front_fade` (tile A), `front_rows` (tile B), `back`, `dot` |
 | `minimal_frame.scad` | Plain display frame | `front`, `back`, `rail`, `foot_left`, `foot_right`, `dot`, `plunger` |

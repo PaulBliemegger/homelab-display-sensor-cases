@@ -5,7 +5,7 @@ set "SCAD=C:\Program Files\OpenSCAD\openscad.com"
 if not exist export mkdir export
 call :make test_parts fit_card insert_test screw_test closure_box closure_lid plunger_coupon plunger screen_frame rail display_gauge cartridge_floor xiao_wall_test
 call :make tv front back rail handle keys plunger knob foot
-call :make cartridge floor console cartridge label keys
+call :make cartridge floor console cartridge label label_plate label_cat keys
 call :make controller front back stand dpad button pills
 call :make minimal_frame front back rail foot_left foot_right dot plunger
 call :make tile front_fade front_rows back dot
