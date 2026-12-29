@@ -14,8 +14,8 @@ A small TV for an e-paper display, and a game cartridge and a controller for two
 
 **The Cartridge, one plate per colour** (all in `retro/cartridge/`):
 
-1. Black, about 53 min: `floor`, `console`, `label_plate`, and `test_parts_first/test_cartridge_foot`, a small piece to try whether the cartridge goes into the console.
-2. The cartridge's own colour, about 25 min: `cartridge`.
+1. Black, about 30 min: `floor`, `label_plate`. Also `console` if you don't have it yet, it hasn't changed.
+2. The cartridge's own colour, about 25 min: `cartridge`, also unchanged.
 3. White, about 6 min: `keys` and `label_cat`.
 
 It needs one insert and one screw, and no glue. [`reference-sheet.pdf`](retro/cartridge/reference-sheet.pdf) shows the parts and the assembly. Close the empty case first. With the battery inside, it must close by hand, never pull it shut with the screw.
