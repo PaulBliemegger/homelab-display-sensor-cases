@@ -50,10 +50,8 @@ module floor_body() {
   difference() { bx(xr-1.2, xr, -dy+4.6, ydiv+0.1, -0.1, hz-2.7); bx(xr-3, xr+3, ydiv-5, ydiv-1.4, 5, 40); }    // the wires of the sensor go through the notch
   for (x=[b0+5, b1-7]) bx(x, x+2, b2-1.4, b2-0.1, -0.1, 5);                  // front of the battery
   translate([xr+5.5+plug_length/2+1.5, -dy+5.9+plug_width/2+1.5, 0]) plug_tray();
-  translate([b1+1.5, b2-3, 0]) cable_holder();                              // wires to the left side of the XIAO, away from its antenna
-  translate([dx-7, b2-5, 0]) cable_holder();                                // wires to its right side
   for (x=[KEYS[0]-4, KEYS[1]-4]) bx(x, x+3, -dy+w+1.75, -dy+w+3, -0.1, 9);    // hold the keys from behind, no glue
-  translate([S[0], S[1]-4.2, 0]) sensor_slot(0.7);                          // stands right behind the slots of the console, chip to the front
+  translate([S[0], S[1]-4.2, 0]) sensor_slot(0.7);                          // right behind the slots of the console, chip to the front, solder holes to the right
 }
 module console() difference() {
   union() {

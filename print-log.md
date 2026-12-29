@@ -181,9 +181,9 @@ All of these are untested until someone has printed them.
 | 2026-12-29 | TV clip | New test piece, `test_tv_clip.stl`, only the holder of the SHT45 | The corner is 28 high, too much just to try the clip |
 | 2026-12-29 | TV front, TV corner, TV clip | Bases of 1.5 under the SHT45 holder that bridge the air slots, holder 1 higher | The clip stood over an air slot and started in mid-air. Seen in the slicer |
 | 2026-12-29 | Rails | Cutout in the back lip for both white sockets | The lip overlapped them by 0.2 |
-| 2026-12-29 | Cartridge floor, Controller front | Tray for the plugged battery connector (`plug_…`), holders for the cables. The Cartridge's dividing wall is only around the sensor now. The Controller is 4 wider, 96.5 | In the first Cartridge the cables were far too tight, and the plug had no place |
+| 2026-12-29 | Cartridge floor, Controller front | Tray for the plugged battery connector (`plug_…`), free space for the cables, no cable holders. The Cartridge's dividing wall is only around the sensor now. The Controller is 4 wider, 96.5 | In the first Cartridge the cables were far too tight, and the plug had no place |
 | 2026-12-29 | Cartridge floor, Controller front | The XIAO slides under two fixed lips at the USB end and lies between two ribs. Nothing touches the pads that are used | The board was loose |
-| 2026-12-29 | Cartridge floor, Controller front, TV front, TV corner | SHT41 and SHT45 stand in two slots that hold only the short ends. A post on the back keeps them there in the Controller and the TV | The printed clip broke, and it was in the way of the wires |
+| 2026-12-29 | Cartridge floor, Controller front, TV front, TV corner | SHT41 and SHT45 stand on a long edge: a slot at the short end without solder holes, two low cheeks below, a post beyond the holes. A post on the back keeps them there in the Controller and the TV | The printed clip broke, and it was in the way of the wires |
 | 2026-12-29 | Small parts of all three cases | Ribs for a press fit, `press` = 0.2. The cat is pressed into the plate, the pills are held by a post on the back | No glue |
 | 2026-12-29 | Test pieces | New: `test_holders.stl`, `test_press.stl`. Gone: `test_tv_clip.stl` | Same |
 

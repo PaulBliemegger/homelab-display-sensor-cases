@@ -88,7 +88,7 @@ module plunger(lift=0) {                           // goes in from the inside be
   }
 }
 module plunger_print() { translate([-KU, 0, -PY0]) face_down() plunger(); }       // lies on its flat front, so its layers run along the stem
-// Holder of the SHT45 in the TV: it slides into two slots from behind, chip up or down. The back keeps it there
+// Holder of the SHT45 in the TV: it slides in from behind, solder holes away from the outer wall. The back keeps it there
 SZ = 6.5;  SY = FRONT+2+sensor_width;              // height of the sensor board, its rear edge
 module sensor_holder() upright(SX, FRONT, SZ) sensor_slot(2, 1.5);
 module sensor_rails() for (q=[-1, 1]) {

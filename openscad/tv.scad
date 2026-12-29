@@ -20,7 +20,7 @@ module front() difference() {
       bx(-CW/2, X1-70, FRONT, YF+1, ZB+3, CHIN-1.8); bx(X1-64, CW/2+1, FRONT+1.6, YF+1, ZB+3, CHIN-1.8); bx(X0+3, -CW/2-2, FRONT, YF+1, ZB+3, TOP-3);
       cable_gap(); plug_opening(X1+9); plunger_hole();
     }
-    sensor_holder(); upright(-9.2, FRONT, 8) cable_holder(2.2);
+    sensor_holder();
     for (s=SCREWS) { ycyl(4.4, s[2], YF, s[0], s[1], n=64); if (s[0] < 0) bx(X0+1, s[0], s[2], YF, s[1]-3.4, s[1]+3.4); else bx(s[0], X1-1, s[2], YF, s[1]-3.4, s[1]+3.4);
       if (s[1] > 40) bx(s[0]-3.4, s[0]+3.4, s[2], YF, s[1], TOP-1); else bx(s[0]-3.4, s[0]+3.4, s[2], YF, ZB+1, s[1]); }
   }
@@ -50,7 +50,7 @@ module back() {
         }
         union() { shell(); bx(-CW/2+0.1, CW/2-0.1, 0, YF+1, CHIN+0.2, CHIN+CH-0.2); }
       }
-      hull() { bx(SX-2, SX+2, SY+0.6, YF, SZ-1, SZ+1); bx(SX-4, SX+4, YF-0.5, YF+0.5, SZ-3, SZ+3); }    // keeps the SHT45 in its slots
+      hull() { bx(SX-2, SX+2, SY+0.6, YF, SZ-1, SZ+1); bx(SX-4, SX+4, YF-0.5, YF+0.5, SZ-3, SZ+3); }    // keeps the SHT45 in its holder
     }
     for (k=[0:8]) { slab(4+k*5, 6.4+k*5, ZC+2, ZC+18, 1.15, YB-4, YB+1); slab(4+k*5, 6.4+k*5, ZC-26, ZC-14, 1.15, YB-4, YB+1); }
     for (s=SCREWS) { ycyl(screw_hole/2, YF-5, YB+1, s[0], s[1], n=64); ycyl(screw_hole/2, YF+1.6, YF+1.6+(screw_head-screw_hole)/2, s[0], s[1], r2=screw_head/2, n=64); ycyl(screw_head/2, YF+1.5+(screw_head-screw_hole)/2, YB+1, s[0], s[1], n=64); }
