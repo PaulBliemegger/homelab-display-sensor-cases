@@ -34,9 +34,9 @@ sensor_width    = 10.64;     // [8 - 13]
 sensor_thickness = 1.59;   // circuit board only / nur Platine [0.8 - 1.7]
 
 /* ---------- LilyGo display: glass / Glas ---------- */
-glass_width     = 120;    // [117 - 124]
-glass_height    = 67;     // [65 - 70]
-glass_thickness = 1.1;    // the front glass alone / nur das Deckglas [0.7 - 1.6]
+glass_width     = 119.5;    // [117 - 124]
+glass_height    = 66.5;     // [65 - 70]
+glass_thickness = 0.8;    // the front glass alone / nur das Deckglas [0.7 - 1.6]
 // how much of the glass the frame covers, measured from the edge of the glass / wie viel Glas der Rahmen verdeckt
 cover_left      = 1.9;
 cover_right     = 11.4;   // the side with the USB port / USB-Seite
@@ -48,9 +48,9 @@ cover_bottom    = 2.8;
 // Display von vorne ansehen, USB rechts, Taster oben.
 display_board_width     = 118.1;  // [115 - 121]
 display_board_height    = 63.1;   // [61 - 65]
-display_board_thickness = 1.6;    // [1 - 2]
-board_right_gap = 1.5;    // right edge of the glass to the right edge of the board / Glaskante rechts bis Platinenkante rechts
-stack           = 7.0;    // front of the glass to the back of the board. The rails hold this distance.
+display_board_thickness = 1.28;    // [1 - 2]
+board_right_gap = 0.7;    // right edge of the glass to the right edge of the board / Glaskante rechts bis Platinenkante rechts
+stack           = 7.8;    // front of the glass to the back of the board. The rails hold this distance.
                           // Vorderseite Glas bis Rückseite Platine. Must not be smaller than the real stack / nicht kleiner als gemessen [5.5 - 9]
 tallest_part    = 5.6;    // tallest socket on the back of the board / höchster Stecker auf der Rückseite [4 - 9]
 display_usb_from_top = 23.8;  // centre of the USB port to the top edge of the board / Mitte USB bis Oberkante Platine

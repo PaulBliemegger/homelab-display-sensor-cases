@@ -139,6 +139,10 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 | 2026-12-29 | `display_usb_from_top` | 24.4 | 23.8 | LilyGo's board drawing EPD47-S3.dxf, agrees with their case | none sliced yet |
 | 2026-12-29 | `user_`, `boot_`, `reset_button_from_right` | 50.0, 41.6, 31.8 | 48.6, 40.2, 30.9 | Same | none sliced yet |
 | 2026-12-29 | `sd_slot_from_right`, `sd_slot_width` | 53, 18.5 | 53.1, 15.8 | Same | none sliced yet |
+| 2026-12-29 | `stack` | 7.0 | 7.8 | Measured 6.8 / 7.0 / 7.8, the largest counts | none sliced yet |
+| 2026-12-29 | `display_board_thickness`, `glass_thickness` | 1.6, 1.1 | 1.28, 0.8 | Measured. With the e-ink panel the front piece is 1.85 | none sliced yet |
+| 2026-12-29 | `glass_width`, `glass_height` | 120, 67 | 119.5, 66.5 | Measured | none sliced yet |
+| 2026-12-29 | `board_right_gap` | 1.5 | 0.7 | Centred, as in LilyGo's case | none sliced yet |
 
 ## Changes to the shapes
 
@@ -174,6 +178,7 @@ All of these are untested until someone has printed them.
 | 2026-12-29 | TV corner | New test piece, `test_tv_corner_front.stl` and `test_tv_corner_back.stl` | The SHT45, its wire and the TV's back had no test piece |
 | 2026-12-29 | TV clip | New test piece, `test_tv_clip.stl`, only the holder of the SHT45 | The corner is 28 high, too much just to try the clip |
 | 2026-12-29 | TV front, TV corner, TV clip | Bases of 1.5 under the SHT45 holder that bridge the air slots, holder 1 higher | The clip stood over an air slot and started in mid-air. Seen in the slicer |
+| 2026-12-29 | Rails | Cutout in the back lip for both white sockets | The lip overlapped them by 0.2 |
 
 ## Sheets
 

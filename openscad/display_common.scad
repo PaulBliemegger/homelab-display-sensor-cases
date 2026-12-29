@@ -46,6 +46,7 @@ module rail_flat() {                               // top rail, z = 0 is the mid
     }
     bx(k0, k1, YBD+0.05, 60, T-2, CH/2+1);         // buttons
     bx(SD0, k0-SD1 < 2 ? max(SD1, k0+1) : SD1, YBD+0.05, 60, T-2, T+0.4);    // card slot, without a thin web to the buttons
+    bx(R-91, SD0+0.1, YBD+0.05, 60, T-2, T-0.8);   // both 4-pin sockets, 71 to 90.5 from the USB edge, 1.1 from the button edge
     bx(k0-1, KU+4, 0, 60, gh, CH/2+1);             // passes under the plunger
   }
 }

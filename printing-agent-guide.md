@@ -35,9 +35,9 @@ Files with `_print_2` in the name are needed twice, all others once. The retro s
 
 | File | On the plate (x × y × z) | Colour | How it lies |
 |---|---|---|---|
-| `retro/tv/front.stl` | 141.5 × 95.2 × 28 | bone | face down |
-| `retro/tv/back.stl` | 141.5 × 95.2 × 34.8 | bone | flat, pegs up |
-| `retro/tv/rail_print_2.stl` | 113 × 7.3 × 3.7 | black | flat |
+| `retro/tv/front.stl` | 141 × 94.7 × 28.8 | bone | face down |
+| `retro/tv/back.stl` | 141 × 94.7 × 34.8 | bone | flat, pegs up |
+| `retro/tv/rail_print_2.stl` | 112.5 × 8.4 × 3.4 | black | flat |
 | `retro/tv/handle.stl` | 81 × 25.6 × 10 | black | flat |
 | `retro/tv/keys.stl` | 24 × 10 × 6.9 | white | keys up |
 | `retro/tv/plunger.stl` | 7.2 × 5.7 × 2.8 | white | on its flat side. The loose button on top |
@@ -111,13 +111,13 @@ The variable names are from `openscad/measurements.scad`.
 | Free height under the XIAO | 3 | `under_board` | Design choice, for solder and battery cable | The wires are soldered directly, no pins. Check that nothing sticks out further |
 | Reset button of the XIAO | 2.32 from the long edge, 1.08 from the USB edge | `reset_from_side`, `reset_from_usb` | Seeed's drawing | Good |
 | SHT41 and SHT45 sensor boards | 13 × 10.64 × 1.59 | `sensor_length`, `_width`, `_thickness` | SHT41 measured on 29 December | SHT45 assumed to be the same, not measured |
-| Display glass | 120 × 67, 1.1 thick | `glass_width`, `_height`, `_thickness` | Published size, thickness estimated | Outline good, thickness unsure |
-| Display board | 118.1 × 63.1 × 1.6 | `display_board_width`, `_height`, `_thickness` | Published size, thickness estimated | Outline good |
-| Glass edge to board edge, USB side | 1.5 | `board_right_gap` | Photos | **Unsure** |
-| Front of glass to back of board | 7.0 | `stack` | Estimate. The rails set this distance | **Unsure** |
+| Display glass | 119.5 × 66.5, 0.8 thick | `glass_width`, `_height`, `_thickness` | Measured on 29 December. Glass and e-ink panel together are 1.85, but the panel is only 113.9 × 62.5 by its datasheet, so there is only glass where the rails touch | Good |
+| Display board | 118.1 × 63.1 × 1.28 | `display_board_width`, `_height`, `_thickness` | LilyGo's drawing, thickness measured 1.19 to 1.28 | Good |
+| Glass edge to board edge, USB side | 0.7 | `board_right_gap` | Board centred behind the glass, as in LilyGo's case | The two pieces are loose, the case sets it |
+| Front of glass to back of board | 7.8 | `stack` | Measured 6.8, 7.0 and 7.8, the largest on the USB side, where the flat cable is | Good. The rails set this distance |
 | Tallest socket on the back | 5.6 | `tallest_part` | Estimate | **Unsure** |
 | Display's USB port from the top, buttons, card slot and mounting holes | see file | `display_usb_from_top`, `…_button_from_right`, `sd_slot_…`, `hole1_…` to `hole3_…` | LilyGo's board drawing and touch case, folder `shell` in github.com/Xinyuan-LilyGO/LilyGo-EPD47, branch esp32s3 | Good, drawing and case agree. The drawing doesn't name the board version, so check with the hole gauge |
-| Two white 4-pin sockets on the back of the display | 71.7 to 78.9 and 82.4 to 89.6 from the USB edge (pins), body 1.1 to 6.2 from the button edge | none | Same drawing | Position good, height not given. The rail's back lip covers 1.25 of the board, so it may touch them |
+| Two white 4-pin sockets on the back of the display | 71.7 to 78.9 and 82.4 to 89.6 from the USB edge (pins), body 1.1 to 6.2 from the button edge | none | Same drawing | Position good, height not given. The rail has a cutout for them |
 | Middle of the display's USB port to the back of the board | 1.7 | `display_usb_depth` | Estimate | **Unsure** |
 | Buttons of the display, board edge to button tip | 1.6 | `button_height` | Estimate | **Unsure**. Sets the length of the plunger |
 | Opening in the case for the wire of the SHT45, from the board's left edge | 17.6, 12 wide | `cable_gap_from_left`, `cable_gap_width` | Design choice. Not for the display's flat cable | Change it only if the wire needs another place |
@@ -194,7 +194,7 @@ There are two waves. **Wave 1 needs no electronics,** print it at any time. **Pr
 | The TV's button on top is always pressed, sticks out too far or doesn't reach the button | `button_height`, then `glass_height` and `display_board_height`. Export and print the plunger again |
 | Buttons hit the rail | `user_button_from_right`, `reset_button_from_right`. The third button, boot, sits between them. `user_button_from_right` also moves the plunger, the other two the pin holes in the case |
 
-**Check that the glass isn't too thick.** The rails lie on the glass, and in the finished TV the screws press the back towards them. With glass, board and rails in the frame, measure with the depth rod from the frame's rim down to the back of the rails, at both ends of both rails. Don't start from the two shallow notches in the rim, they belong to the slots for the TV's handle. Then measure the height of the printed frame itself with the same calipers, beside each of those spots, and not at a notch. Don't use the model's 17.2, because a print can be off by as much as this check allows. The measured height minus the depth must not be more than `stack` + 3.5, so 10.5 with a `stack` of 7.0. If it is more, don't screw the TV together with these values.
+**Check that the glass isn't too thick.** The rails lie on the glass, and in the finished TV the screws press the back towards them. With glass, board and rails in the frame, measure with the depth rod from the frame's rim down to the back of the rails, at both ends of both rails. Don't start from the two shallow notches in the rim, they belong to the slots for the TV's handle. Then measure the height of the printed frame itself with the same calipers, beside each of those spots, and not at a notch. Don't use the model's 18.0, because a print can be off by as much as this check allows. The measured height minus the depth must not be more than `stack` + 3.5, so 11.3 with a `stack` of 7.8. If it is more, don't screw the TV together with these values.
 
 **Before changing `fit_gap`,** rule out the printer: elephant's foot, stringing, too much flow. If all parts are too tight, calibrate flow first. `fit_gap` changes every case with a lid or sliding parts, so all of those parts have to be exported again.
 
