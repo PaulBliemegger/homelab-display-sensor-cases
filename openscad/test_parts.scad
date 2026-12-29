@@ -1,11 +1,12 @@
 // TEST PIECES, print these first. Measurements are in measurements.scad.
 // Choose a part, press F6 (render), then F7 (export STL). Print rail twice.
 // Optional, before wave 1: insert_test, only the posts for the heat-set inserts. screw_test, only holes and seats for the screws
+// cartridge_foot_press: optional, the same foot with ribs for a press fit, in three strengths
 // cartridge_foot: optional, the foot of the cartridge, to try in the opening of the printed console
 // Wave 1 needs no electronics: fit_card, closure_box, closure_lid, plunger_coupon, plunger
 // Wave 2 only after measuring: screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test
 // Except for the card and the bars of the gauge, everything is cut out of the real cases, so it changes with them.
-part = "fit_card";   // [fit_card, insert_test, screw_test, cartridge_foot, closure_box, closure_lid, plunger_coupon, plunger, screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test]
+part = "fit_card";   // [fit_card, insert_test, screw_test, cartridge_foot, cartridge_foot_press, closure_box, closure_lid, plunger_coupon, plunger, screen_frame, rail, display_gauge, cartridge_floor, xiao_wall_test]
 include <display_common.scad>
 include <sensor_common.scad>
 use <cartridge.scad>
@@ -72,10 +73,17 @@ module screw_test() {
     for (i=[0:4]) { txt(name(SCREW_HEADS[i]), 20.8+i*14, 31.5, 4.4); txt(name(SCREW_HOLES[i]), 20.8+i*14, 4.5, 4.4); }
   }
 }
+// The foot of the cartridge with ribs for a press fit, three times. The notches in the long edge tell them apart: 1 = loosest, 3 = tightest
+FOOT_SQUEEZES = [0.1, 0.2, 0.3];
+module foot_press_test() for (i=[0:2]) translate([0, i*22, 0]) difference() {
+  cartridge_foot(FOOT_SQUEEZES[i]);
+  for (k=[0:i]) translate([(k-i/2)*4-0.75, -cartridge_front()-1.2, -1]) cube([1.5, 3, 6]);
+}
 if (part == "fit_card") fit_card();
 if (part == "insert_test") insert_test();
 if (part == "screw_test") screw_test();
 if (part == "cartridge_foot") cartridge_foot();
+if (part == "cartridge_foot_press") foot_press_test();
 if (part == "closure_box") top_down(console_height()) closure_box();
 if (part == "closure_lid") translate([0, 0, 2]) closure_lid();
 if (part == "plunger_coupon") translate([-KU, T0, 0]) face_down() plunger_coupon();

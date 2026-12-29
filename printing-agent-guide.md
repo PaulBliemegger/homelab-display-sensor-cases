@@ -146,7 +146,9 @@ There are two waves. **Wave 1 needs no electronics,** print it at any time. **Pr
 | **HEAD** | Width of the seat, 6.2 to 7.0. The hole is `screw_hole` | The smallest one where the head sits level or slightly below | `screw_head` |
 | **HOLE** | Hole for the shaft, 3.0 to 3.8. The seat is `screw_head` | The smallest one where the screw drops through without turning it | `screw_hole` |
 
-**Optional: foot of the cartridge.** `test_cartridge_foot.stl` is the lowest part of the cartridge with the foot. Print it with the console and push the foot into the console's opening. It should go in by hand and sit flat. The gap is fixed at 0.4 on each side, so if it is too tight, look at the printer first. Export it with `sh update_models.sh foot`.
+**Optional: foot of the cartridge.** `test_cartridge_foot.stl` is the lowest part of the cartridge with the foot. Print it with the console and push the foot into the console's opening. It should go in by hand and sit flat. The gap is fixed at 0.4 on each side and filled by the ribs of the press fit, see below, so if it is too tight, look at the printer first. Export it with `sh update_models.sh foot`.
+
+**Optional: press fit instead of glue.** `test_cartridge_foot_press.stl` has the same foot three times, with small ribs that fill the gap and are 0.1, 0.2 and 0.3 too wide on each side. One notch in the long edge is the loosest, three are the tightest. Push each into the printed console's empty opening by hand, without force. The best one goes in firmly, sits flat and doesn't fall out when turned over. Enter its value as `foot_squeeze` in `openscad/cartridge.scad` and export the cartridge again. The console stays the same. At 0 the cartridge has no ribs and is glued. On 29 December, 0.2 (two notches) fitted best, and the cartridge has it now.
 
 **Wave 1: printer, inserts, screws and moving parts.** You need at least two inserts and one M3 × 10 screw beyond the ones for the cases, or take the screw from those.
 
@@ -207,7 +209,7 @@ The models are OpenSCAD files in `openscad/`. With the default values, they give
 | `controller.scad` | Controller | `front`, `back`, `stand`, `dpad`, `button`, `pills` |
 | `tile.scad` | Both tiles | `front_fade` (tile A), `front_rows` (tile B), `back`, `dot` |
 | `minimal_frame.scad` | Plain display frame | `front`, `back`, `rail`, `foot_left`, `foot_right`, `dot`, `plunger` |
-| `test_parts.scad` | Test pieces | `fit_card`, `insert_test`, `screw_test`, `cartridge_foot`, `closure_box`, `closure_lid`, `plunger_coupon`, `plunger`, `screen_frame`, `rail`, `display_gauge`, `cartridge_floor`, `xiao_wall_test` |
+| `test_parts.scad` | Test pieces | `fit_card`, `insert_test`, `screw_test`, `cartridge_foot`, `cartridge_foot_press`, `closure_box`, `closure_lid`, `plunger_coupon`, `plunger`, `screen_frame`, `rail`, `display_gauge`, `cartridge_floor`, `xiao_wall_test` |
 | `tools.scad`, `sensor_common.scad`, `display_common.scad` | Shared code | |
 
 **Steps**
