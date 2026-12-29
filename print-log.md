@@ -158,6 +158,7 @@ All of these are untested until someone has printed them.
 | 2026-12-29 | Screw test | New, optional: `test_screws.stl`, seats for heads of 6.2 to 7.0 and holes of 3.0 to 3.8 | The fit card has only one seat, in the size of the cases |
 | 2026-12-29 | Cartridge label | Also in two parts, `label_plate.stl` and `label_cat.stl`. `label.stl` stays | Two colours without changing the filament |
 | 2026-12-29 | Foot test | New, optional: `test_cartridge_foot.stl`, the lowest part of the cartridge | Shows whether the cartridge goes into the console before it is printed in its own colour |
+| 2026-12-29 | Press fit test | New, optional: `test_cartridge_foot_press.stl`, the foot three times with ribs 0.1, 0.2 and 0.3 too wide. The cartridge itself is unchanged until one is chosen (`foot_squeeze` = 0) | The plain foot was loose in the opening, and the cartridge should hold without glue |
 
 ## Sheets
 

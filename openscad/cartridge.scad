@@ -17,6 +17,9 @@ SWING = max(0, pow(zb+PT+usb_height, 2)/(2*(dx+bxc+usb_width/2))-0.25);      // 
 HOOK = [dy-23, dy-7];                                                       // hook on the left side of the floor, from front to back
 CAT = ["#.......#", "##.....##", "#########", "#########", "##.###.##", "#########", "####.####", ".#######."];
 
+foot_squeeze = 0;                                                           // press fit of the cartridge in the console: how far the ribs on its foot are too wide, per side. 0 = no ribs, glue it. Try test_cartridge_foot_press.stl first
+FOOT_GAP = 0.4;                                                             // gap per side between the foot and the opening
+
 module oct(g) { polygon([[dx-g, dy-g-c], [dx-g-c, dy-g], [-dx+g+c, dy-g], [-dx+g, dy-g-c], [-dx+g, -dy+g+c], [-dx+g+c, -dy+g], [dx-g-c, -dy+g], [dx-g, -dy+g+c]]); }
 // Hook of the floor, and the ledge in the console that it reaches over. The faces that meet slope at 45 degrees, so both print without support.
 module hook() { a = -dx+w; translate([0, HOOK[1], 0]) rotate([90, 0, 0]) linear_extrude(HOOK[1]-HOOK[0]) polygon([[a+1.9, -0.1], [a+3.9, -0.1], [a+3.9, 4.6], [a+3.1, 5.4], [a+1.2, 5.4], [a+0.4, 4.6], [a+0.4, 3.55], [a+1.9, 2.05]]); }
@@ -75,12 +78,23 @@ module console() difference() {
   translate([SCREW[0], SCREW[1], -2]) insert_cut();
   translate([-200, -200, -20]) cube([400, 400, 20]);
 }
-module cartridge() difference() {
+// Ribs on the foot that fill the gap and are squeezed a little. They run in the direction of pushing and get lower towards the end of the foot
+module foot_rib(squeeze) hull() {
+  translate([-0.8, -0.3, hz-2.1]) cube([1.6, 0.3, 2.2]);
+  translate([-0.4, -0.3, hz-1.3]) cube([0.8, 0.3+FOOT_GAP+squeeze, 1.4]);
+  translate([-0.4, -0.3, hz-2.1]) cube([0.8, 0.3+FOOT_GAP-0.2, 0.1]);
+}
+module foot_ribs(squeeze) {
+  for (x=[-11, 11]) { translate([x, cy1-3, 0]) foot_rib(squeeze); translate([x, cy0+4.4, 0]) rotate(180) foot_rib(squeeze); }
+  translate([cx-3, (cy0+4.4+cy1-3)/2, 0]) rotate(-90) foot_rib(squeeze);  translate([-cx+3, (cy0+4.4+cy1-3)/2, 0]) rotate(90) foot_rib(squeeze);
+}
+module cartridge(squeeze=foot_squeeze) difference() {
   union() {
     difference() {
       union() {
         difference() { chbox(-cx, cx, cy0, cy1, hz-9, zt, 2); translate([-200, -200, hz-40]) cube([400, 400, 40]); chbox(-cx+2, cx-2, cy0+2, cy1-2, hz+4.7, zt-2, 1); }
         bx(-cx+3, cx-3, cy0+4.4, cy1-3, hz-2.1, hz+0.1);
+        if (squeeze > 0) foot_ribs(squeeze);
       }
       bx(-cx+4.6, cx-4.6, cy0+6, cy1-4.6, hz-3, hz+0.8);
       hull() { bx(-cx+4.6, cx-4.6, cy0+6, cy1-4.6, hz+0.7, hz+0.71); bx(-cx+2, cx-2, cy0+2, cy1-2, hz+4.7, hz+4.8); }
@@ -110,7 +124,8 @@ module keys() {
 }
 // Test pieces, cut out of the parts above. test_parts.scad uses them.
 function console_height() = hz;
-module cartridge_foot() top_down(hz+3) intersection() { cartridge(); translate([-100, -100, hz-5]) cube([200, 200, 8]); }    // the lowest 3 of the cartridge with the foot that goes into the console, as printed
+function cartridge_front() = cy0;
+module cartridge_foot(squeeze=foot_squeeze) top_down(hz+3) intersection() { cartridge(squeeze); translate([-100, -100, hz-5]) cube([200, 200, 8]); }    // the lowest 3 of the cartridge with the foot that goes into the console, as printed
 module closure_lid() closable() floor_shell();                              // the floor without the holders for the electronics
 module closure_box() difference() {                                         // the console without the middle of its top and everything that hangs from it
   console();
