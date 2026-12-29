@@ -116,10 +116,10 @@ The variable names are from `openscad/measurements.scad`.
 | Glass edge to board edge, USB side | 1.5 | `board_right_gap` | Photos | **Unsure** |
 | Front of glass to back of board | 7.0 | `stack` | Estimate. The rails set this distance | **Unsure** |
 | Tallest socket on the back | 5.6 | `tallest_part` | Estimate | **Unsure** |
-| Display's USB port, buttons and mounting holes | see file | `display_usb_from_top`, `…_button_from_right`, `hole1_…` to `hole3_…` | Photos | **Unsure**, may be about 1 mm off |
+| Display's USB port from the top, buttons, card slot and mounting holes | see file | `display_usb_from_top`, `…_button_from_right`, `sd_slot_…`, `hole1_…` to `hole3_…` | LilyGo's board drawing and touch case, folder `shell` in github.com/Xinyuan-LilyGO/LilyGo-EPD47, branch esp32s3 | Good, drawing and case agree. The drawing doesn't name the board version, so check with the hole gauge |
+| Two white 4-pin sockets on the back of the display | 71.7 to 78.9 and 82.4 to 89.6 from the USB edge (pins), body 1.1 to 6.2 from the button edge | none | Same drawing | Position good, height not given. The rail's back lip covers 1.25 of the board, so it may touch them |
 | Middle of the display's USB port to the back of the board | 1.7 | `display_usb_depth` | Estimate | **Unsure** |
 | Buttons of the display, board edge to button tip | 1.6 | `button_height` | Estimate | **Unsure**. Sets the length of the plunger |
-| Slot for the memory card, from the USB edge | 53, 18.5 wide | `sd_slot_from_right`, `sd_slot_width` | Photos | **Unsure** |
 | Opening in the case for the wire of the SHT45, from the board's left edge | 17.6, 12 wide | `cable_gap_from_left`, `cable_gap_width` | Design choice. Not for the display's flat cable | Change it only if the wire needs another place |
 | Edge of the visible picture | see file | `cover_left`, `_right`, `_top`, `_bottom` | Photos and published sizes | **Unsure** |
 | Heat-set inserts, 6 for the retro set | M3, 5.7 long, 4.6 outer diameter, in 4.2 holes | `insert_hole`, `insert_depth` | Shop page, hole from the insert test | Test on the fit card |

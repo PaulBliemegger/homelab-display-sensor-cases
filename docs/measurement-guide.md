@@ -95,6 +95,8 @@ Lay the display **face down** on something soft, and look at the short side with
 
 All of these start at the edge of the **board**, not the glass.
 
+**The holes, buttons, card slot and `display_usb_from_top` come from LilyGo's own drawing.** You can skip them if the hole gauge (test 2) fits. Still measure `board_right_gap`, the board's size and everything in sections 1 and 2.
+
 ### Board and holes
 
 ![Display from the back, with the size of the board, three mounting holes and the gap to the edge of the glass](img/display-back-holes.svg)
@@ -107,7 +109,7 @@ All of these start at the edge of the **board**, not the glass.
 | `hole2_from_left`, `hole2_from_top` | The hole at the other end of the button edge. If there are two, take the one nearer the middle |
 | `hole3_from_left`, `hole3_from_bottom` | The hole diagonally opposite hole 1. If there are two, take the one nearer the middle |
 
-Holes are measured to their centre: A + B ÷ 2. Write down the width of the holes too. The pegs are 2.6 thick and the holes should be about 4.2 wide.
+Holes are measured to their centre: A + B ÷ 2. Write down the width of the holes too. The pegs are 2.6 thick and the holes should be 3.8 wide.
 
 **Check:** `glass_width` − `display_board_width` − `board_right_gap` is the gap on the other side, about 0.4 in the model. If the result is negative, one of the three is wrong.
 
@@ -126,7 +128,7 @@ Holes are measured to their centre: A + B ÷ 2. Write down the width of the hole
 
 The opening for the wire is in the case, not on the board. It has nothing to do with the display's thin flat cable. Keep 17.6 and 12 unless the socket you use for the SHT45 is somewhere else. Then place the opening so that the wire runs straight down from the socket. The wire's plug has to fit through, so measure that too.
 
-**Also write down, for both white 4-pin sockets:** the distance of each from the left and top edge of the board, its size, and its height above the board. Add the plug that goes into it. The models have no values for them. The case touches the back of the board around the three holes, about 3.5 in every direction from the middle of each hole, and along 1.2 of both long edges. Nothing may stand there.
+**Also write down, for both white 4-pin sockets:** their height above the board and the size of the plug that goes in. By LilyGo's drawing they sit at the button edge, about 71 to 91 from the USB edge, so the wire runs down behind the board to its opening. The case touches the back of the board around the three holes, about 3.5 in every direction from the middle of each hole, and along 1.2 of both long edges. Nothing may stand there.
 
 ### The plug of the USB cable
 

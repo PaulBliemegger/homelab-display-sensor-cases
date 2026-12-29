@@ -40,22 +40,24 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 | Display board, bare, both long edges | `display_board_thickness` | 1.6 | 1 – 2 | | | | |
 | Front glass alone | `glass_thickness` | 1.1 | 0.7 – 1.6 | | | | |
 
-**Unsure: from photos or estimates.** A wrong value costs a reprint. "Right" and "left" are as seen from the front: right is the edge with the USB port, also when you look at the back.
+**Holes, buttons, card slot and `display_usb_from_top` are now from LilyGo's drawing** (see "Changes to the models"), so the hole gauge is enough to check them.
+
+**The others are unsure: from photos or estimates.** A wrong value costs a reprint. "Right" and "left" are as seen from the front: right is the edge with the USB port, also when you look at the back.
 
 | What | Variable | In the models | Range | Measured |
 |---|---|---|---|---|
-| Hole top right, to the right and top edge | `hole1_from_right`, `hole1_from_top` | 5.0, 5.0 | | |
-| Hole top left, to the left and top edge | `hole2_from_left`, `hole2_from_top` | 11.8, 4.7 | | |
-| Hole bottom left, to the left and bottom edge | `hole3_from_left`, `hole3_from_bottom` | 13.2, 14.5 | | |
-| Middle of the USB port to the top edge | `display_usb_from_top` | 24.4 | | |
+| Hole top right, to the right and top edge | `hole1_from_right`, `hole1_from_top` | 5.0, 4.5 | | |
+| Hole top left, to the left and top edge | `hole2_from_left`, `hole2_from_top` | 12.0, 4.5 | | |
+| Hole bottom left, to the left and bottom edge | `hole3_from_left`, `hole3_from_bottom` | 12.0, 15.0 | | |
+| Middle of the USB port to the top edge | `display_usb_from_top` | 23.8 | | |
 | Back of the board to the middle of the USB port | `display_usb_depth` | 1.7 | 1 – 3 | |
 | Glass edge to board edge, USB side | `board_right_gap` | 1.5 | | |
 | Top edge of the board to the tip of a button | `button_height` | 1.6 | 0.5 – 2.2 | |
-| USB edge to the middle of the user button | `user_button_from_right` | 50.0 | | |
-| USB edge to the middle of the boot button | `boot_button_from_right` | 41.6 | | |
-| USB edge to the middle of the reset button | `reset_button_from_right` | 31.8 | | |
-| Card slot: USB edge to its near side | `sd_slot_from_right` | 53 | 45 – 60 | |
-| Card slot: width | `sd_slot_width` | 18.5 | 12 – 20 | |
+| USB edge to the middle of the user button | `user_button_from_right` | 48.6 | | |
+| USB edge to the middle of the boot button | `boot_button_from_right` | 40.2 | | |
+| USB edge to the middle of the reset button | `reset_button_from_right` | 30.9 | | |
+| Card slot: USB edge to its near side | `sd_slot_from_right` | 53.1 | 45 – 60 | |
+| Card slot: width | `sd_slot_width` | 15.8 | 12 – 20 | |
 | Bare back of the board to the top of the tallest socket. Plain frame only | `tallest_part` | 5.6 | 4 – 9 | |
 | Glass edge to the picture: left, right | `cover_left`, `cover_right` | 1.9, 11.4 | | |
 | Glass edge to the picture: top, bottom | `cover_top`, `cover_bottom` | 2.8, 2.8 | | |
@@ -84,7 +86,7 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 |---|---|
 | Display's thin flat cable: which edge does it fold around, how far from the corners, how wide? The rails must not pinch it | |
 | Both white 4-pin sockets on the display board: from the left and top edge, size, height, and their plug | |
-| Width of the display's mounting holes, about 4.2 expected | |
+| Width of the display's mounting holes, 3.8 by LilyGo | |
 | Does the wire of the SHT45 reach its opening below the display? If not: `cable_gap_from_left` (17.6, range 14 – 40), `cable_gap_width` (12, range 8 – 15) | |
 
 ### 3. Enter the readings and export
@@ -132,6 +134,10 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 | 2026-12-29 | `usb_height` | 3.2 | 3.25 | Measured | none sliced yet |
 | 2026-12-29 | `sensor_width` | 10 | 10.64 | Measured | none sliced yet |
 | 2026-12-29 | `sensor_thickness` | 1.0 | 1.59 | Measured | none sliced yet |
+| 2026-12-29 | `hole1_from_top`, `hole2_…`, `hole3_…` | 5.0; 11.8, 4.7; 13.2, 14.5 | 4.5; 12.0, 4.5; 12.0, 15.0 | LilyGo's touch case (style3), not measured | none sliced yet |
+| 2026-12-29 | `display_usb_from_top` | 24.4 | 23.8 | LilyGo's board drawing EPD47-S3.dxf, agrees with their case | none sliced yet |
+| 2026-12-29 | `user_`, `boot_`, `reset_button_from_right` | 50.0, 41.6, 31.8 | 48.6, 40.2, 30.9 | Same | none sliced yet |
+| 2026-12-29 | `sd_slot_from_right`, `sd_slot_width` | 53, 18.5 | 53.1, 15.8 | Same | none sliced yet |
 
 ## Changes to the shapes
 

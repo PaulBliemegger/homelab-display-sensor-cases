@@ -36,21 +36,21 @@
   <path d="M180 320L191 315.5L191 324.5Z" fill="#0b4f8a"/>
   <path d="M358.08 320L347.08 324.5L347.08 315.5Z" fill="#0b4f8a"/>
   <text x="594.4" y="320" class="v n">reset_button_from_right</text>
-  <text x="594.4" y="338" class="s">model 31.8</text>
+  <text x="594.4" y="338" class="s">model 30.9</text>
   <path d="M364.08 320H588.4" stroke="#bbb" stroke-width="1" fill="none"/>
   <path class="x" d="M412.96 351L412.96 266"/>
   <path class="ln" d="M188 274L404.96 274"/>
   <path d="M180 274L191 269.5L191 278.5Z" fill="#0b4f8a"/>
   <path d="M412.96 274L401.96 278.5L401.96 269.5Z" fill="#0b4f8a"/>
   <text x="594.4" y="274" class="v n">boot_button_from_right</text>
-  <text x="594.4" y="292" class="s">model 41.6</text>
+  <text x="594.4" y="292" class="s">model 40.2</text>
   <path d="M418.96 274H588.4" stroke="#bbb" stroke-width="1" fill="none"/>
   <path class="x" d="M460 351L460 220"/>
   <path class="ln" d="M188 228L452 228"/>
   <path d="M180 228L191 223.5L191 232.5Z" fill="#0b4f8a"/>
   <path d="M460 228L449 232.5L449 223.5Z" fill="#0b4f8a"/>
   <text x="594.4" y="228" class="v n">user_button_from_right</text>
-  <text x="594.4" y="246" class="s">model 50.0</text>
+  <text x="594.4" y="246" class="s">model 48.6</text>
   <path d="M466 228H588.4" stroke="#bbb" stroke-width="1" fill="none"/>
   <path class="x" d="M180 360L180 162"/>
   <path class="x" d="M484.8 360L484.8 162"/>
@@ -62,9 +62,9 @@
   <path d="M484.8 172L495.8 167.5L495.8 176.5Z" fill="#0b4f8a"/>
   <path d="M580.4 172L569.4 176.5L569.4 167.5Z" fill="#0b4f8a"/>
   <text x="332.4" y="194" class="v n" text-anchor="middle">sd_slot_from_right</text>
-  <text x="332.4" y="212" class="s" text-anchor="middle">to the near side, model 53</text>
+  <text x="332.4" y="212" class="s" text-anchor="middle">to the near side, model 53.1</text>
   <text x="594.4" y="176" class="v n">sd_slot_width</text>
-  <text x="594.4" y="194" class="s">with a card in the slot, model 18.5</text>
+  <text x="594.4" y="194" class="s">with a card in the slot, model 15.8</text>
   <path class="x" d="M156 360L110 360"/>
   <path class="x" d="M156 496.64L110 496.64"/>
   <path class="ln" d="M125 368L125 488.64"/>
@@ -73,7 +73,7 @@
   <text x="112" y="410" class="v n" text-anchor="end">display_</text>
   <text x="112" y="429" class="v n" text-anchor="end">usb_from</text>
   <text x="112" y="448" class="v n" text-anchor="end">_top</text>
-  <text x="112" y="466" class="s" text-anchor="end">model 24.4</text>
+  <text x="112" y="466" class="s" text-anchor="end">model 23.8</text>
   <path d="M675.6 713.36V727.36H742.8V713.36Z" stroke="#333" stroke-width="1.5" fill="#ffd9a8"/>
   <path d="M709.2 653.36V743.36" stroke="#6b3fa0" stroke-width="5" fill="none"/>
   <rect x="689.2" y="629.36" width="40" height="26" rx="0" fill="#fff" stroke="#333" stroke-width="1.5"/>

@@ -46,7 +46,7 @@
   <path d="M775.28 228L786.28 223.5L786.28 232.5Z" fill="#0b4f8a"/>
   <path d="M841.36 228L830.36 232.5L830.36 223.5Z" fill="#0b4f8a"/>
   <text x="763.28" y="222" class="v n" text-anchor="end">hole2_from_left</text>
-  <text x="763.28" y="240" class="s" text-anchor="end">model 11.8</text>
+  <text x="763.28" y="240" class="s" text-anchor="end">model 12</text>
   <path class="x" d="M208 308L120 308"/>
   <path class="x" d="M180 280L78 280"/>
   <path class="ln" d="M135 254L135 272M135 316L135 334"/>
@@ -54,7 +54,7 @@
   <path d="M135 308L130.5 319L139.5 319Z" fill="#0b4f8a"/>
   <text x="122" y="218" class="v n" text-anchor="end">hole1_</text>
   <text x="122" y="237" class="v n" text-anchor="end">from_top</text>
-  <text x="122" y="255" class="s" text-anchor="end">model 5.0</text>
+  <text x="122" y="255" class="s" text-anchor="end">model 4.5</text>
   <path class="x" d="M775.28 306.32L883.36 306.32"/>
   <path class="x" d="M841.36 280L883.36 280"/>
   <path class="ln" d="M871.36 254L871.36 272M871.36 314.32L871.36 332.32"/>
@@ -62,7 +62,7 @@
   <path d="M871.36 306.32L866.86 317.32L875.86 317.32Z" fill="#0b4f8a"/>
   <text x="990" y="352" class="v n" text-anchor="end">hole2_</text>
   <text x="990" y="371" class="v n" text-anchor="end">from_top</text>
-  <text x="990" y="389" class="s" text-anchor="end">model 4.7</text>
+  <text x="990" y="389" class="s" text-anchor="end">model 4.5</text>
   <path class="x" d="M767.44 552.16L883.36 552.16"/>
   <path class="x" d="M841.36 633.36L883.36 633.36"/>
   <path class="ln" d="M871.36 560.16L871.36 625.36"/>
@@ -71,14 +71,14 @@
   <text x="990" y="584.16" class="v n" text-anchor="end">hole3_</text>
   <text x="990" y="603.16" class="v n" text-anchor="end">from_</text>
   <text x="990" y="622.16" class="v n" text-anchor="end">bottom</text>
-  <text x="990" y="640.16" class="s" text-anchor="end">model 14.5</text>
+  <text x="990" y="640.16" class="s" text-anchor="end">model 15</text>
   <path class="x" d="M767.44 552.16L767.44 685.36"/>
   <path class="x" d="M841.36 633.36L841.36 733.36"/>
   <path class="ln" d="M775.44 673.36L833.36 673.36"/>
   <path d="M767.44 673.36L778.44 668.86L778.44 677.86Z" fill="#0b4f8a"/>
   <path d="M841.36 673.36L830.36 677.86L830.36 668.86Z" fill="#0b4f8a"/>
   <text x="755.44" y="677.36" class="v n" text-anchor="end">hole3_from_left</text>
-  <text x="755.44" y="695.36" class="s" text-anchor="end">model 13.2</text>
+  <text x="755.44" y="695.36" class="s" text-anchor="end">model 12</text>
   <path class="x" d="M156 633.36L156 685.36"/>
   <path class="x" d="M180 633.36L180 733.36"/>
   <path class="ln" d="M130 673.36L148 673.36M188 673.36L206 673.36"/>

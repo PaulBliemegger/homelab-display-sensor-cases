@@ -55,8 +55,8 @@ body = re.sub(r'<img alt="([^"]*)" src="(img/[^"]+)"', picture, body)
 def note(key, text): return f'<label class="note">{text}<textarea rows="2" data-note="{key}"></textarea></label>'
 extra = ('<h2 id="notes">7. Notes and test prints</h2><div class="card">'
   + note('flat cable', 'Display’s thin flat cable: which edge does it fold around, how far from the corners, how wide?')
-  + note('white sockets', 'Both white 4-pin sockets on the display board: from the left and top edge, size, height, and the plug that goes in')
-  + note('mounting holes', 'Width of the display’s mounting holes, about 4.2 expected')
+  + note('white sockets', 'Both white 4-pin sockets on the display board: height above the board, and the plug that goes in')
+  + note('mounting holes', 'Width of the display’s mounting holes, 3.8 by LilyGo')
   + note('test_inserts', 'Insert test: which hole fits best (3.6 to 4.4)?')
   + note('test_screws', 'Screw test: smallest good HEAD (6.2 to 7.0) and HOLE (3.0 to 3.8)?')
   + note('other', 'Anything else') + '</div>')
