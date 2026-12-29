@@ -22,8 +22,8 @@ G0 = L+cable_gap_from_left;  G1 = G0+cable_gap_width;    // opening for the wire
 // Button on top: a loose plunger. It hangs in the top wall, its collar in a pocket on the inside, and rests on the user button of the board.
 WALL = 3;                                          // top wall of both display cases
 TIP = ZC+T+button_height;                          // tip of the user button
-LIFT = max(0.5, T0-0.5-TIP);                       // how far the plunger can move up from there. Fully up, it clears the glass and the rail when they go in
-POCKET = 1.4;  COLLAR = 1.2;                       // depth of the pocket, thickness of the collar
+LIFT = max(0.8, T0-TIP);                           // how far the plunger can move up from there. Fully up, it clears the glass and the rail when they go in
+POCKET = 1.7;  COLLAR = 1.2;                       // depth of the pocket, thickness of the collar
 PX = 2.3;  PC = 3.6;                               // half width of the stem and of the collar
 PY0 = YBD+0.1+fit_gap;  PY1 = PY0+2.8;             // the plunger stays behind the rail
 WX0 = -glass_width/2+cover_left;  WX1 = glass_width/2-cover_right;
@@ -37,7 +37,7 @@ assert(TIP <= T0-0.3, "button_height is too large for the room above the board")
 assert(G0 >= -CW/2+14 && G1 <= -4, "the opening for the SHT45 wire must stay between the spacers and the middle wall");
 
 module rail_flat() {                               // top rail, z = 0 is the middle of the glass
-  gh = glass_height/2; k0 = KU-4; k1 = KR+4; s = display_board_thickness+rail_play; x0 = -glass_width/2+3; x1 = glass_width/2-4;
+  gh = glass_height/2; k0 = KU-4.5; k1 = KR+4; s = display_board_thickness+rail_play; x0 = -glass_width/2+3; x1 = glass_width/2-4;
   difference() {
     union() {
       difference() { bx(x0, x1, FRONT+glass_thickness+0.1, RAIL_END, T+0.4, CH/2-0.25); bx(-99, 99, 0, FRONT+glass_thickness+1.7, T-1, gh-1.2); }
@@ -47,7 +47,6 @@ module rail_flat() {                               // top rail, z = 0 is the mid
     bx(k0, k1, YBD+0.05, 60, T-2, CH/2+1);         // buttons
     bx(SD0, k0-SD1 < 2 ? max(SD1, k0+1) : SD1, YBD+0.05, 60, T-2, T+0.4);    // card slot, without a thin web to the buttons
     bx(R-91, SD0+0.1, YBD+0.05, 60, T-2, T-0.8);   // both 4-pin sockets, 71 to 90.5 from the USB edge, 1.1 from the button edge
-    bx(k0-1, KU+4, 0, 60, gh, CH/2+1);             // passes under the plunger
   }
 }
 module rail(turned=false) { translate([0, 0, ZC]) rotate([0, turned ? 180 : 0, 0]) rail_flat(); }
