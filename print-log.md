@@ -36,7 +36,7 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 |---|---|---|---|---|---|---|---|
 | Front of the glass to the bare back of the board, near the corners | `stack` | 7.0 | 5.5 – 9 | | | | |
 | Battery at its thickest spot, every battery | `battery_height` | 9 | 7 – 13 | 8.9 | 8.91 | 8.88 | 8.91, kept at 9 |
-| XIAO: underside to the lowest solder or wire. Wires soldered on, **no battery connected** | `under_board` | 3.0 | 2 – 5 | | | | kept at 3. Wires are soldered directly. Check that nothing is lower, before the battery is connected |
+| XIAO: underside to the lowest solder or wire. Wires soldered on, **no battery connected** | `under_board` | 3.0 | 2 – 5 | | | | **open.** The XIAO gets pins, the wires of the SHT41 are soldered to the sensor. Measure with the plugs on the pins |
 | Display board, bare, both long edges | `display_board_thickness` | 1.6 | 1 – 2 | | | | |
 | Front glass alone | `glass_thickness` | 1.1 | 0.7 – 1.6 | | | | |
 
@@ -114,6 +114,8 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 - [ ] Print the rest. The TV's back with its screws, and the holder and opening for the SHT45, have no test piece either, so try them with the same care
 - [ ] Melt in all six inserts **before** a battery goes into a case
 - [ ] Before the last screw, check that nothing touches the battery. No test piece checks its height
+
+**Don't print `retro/cartridge/floor.stl`, `retro/cartridge/console.stl`, `test_cartridge_floor` or `test_xiao_wall` yet.** They still have 3 mm under the XIAO, too little for its pins.
 
 ## Changes to the models
 
