@@ -35,8 +35,8 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 | What | Variable | In the models | Range | 1 | 2 | 3 | Largest |
 |---|---|---|---|---|---|---|---|
 | Front of the glass to the bare back of the board, near the corners | `stack` | 7.0 | 5.5 – 9 | | | | |
-| Battery at its thickest spot, every battery | `battery_height` | 9 | 7 – 13 | | | | |
-| XIAO: underside to the lowest solder or wire. Wires soldered on, **no battery connected** | `under_board` | 3.0 | 2 – 5 | | | | |
+| Battery at its thickest spot, every battery | `battery_height` | 9 | 7 – 13 | 8.9 | 8.91 | 8.88 | 8.91, kept at 9 |
+| XIAO: underside to the lowest solder or wire. Wires soldered on, **no battery connected** | `under_board` | 3.0 | 2 – 5 | | | | open: a GPIO connector is wanted instead of soldered wires, measure with it plugged in |
 | Display board, bare, both long edges | `display_board_thickness` | 1.6 | 1 – 2 | | | | |
 | Front glass alone | `glass_thickness` | 1.1 | 0.7 – 1.6 | | | | |
 
@@ -66,16 +66,16 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 
 | What | Variable | In the models | Range | Measured |
 |---|---|---|---|---|
-| Battery with its taped end | `battery_length` | 32 | 28 – 45 | |
-| Battery | `battery_width` | 20 | 16 – 28 | |
+| Battery with its taped end | `battery_length` | 32 | 28 – 45 | 32.5 at the corners, 30.98 along most of the side |
+| Battery | `battery_width` | 20 | 16 – 28 | 20.05 |
 | Glass | `glass_width`, `glass_height` | 120, 67 | 117 – 124, 65 – 70 | |
 | Display board | `display_board_width`, `display_board_height` | 118.1, 63.1 | 115 – 121, 61 – 65 | |
-| XIAO without its port | `board_length`, `board_width` | 21.0, 17.8 | 20.5 – 22, 17 – 19 | |
-| XIAO, bare board | `board_thickness` | 1.2 | 0.8 – 1.7 | |
-| XIAO: board edge to the front of the port | `usb_sticks_out` | 1.5 | 1 – 2.5 | |
-| XIAO: metal port | `usb_width`, `usb_height` | 9.0, 3.2 | | |
-| SHT41 | `sensor_length`, `sensor_width` | 13, 10 | 10 – 18, 8 – 13 | |
-| SHT41, bare board | `sensor_thickness` | 1.0 | 0.8 – 1.7 | |
+| XIAO without its port | `board_length`, `board_width` | 21.0, 17.8 | 20.5 – 22, 17 – 19 | 21.07, 17.8 |
+| XIAO, bare board | `board_thickness` | 1.2 | 0.8 – 1.7 | 1.65, the maker says 1.2, so check again |
+| XIAO: board edge to the front of the port | `usb_sticks_out` | 1.5 | 1 – 2.5 | 1.94 |
+| XIAO: metal port | `usb_width`, `usb_height` | 9.0, 3.2 | | 9.0, 3.25 |
+| SHT41 | `sensor_length`, `sensor_width` | 13, 10 | 10 – 18, 8 – 13 | 13, 10.64 |
+| SHT41, bare board | `sensor_thickness` | 1.0 | 0.8 – 1.7 | 1.59 |
 | SHT45, the same three sizes | the same | 13, 10, 1.0 | the same | |
 
 **Write down as well.** The models have no value for the first two.
@@ -119,6 +119,14 @@ The [measurement guide](docs/measurement-guide.md) has a drawing for each readin
 
 | Date | Variable | Old | New | Why | Plates to slice again |
 |---|---|---|---|---|---|
+| 2026-12-29 | `battery_length` | 32 | 32.5 | Measured | none sliced yet |
+| 2026-12-29 | `battery_width` | 20 | 20.05 | Measured | none sliced yet |
+| 2026-12-29 | `board_length` | 21.0 | 21.07 | Measured | none sliced yet |
+| 2026-12-29 | `board_thickness` | 1.2 | 1.65 | Measured | none sliced yet |
+| 2026-12-29 | `usb_sticks_out` | 1.5 | 1.94 | Measured | none sliced yet |
+| 2026-12-29 | `usb_height` | 3.2 | 3.25 | Measured | none sliced yet |
+| 2026-12-29 | `sensor_width` | 10 | 10.64 | Measured | none sliced yet |
+| 2026-12-29 | `sensor_thickness` | 1.0 | 1.59 | Measured | none sliced yet |
 
 ## Changes to the shapes
 

@@ -10,27 +10,27 @@ fit_gap         = 0.4;    // gap on each side between parts that slide together 
 battery_room    = 0.6;    // extra length and width around the battery / Luft um den Akku [0.4 - 2]
 
 /* ---------- Battery / Akku ---------- */
-battery_length  = 32;     // [28 - 45]
-battery_width   = 20;     // [16 - 28]
+battery_length  = 32.5;     // [28 - 45]
+battery_width   = 20.05;     // [16 - 28]
 battery_height  = 9;      // thickness; measure the thickest spot / Dicke, dickste Stelle [7 - 13]
 battery_top_gap = 1.5;    // free room between the battery and the pads above it, so that a swollen one isn't squeezed (cartridge and controller)
                           // Luft zwischen Akku und den Flächen darüber, damit er nicht gequetscht wird (Cartridge und Controller) [1.5 - 2.5]
 
 /* ---------- XIAO ESP32C6, no pins soldered / ohne Pins ---------- */
-board_length    = 21.0;   // circuit board only, without the USB port / nur Platine, ohne USB-Buchse [20.5 - 22]
+board_length    = 21.07;   // circuit board only, without the USB port / nur Platine, ohne USB-Buchse [20.5 - 22]
 board_width     = 17.8;   // [17 - 19]
-board_thickness = 1.2;    // [0.8 - 1.7]
-usb_sticks_out  = 1.5;    // how far the USB port sticks out past the board / Überstand der USB-Buchse [1 - 2.5]
+board_thickness = 1.65;    // [0.8 - 1.7]
+usb_sticks_out  = 1.94;    // how far the USB port sticks out past the board / Überstand der USB-Buchse [1 - 2.5]
 usb_width       = 9.0;    // metal shell of the port, long side / Buchse, breite Seite
-usb_height      = 3.2;    // metal shell of the port, above the board / Buchse, Höhe über der Platine
+usb_height      = 3.25;    // metal shell of the port, above the board / Buchse, Höhe über der Platine
 under_board     = 3.0;    // free height below the board for solder and cables / Platz unter der Platine für Lötstellen [2 - 5]
 reset_from_side = 2.32;   // reset button: centre to the long edge of the board / Reset-Taster: Mitte zur Längskante
 reset_from_usb  = 1.08;   // reset button: centre to the edge with the USB port / Reset-Taster: Mitte zur USB-Kante
 
 /* ---------- SHT41 / SHT45 sensor board ---------- */
 sensor_length   = 13;     // [10 - 18]
-sensor_width    = 10;     // [8 - 13]
-sensor_thickness = 1.0;   // circuit board only / nur Platine [0.8 - 1.7]
+sensor_width    = 10.64;     // [8 - 13]
+sensor_thickness = 1.59;   // circuit board only / nur Platine [0.8 - 1.7]
 
 /* ---------- LilyGo display: glass / Glas ---------- */
 glass_width     = 120;    // [117 - 124]
